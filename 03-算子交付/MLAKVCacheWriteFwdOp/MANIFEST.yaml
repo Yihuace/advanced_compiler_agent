@@ -2,25 +2,25 @@ op: MLAKVCacheWriteFwdOp
 owner: fanfangfei
 category: other
 source_commit: "7431a58"
-kernel_commit: "2362d1e"
-
+kernel_commit: "2362d1e (基线快照) + 2026-12-21..24 v9 优化增量（TileOPs 工作树，4 文件 md5 9dd2463c/7488a48d/ad575bc1/c6ce1da5）"
 correctness:
   pass: true
-  cases: 4
-  detail: "4/4 pass，与参考实现逐 case 对比通过"
-
+  cases: 6
+  detail: "6/6 manifest case bit-exact（max_abs_err=0, untouched rows exact）；adv 38/38、fused 32/32、Slim 40/40、Grid 45/45、largeN 4/4、v7 adv 324/324、v8 adv 48/48、v9 Case3 36/36、stress 600/600；ascend pytest 9 passed；base pytest 20 passed / 10 failed（均为既有 FP8 index_put 参考/inductor 环境限制）；quant gate Case3+Case5 全 0 byte diff"
 precision:
   pass: true
   metric: rel_err
-  threshold: 1e-2
-  worst: 4.2e-3
-
+  threshold: 0.01
+  worst: 0.0
 perf:
-  mfu: 0.0000
-  mbu: 1.1283
-  target: 0.90
-  met: true
-
-verdict: direct
-reason: "-"
+  metric: MBU
+  aggregation: arithmetic_mean
+  mfu: 0.00285
+  mbu: 0.71233
+  target: 0.9
+  met: false
+  cases: 6
+  cases_met: 2
+verdict: failed
+reason: "6-case v3 净冷算术平均 MBU 71.233% < 90%（逐 case 0.397~172.093%；加权 MBU 131.280% / 2100.49 GB/s）；2 个 prefill 因 L2 吸收写达 ~171%，其余 4 个小尺寸/FP8 case 受 launch/scalar/尾波及 Case3 向量量化链限制。"
 report: 验收报告.md

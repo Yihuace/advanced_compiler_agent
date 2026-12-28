@@ -1,1 +1,2 @@
-{"op": "MLAKVCacheWriteFwdOp", "latency_ms": 0.0213, "mfu_pct": 0.0, "mbu_pct": 112.83, "date": "2026-12-10"}
+{"op": "MLAKVCacheWriteFwdOp", "latency_ms": 0.0213, "mfu_pct": 0.0, "mbu_pct": 112.83, "date": "2026-12-10", "note": "历史单代表 case 口径（已被 12-17 起的逐 case 等权算术平均口径取代）"}
+{"op": "MLAKVCacheWriteFwdOp", "version": "v9", "date": "2026-12-24", "caliber": "v3 net-cold 6-case arithmetic mean", "sum_us": 39.819, "mfu_pct": 0.285, "mbu_pct": 71.233, "weighted_mbu_pct": 131.28, "weighted_bw_gbs": 2100.49, "cases_us": [1.3, 13.808, 13.757, 6.959, 1.993, 2.002], "cases_mbu_pct": [7.114, 171.458, 172.093, 66.511, 9.826, 0.397], "cases_mfu_pct": [0.0, 0.0, 0.0, 1.672, 0.026, 0.01], "ok": true}
