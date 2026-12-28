@@ -3,7 +3,8 @@
   "pass": true,
   "metric": "rel_err",
   "threshold": 0.01,
-  "worst": 0.0042,
-  "cases": 4,
-  "date": "2026-12-10"
+  "worst": 0.0,
+  "cases": 6,
+  "date": "2026-12-24",
+  "note": "v9 manifest 6/6 bit-exact（max_abs_err=mean_abs_err=0，untouched rows exact）；quant gate actual Case3+Case5（65,536×2 dtype×10 scales + 10×1M×2 dtype random）全 0 byte diff；FP8 NPU 参考限制走 CPU 同一官方校验策略。"
 }
