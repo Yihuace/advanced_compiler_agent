@@ -625,3 +625,19 @@ npu-smi info   # 确认单卡空闲
   - grouped 中位 **35.192 µs / MBU 134.08%**（三次 34.888–35.874，全部低于旧 6 次 range 37.532–39.723；达成带宽 2.145 TB/s，贴近 2.0–2.15 上沿）
   - 3 次中位汇总：算术平均 MBU **85.51%**（上次 81.82 → +3.69pt）；加权 MBU **115.48%**（上次 107.90 → +7.58pt）。
 - 780m/2p7b 生成源码与旧部署件逐字节相同（`53d4d710…`/`bd0b7d35…`），其 3 次中位 +1.87%/−0.24% 属窗口噪声；grouped 明确 −8.87%。
+
+---
+
+## 23. perf17 生产采纳：L2 缓存提示（2026-12-28，当前最优）
+
+> 任务：`examples/ssd_chunk_coupling_perf17`；候选 `l2_hints.py`（sha `11050f01863516c7a6eb92be63f601ba2105980b896710c35050c063979279bf`）已覆盖部署件；旧 perf13 部署件 `256677b3…` 备份 `history_version/_ssd_chunk_coupling_kernel_pre_perf17_256677b3.py`（cmp 通过）。
+
+- **改动**：仅给 row_panel / persistent 的 C、B GM→L1 `T.copy` 与 half_panel 的 C（`NOTALLOC_KEEP`）B（`NORMAL_PREF`）增加 `l2_cache_ctrl`；不改计算、掩码、零填充、输出写回和网格。归一化 cache-mode 后生成源码与基线逐字节相同。
+- **精度门**：`--level all` L0 9/9、L1 8/8、L2 4/4、boundary 10/10，`max_diff=0.125`。
+- **A/B 结果（msopprof 同窗口交错；780m/2p7b 9 轮中位，grouped 5 轮中位）**：
+  - 780m：5.164 → **5.051 µs** / MBU 50.76% → **51.90%**（9/9 配对更快）
+  - 2p7b：7.387 → **7.162 µs** / MBU 70.97% → **73.20%**（7/9 配对更快）
+  - grouped：35.515 → **28.359 µs** / MBU 132.86% → **166.39%**（5/5 配对更快，−20.15%）
+  - 三 case 等权算术平均 MBU **84.86% → 97.16%**（+12.30 点）；加权 MBU **114.53% → 135.69%**；平均耗时 16.022 → **13.524 µs**（−15.6%）。
+- **交付回填**：`MANIFEST.yaml`、`perf/perf.json`、`perf/README.md`、`验收报告.md`、`kernel/SOURCE.md` 均已更新为 perf17 口径；`perf/opt_log.md` 追加 §23。
+- **遗留**：perf17 为 msopprof A/B 数据，尚需补正式 3 次生产 msprof 报告、锁频 Verify、8/8 正式回归与 GPU 对照。

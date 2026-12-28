@@ -256,3 +256,19 @@
 - **遗留 / 分母口径**：无 GPU 同 shape 对照（既有排除项，需 GPU 机器）；MBU 分母仍为名义 1.6 TB/s（grouped >100% 报告自带实测混合读写峰值 ~2.0–2.15 TB/s 注记，本轮 grouped 中位 2.145 TB/s 已贴近该带上沿）；MFU 因 HBM 带宽上限固定 13.54% cap（memory-bound，非缺陷）；780m 生产 3 次中位较旧 6 次中位 +1.87% 属同源码窗口噪声（旧范围覆盖该值），若需更窄置信区间建议追加生产样本。
 - **未改**：op / manifest / test / bench / wrapper / 团队仓均未改；仅覆盖部署 kernel 并新增其 `history_version` 备份。
 - Raw logs：`logs/prod_adopt/adopt_copy.log`、`pytest_mamba.log`、`deployed_precision_all.log`、`report_run_1.log`、`report_run_2.log`、`report_run_3.log`、`append_records.log`。
+
+---
+
+## 23. perf17 采纳：L2 缓存提示（2026-12-28，当前最优）
+
+> 任务：`examples/ssd_chunk_coupling_perf17`；候选 `l2_hints.py`（sha `11050f01863516c7a6eb92be63f601ba2105980b896710c35050c063979279bf`）已覆盖部署件；旧 perf13 部署件 `256677b3…` 备份 `history_version/_ssd_chunk_coupling_kernel_pre_perf17_256677b3.py`（cmp 通过）。
+
+- **改动**：仅给 row_panel / persistent 的 C、B GM→L1 `T.copy` 与 half_panel 的 C（`NOTALLOC_KEEP`）B（`NORMAL_PREF`）增加 `l2_cache_ctrl`；不改计算、掩码、零填充、输出写回和网格。归一化 cache-mode 后生成源码与基线逐字节相同。
+- **精度门**：`--level all` L0 9/9、L1 8/8、L2 4/4、boundary 10/10，`max_diff=0.125`（见 `examples/ssd_chunk_coupling_perf17/perf_opt/logs/l2_hints_level_all.log`）。
+- **A/B 结果（msopprof 同窗口交错；780m/2p7b 9 轮中位，grouped 5 轮中位）**：
+  - 780m：5.164 → **5.051 µs** / MBU 50.76% → **51.90%**（9/9 配对更快；range 4.990–5.105）
+  - 2p7b：7.387 → **7.162 µs** / MBU 70.97% → **73.20%**（7/9 配对更快；range 6.947–7.715）
+  - grouped：35.515 → **28.359 µs** / MBU 132.86% → **166.39%**（5/5 配对更快，−20.15%；range 27.463–28.828）
+  - 三 case 等权算术平均 MBU **84.86% → 97.16%**（+12.30 点）；加权 MBU **114.53% → 135.69%**；平均耗时 16.022 → **13.524 µs**（−15.6%）。
+- **交付回填**：`MANIFEST.yaml`（`metric: MBU`、`aggregation: arithmetic_mean`、mfu 0.131608 / mbu 0.971638、`met: true`、`verdict: direct`；weighted MBU 1.3569 与主 case grouped 166.39% 记于 `aggregation_note`）、`perf/perf.json`、`perf/README.md`、`验收报告.md`、`kernel/SOURCE.md` 已更新为 perf17 口径。
+- **遗留**：perf17 为 msopprof A/B 数据，尚需补正式 3 次生产 msprof 报告、锁频 Verify、8/8 正式回归与 GPU 对照。原始证据：`examples/ssd_chunk_coupling_perf17/perf_opt/`（`opt_log.md`、`profiles/final_mbu_summary.json`、`profiles/wl123_l2hints.json`、`profiles/wl12_l2hints_r9.json`、`perf_records.jsonl`）。

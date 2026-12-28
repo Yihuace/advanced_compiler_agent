@@ -384,8 +384,8 @@ def _ssd_chunk_coupling_kernel_row_panel(batch, num_chunks, n_groups, chunk_len,
 
             # only the first half of each panel is needed to start band 0;
             # the second half loads while band 0 computes.
-            T.copy(C_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], cl1a)
-            T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a)
+            T.copy(C_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], cl1a, l2_cache_ctrl="NOTALLOC_KEEP")
+            T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a, l2_cache_ctrl="NOTALLOC_KEEP")
             sid = T.call_extern("int64", "asc_get_sub_block_id")
             cd = T.cast(sid, "int32") * SH      # corner keep boundary
 
@@ -416,8 +416,8 @@ def _ssd_chunk_coupling_kernel_row_panel(batch, num_chunks, n_groups, chunk_len,
             for z in range(SB // (2 * zh)):
                 T.dual_copy(zc, cb[bb, bc, bg, z * 2 * zh : (z + 1) * 2 * zh, SB : 2 * SB])
 
-            T.copy(C_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], cl1b)
-            T.copy(B_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], bl1b)
+            T.copy(C_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], cl1b, l2_cache_ctrl="NOTALLOC_KEEP")
+            T.copy(B_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], bl1b, l2_cache_ctrl="NOTALLOC_KEEP")
 
             # ================= tile (1, 0): strictly lower 128 -> fixpipe =
             T.copy(cl1b, x0)
@@ -539,8 +539,8 @@ def _ssd_chunk_coupling_kernel_persistent(batch, num_chunks, n_groups, chunk_len
                 bc = cg // G
                 bg = cg % G
 
-                T.copy(C_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], cl1a)
-                T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a)
+                T.copy(C_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], cl1a, l2_cache_ctrl="NOTALLOC_KEEP")
+                T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a, l2_cache_ctrl="NOTALLOC_KEEP")
                 sid = T.call_extern("int64", "asc_get_sub_block_id")
                 cd = T.cast(sid, "int32") * SH      # corner keep boundary
 
@@ -567,8 +567,8 @@ def _ssd_chunk_coupling_kernel_persistent(batch, num_chunks, n_groups, chunk_len
                 for z in range(SB // (2 * zh)):
                     T.dual_copy(zc, cb[bb, bc, bg, z * 2 * zh : (z + 1) * 2 * zh, SB : 2 * SB])
 
-                T.copy(C_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], cl1b)
-                T.copy(B_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], bl1b)
+                T.copy(C_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], cl1b, l2_cache_ctrl="NOTALLOC_KEEP")
+                T.copy(B_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], bl1b, l2_cache_ctrl="NOTALLOC_KEEP")
 
                 # ============ tile (1, 0): strictly lower 128 -> fixpipe =====
                 T.copy(cl1b, x0)
@@ -738,12 +738,12 @@ def _ssd_chunk_coupling_kernel_half_panel(batch, num_chunks, n_groups, chunk_len
                 cg_2 = pid_2 % (num_chunks * G)
                 bc_2 = cg_2 // G
                 bg_2 = cg_2 % G
-                T.copy(C_mat[bb_0, bc_0 * Q : bc_0 * Q + BL, bg_0, 0:N], cl1_0)
-                T.copy(B_mat[bb_0, bc_0 * Q : bc_0 * Q + BL, bg_0, 0:N], blA_0)
-                T.copy(C_mat[bb_1, bc_1 * Q : bc_1 * Q + BL, bg_1, 0:N], cl1_1)
-                T.copy(B_mat[bb_1, bc_1 * Q : bc_1 * Q + BL, bg_1, 0:N], blA_1)
-                T.copy(C_mat[bb_2, bc_2 * Q : bc_2 * Q + BL, bg_2, 0:N], cl1_2)
-                T.copy(B_mat[bb_2, bc_2 * Q : bc_2 * Q + BL, bg_2, 0:N], blA_2)
+                T.copy(C_mat[bb_0, bc_0 * Q : bc_0 * Q + BL, bg_0, 0:N], cl1_0, l2_cache_ctrl="NOTALLOC_KEEP")
+                T.copy(B_mat[bb_0, bc_0 * Q : bc_0 * Q + BL, bg_0, 0:N], blA_0, l2_cache_ctrl="NORMAL_PREF")
+                T.copy(C_mat[bb_1, bc_1 * Q : bc_1 * Q + BL, bg_1, 0:N], cl1_1, l2_cache_ctrl="NOTALLOC_KEEP")
+                T.copy(B_mat[bb_1, bc_1 * Q : bc_1 * Q + BL, bg_1, 0:N], blA_1, l2_cache_ctrl="NORMAL_PREF")
+                T.copy(C_mat[bb_2, bc_2 * Q : bc_2 * Q + BL, bg_2, 0:N], cl1_2, l2_cache_ctrl="NOTALLOC_KEEP")
+                T.copy(B_mat[bb_2, bc_2 * Q : bc_2 * Q + BL, bg_2, 0:N], blA_2, l2_cache_ctrl="NORMAL_PREF")
                 T.copy(cl1_0[0:SB, :], x1)
                 T.copy(blA_0[0:SB, :], y1)
                 T.gemm(x1, y1, b0, transpose_B=True, clear_accum=True)
@@ -859,8 +859,8 @@ def _ssd_chunk_coupling_kernel_half_panel(batch, num_chunks, n_groups, chunk_len
                     bg = cg % G
                     if r == 0:
                         # ======== band 0: output rows / cols [0, BL) ===========
-                        T.copy(C_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], cl1a)
-                        T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a)
+                        T.copy(C_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], cl1a, l2_cache_ctrl="NOTALLOC_KEEP")
+                        T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a, l2_cache_ctrl="NORMAL_PREF")
                         # (0,0) corner 64x64 -> masked
                         T.copy(cl1a[0:SB, :], x1)
                         T.copy(bl1a[0:SB, :], y1)
@@ -900,9 +900,9 @@ def _ssd_chunk_coupling_kernel_half_panel(batch, num_chunks, n_groups, chunk_len
                             )
                     else:
                         # ======== band 1: output rows / cols [BL, 2*BL) =========
-                        T.copy(C_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], cl1b)
-                        T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a)
-                        T.copy(B_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], bl1b)
+                        T.copy(C_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], cl1b, l2_cache_ctrl="NOTALLOC_KEEP")
+                        T.copy(B_mat[bb, bc * Q : bc * Q + BL, bg, 0:N], bl1a, l2_cache_ctrl="NORMAL_PREF")
+                        T.copy(B_mat[bb, bc * Q + BL : bc * Q + 2 * BL, bg, 0:N], bl1b, l2_cache_ctrl="NORMAL_PREF")
                         # tile (1,0): strictly lower 128 -> fixpipe
                         T.copy(cl1b, x0)
                         T.copy(bl1a, y0)
