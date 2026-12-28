@@ -31,7 +31,6 @@ from ..gemm.grouped import (
     _m_grouped_program_silu_tail,
     _m_grouped_program_swigluoai_full,
     _m_grouped_program_swigluoai_tail,
-    _m_grouped_program_swigluoai_tail_ends,
 )
 
 try:
@@ -48,6 +47,30 @@ _MAD_K = 64
 # instead of the detected core count (round-7 shared x routed overlap).  Tiling
 # and every other knob are unchanged, so results stay bitwise identical.
 _BLOCKS_OVERRIDE = None
+
+
+@functools.lru_cache(None)
+def _compact_ranges(experts):
+    @T.prim_func
+    def ranges(
+        Ends: T.Tensor((experts,), "int32"),
+        Sizes: T.Tensor((experts,), "int32"),
+        Starts: T.Tensor((experts,), "int32"),
+    ):
+        with T.Kernel(1) as bx:
+            end = T.alloc_shared((experts,), "int32")
+            size = T.alloc_shared((experts,), "int32")
+            first = T.alloc_shared((experts,), "int32")
+            T.copy(Ends, end)
+            with T.SimtVF(threads=experts):
+                for i in T.Parallel(experts):
+                    prev = T.Select(i == 0, T.int32(0), end[T.max(i - 1, 0)])
+                    first[i] = prev
+                    size[i] = end[i] - prev
+            T.copy(size, Sizes)
+            T.copy(first, Starts)
+
+    return tilelang.compile(ranges, target="ascend", out_idx=[1, 2])
 
 
 def _lowp_gated(call) -> bool:
@@ -253,8 +276,6 @@ def _tiles(
         tile_m, stages = 128, 2
     else:
         tile_m, stages = 64, 3
-        if rows_per_expert <= 1 and gated:
-            blocks = 24
     while stages > 1 and 2 * (tile_m + tile_n) * tile_k * stages > 512 * 1024:
         stages -= 1
     if 2 * (tile_m + tile_n) * tile_k * stages > 512 * 1024:
@@ -777,6 +798,19 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
             # 256-deep K slices and 2 L1 stages saves the weight passes and
             # tile overhead of the 64-row tile (measured -2.8%..-6.4%).
             tile_m, tile_n, tile_k, stages = 256, 256, 256, 2
+        skew_prefill = (
+            call.skew_routing
+            and not self.masked
+            and not call.has_bias
+            and self.activation in (None, "silu_and_mul")
+            and 128 <= _rpe_geo < 192
+            and self.n % 256 == 0
+            and self.k % 256 == 0
+        )
+        if skew_prefill:
+            # Hot experts span several M tiles. Read the weights fewer times
+            # while keeping two L1 stages and a full 256 KiB L0C tile.
+            tile_m, tile_n, tile_k, stages = 256, 256, 256, 2
         self.tile_m = tile_m
         self.lowp_gated = _lowp_gated(call)
         self.fuse_swigluoai = bool(
@@ -787,8 +821,6 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
             and tile_n % 2 == 0
             and self.n_out % (tile_n // 2) == 0
         )
-        self.ragged_rows = bool(call.ragged_rows)
-        self._compiled_swigluoai_tail_ends = None
         if self.masked:
             program = _m_grouped_program(
                 self.numel,
@@ -807,6 +839,12 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                 # points (swigluoai's ``up + 1``) amplify a bf16 round trip past the
                 # comparison's absolute tolerance (found 2026-11-20).
                 cd_dtype=_cd_dtype(call),
+            )
+            self._base_uses_ends = False
+        elif skew_prefill and self.activation is None:
+            program = _m_grouped_program(
+                self.numel, self.num_experts, self.n, self.k, True, _DTYPE_STR[call.ab_dtype],
+                tile_m, tile_n, tile_k, stages, blocks, cd_dtype=_cd_dtype(call), reuse_b=True,
             )
             self._base_uses_ends = False
         else:
@@ -838,12 +876,14 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                 nmajor=_rpe_geo >= 40,
             )
             self._base_uses_ends = True
-        self._compiled = tilelang.compile(
-            program,
-            target="ascend",
-            out_idx=-1,
-            pass_configs={"tl.enable_fast_math": False},
-        )
+        # A fused SwiGLU tail covers all ragged groups. Its fallback is unreachable.
+        if not (self.fuse_swigluoai and tile_n % 4 == 0):
+            self._compiled = tilelang.compile(
+                program,
+                target="ascend",
+                out_idx=-1,
+                pass_configs={"tl.enable_fast_math": False},
+            )
         self._compiled_bias_full = None
         self._compiled_swigluoai_full = None
         self._compiled_bias_tail = None
@@ -890,33 +930,16 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                     tile_k,
                     stages,
                     blocks,
+                    reuse_b=skew_prefill,
                 ),
                 target="ascend",
                 out_idx=-1,
                 pass_configs={"tl.enable_fast_math": False},
             )
         if self.fuse_swigluoai:
-            self._compiled_swigluoai_full = tilelang.compile(
-                _m_grouped_program_swigluoai_full(
-                    self.numel,
-                    self.num_experts,
-                    self.n,
-                    self.k,
-                    True,
-                    _DTYPE_STR[call.ab_dtype],
-                    tile_m,
-                    tile_n,
-                    tile_k,
-                    stages,
-                    blocks,
-                ),
-                target="ascend",
-                out_idx=-1,
-                pass_configs={"tl.enable_fast_math": False},
-            )
-            if tile_n % 4 == 0:
-                self._compiled_swigluoai_tail = tilelang.compile(
-                    _m_grouped_program_swigluoai_tail(
+            if self.numel >= self.num_experts * tile_m:
+                self._compiled_swigluoai_full = tilelang.compile(
+                    _m_grouped_program_swigluoai_full(
                         self.numel,
                         self.num_experts,
                         self.n,
@@ -933,8 +956,9 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                     out_idx=-1,
                     pass_configs={"tl.enable_fast_math": False},
                 )
-                self._compiled_swigluoai_tail_ends = tilelang.compile(
-                    _m_grouped_program_swigluoai_tail_ends(
+            if tile_n % 4 == 0:
+                self._compiled_swigluoai_tail = tilelang.compile(
+                    _m_grouped_program_swigluoai_tail(
                         self.numel,
                         self.num_experts,
                         self.n,
@@ -1127,11 +1151,11 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
         ):
             gated_tile_m, gated_tile_o = tile_m, tile_n // 2
             gated_tile_k, gated_stages = tile_k, stages
-            _rows_pe = max(1, self.numel // self.num_experts)
             if self.k % 256 == 0 and (tile_m + tile_n) * 256 * 2 * 2 <= 512 * 1024:
                 # Wider K slices halve the per-tile DMA instruction count for the
                 # fused gated walk while keeping the same L1 footprint (2 stages).
                 gated_tile_k, gated_stages = 256, 2
+            _rows_pe = max(1, self.numel // self.num_experts)
             if (
                 self.n_out % 256 == 0
                 and self.k % 128 == 0
@@ -1192,6 +1216,8 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                 self.num_experts, dtype=torch.int32, device=ivec.device
             ) * self.max_m
             return sizes, starts
+        if self.num_experts in (128, 256):
+            return _compact_ranges(self.num_experts)(ivec)
         ends = ivec
         zero = torch.zeros(1, dtype=torch.int32, device=ends.device)
         starts = torch.cat((zero, ends[:-1]))
@@ -1219,23 +1245,26 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
             if layout_metadata.dtype == torch.int32
             else layout_metadata.to(torch.int32)
         )
-        sizes = None
-        starts = None
-
-        def _ensure_ranges():
-            """Compute (sizes, starts) only for branches that read them: the ends-based
-            schedules (fused gated gate_up / contiguous base down) do not need them and
-            the torch zeros/cat/sub chain costs ~10 us on the small decode shapes."""
-            nonlocal sizes, starts
-            if sizes is None:
-                sizes, starts = self._ranges(layout_metadata)
-            return sizes, starts
-
+        # Plain and fused gated contiguous kernels read the cumulative ends
+        # directly. Avoid launching zero-fill, concat and sub for unused ranges.
+        may_be_full = self.numel >= self.num_experts * self.tile_m
+        if self._compiled_swigluoai_tail is not None and not may_be_full:
+            sizes = starts = None
+        elif (
+            self._base_uses_ends
+            and not self.call.has_bias
+            and bias is None
+            and self._compiled_silu_tail is None
+            and self._bucket_silu_small is None
+            and self._bucket_plain_small is None
+        ):
+            sizes = starts = None
+        else:
+            sizes, starts = self._ranges(layout_metadata)
         flat_in = a.reshape(self.numel, self.k) if self.masked else a
         fused_swigluoai = False
         fused_silu = False
         if self._bucket_silu_small is not None or self._bucket_plain_small is not None:
-            sizes, starts = _ensure_ranges()
             zero = torch.zeros_like(sizes)
             small = torch.where(sizes <= 256, sizes, zero)
             large = torch.where(sizes <= 256, zero, sizes)
@@ -1253,26 +1282,19 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                 self._bucket_plain_small(flat_in, b, small, starts, result)
                 self._bucket_plain_large(flat_in, b, large, starts, result)
         elif self._compiled_silu_tail is not None:
-            sizes, starts = _ensure_ranges()
             result = self._compiled_silu_tail(flat_in, b, sizes, starts)
             fused_silu = True
         elif self.fuse_swigluoai:
-            if self.ragged_rows and self._compiled_swigluoai_tail_ends is not None:
-                result = self._compiled_swigluoai_tail_ends(flat_in, b, ends, bias)
+            if may_be_full and bool((sizes == self.tile_m).all().item()):
+                result = self._compiled_swigluoai_full(flat_in, b, sizes, starts, bias)
+                fused_swigluoai = True
+            elif self._compiled_swigluoai_tail is not None:
+                result = self._compiled_swigluoai_tail(flat_in, b, ends, bias)
                 fused_swigluoai = True
             else:
-                sizes, starts = _ensure_ranges()
-                if bool((sizes == self.tile_m).all().item()):
-                    result = self._compiled_swigluoai_full(flat_in, b, sizes, starts, bias)
-                    fused_swigluoai = True
-                elif self._compiled_swigluoai_tail is not None:
-                    result = self._compiled_swigluoai_tail(flat_in, b, sizes, starts, bias)
-                    fused_swigluoai = True
-                else:
-                    result = self._run_base(flat_in, b, sizes, starts, ends)
+                result = self._run_base(flat_in, b, sizes, starts, ends)
         elif self.fuse_bias:
-            sizes, starts = _ensure_ranges()
-            if bool((sizes == self.tile_m).all().item()):
+            if may_be_full and bool((sizes == self.tile_m).all().item()):
                 result = self._compiled_bias_full(flat_in, b, sizes, starts, bias)
             elif self._compiled_bias_tail is not None:
                 result = self._compiled_bias_tail(flat_in, b, sizes, starts, bias)
@@ -1286,11 +1308,7 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
             result = self._compiled_gated(flat_in, b, ends)
             fused_silu = True
         else:
-            if self._base_uses_ends:
-                result = self._run_base(flat_in, b, None, None, ends)
-            else:
-                sizes, starts = _ensure_ranges()
-                result = self._run_base(flat_in, b, sizes, starts, ends)
+            result = self._run_base(flat_in, b, sizes, starts, ends)
         # Only a gated activation needs float32.  Without one the GEMM's own dtype
         # is the answer, and upcasting here costs two full passes over the plane
         # (read plus write each way) before the store rounds it back: 1.9 ms on
@@ -1306,7 +1324,6 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                 result = self._activation(result)
                 epilogue_done = True
             elif bias is not None and self._activation is not None and self.activation == "swigluoai":
-                sizes, _ = _ensure_ranges()
                 row_expert = torch.repeat_interleave(
                     torch.arange(self.num_experts, dtype=torch.int32, device=result.device),
                     sizes.to(torch.int64),
@@ -1314,7 +1331,6 @@ class AscendMoEGroupedGemmKernel(Kernel, MGroupedGemmFwdInterface):
                 result = self._activation(result, bias, row_expert)
                 epilogue_done = True
             elif bias is not None and not self.fuse_bias:
-                sizes, _ = _ensure_ranges()
                 result = result + bias.repeat_interleave(sizes, dim=0)
         if epilogue_done:
             pass

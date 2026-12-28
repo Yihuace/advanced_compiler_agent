@@ -1,40 +1,25 @@
 # kernel 来源
 
-- 基线与同步：以 `integrate/op-lvpanhao-1218`（原 `16d32241` 快照之上，对应远端 `origin/feat/op-lvpanhao-1218` 最新提交）为基线，本目录已同步本轮全部有效优化后的当前版本（与 `TileOPs-ascend950/src/tileops/...` 对应文件逐字节一致）。
-- 改动前原件 / 中间版本备份：`opt_backup_20261222/`（见末尾说明）。
+2026-12-24 · wuzhipeng · 950PR 开发快照 R34。R35 复测使用相同源码。
 
-## 本目录收录文件（当前仓库版本 SHA256）
+以本仓 `479b66f5396335d074ea5dbf6fc25aab64c862ca` 的 `TileOPs-ascend950/` 为基线。表中列出 13 个变更文件和未改动的关联文件。复现时使用[独立副本](../tests/README.md)，共享运行时保留原实现。此前的来源与贡献记录见[原版 SOURCE.md](https://github.com/xiaolv-667/advanced_compiler_agent/blob/479b66f5396335d074ea5dbf6fc25aab64c862ca/03-算子交付/FusedMoEFwdOp/kernel/SOURCE.md)。
 
-- `gemm/grouped.py` (源 `src/tileops/kernels/ascend/gemm/grouped.py`，SHA256 `a0524f2fded5b9c978da1dcbe56bd89e145d42cf72fd5c4f44f93c32ef57beb4`)
-  - 本轮新增 `_m_grouped_program_ends` L0 版本按 `_l0_versions(tile_m/tile_n, mad_k)` 修复（tile_n=320 L0B 越界）；新增 `_m_grouped_program_swigluoai_tail_ends`（Ends 直接算 sizes/offsets，供 gpt-oss 去 torch 小算子）。
-- `moe/grouped_gemm.py` (源 `src/tileops/kernels/ascend/moe/grouped_gemm.py`，SHA256 `7ab0bebc78c7faf3b80ed930a394c3c5b160d14eedd682cbcd46fc7fb922ee66`)
-  - `forward` 按需计算 sizes/starts（ends 路径跳过 Zero/Cat/Sub）；b1 单行专家 gated `blocks=24`；gpt-oss `ragged_rows=True` 走 `_m_grouped_program_swigluoai_tail_ends` 跳过 `_ensure_ranges`/`.all().item()`。
-- `moe/fused_topk_tuned.py` (源 `src/tileops/kernels/ascend/moe/fused_topk_tuned.py`，SHA256 `6dc5ad4c275b7fda10ec28223d85e4af7d05eeb5772e84befa969352ac66eaac`)
-  - 新增 `_make_t1_simd_main`：仅 `tokens==1 & experts==128 & float32 & softmax & renormalize & 无 bias & groups=1 & scale=1.0` 的 64-lane SimdVF 快路径（其余用例保持原 SimtVF）。
-- `moe/pre_gate_up_mega.py` (源 `src/tileops/kernels/ascend/moe/pre_gate_up_mega.py`，SHA256 `80fe2bf06f5ebc7bcf60fb45c47a9db5e338d7b2293b4bdf8c623c3c4a4a8a18`)
-  - `_SKEW_CONFIGS` G 7→8（后被 ds/kimi 全路由 staged 取代）。
-- `moe/down_post_mega.py` (源 `src/tileops/kernels/ascend/moe/down_post_mega.py`，SHA256 `2bc6c22694c9e9e2fca3af6c29adb86ab9e37a98b047d3ed26b978faecc6886d`)
-  - 保持 gpt-oss `160×320×192 st2` 配置（K-tail 与 160×288 st3 实测否决）。
-- `moe/skew_prefill_staged.py` (源 `src/tileops/kernels/ascend/moe/skew_prefill_staged.py`，SHA256 `d1e80c28cb1b4997c37a29ab48d6e13fd1043f8e6f4e82b6cc432454ac79d6a7`)
-  - 新增：ds-v3/kimi-k2 skew prefill 专用 staged 无 Ring 双 GEMM（gated `128×256×128 st3 nmajor` + down `128×256×256 st2 nmajor`）。
-- `moe/single_token_moe.py` (源 `src/tileops/kernels/ascend/moe/single_token_moe.py`，SHA256 `796018d89b15fa036f2c60a63aa763add479af97244d3ea1b17856ac1ddd7e70`)
-  - 新增：56-AIV 双核 b1 GEMV（v2 双缓冲+4 路累加器），作为其他 T==1 形状回退路径保留。
-- `moe/single_token_cube.py` (源 `src/tileops/kernels/ascend/moe/single_token_cube.py`，SHA256 `9493f64ef7a0c59990f6ba03da59d9f63a769ad5a1373df51b9378948ecef553`)
-  - 新增：b1 Direct T=1 Cube（`gate_up_t1` 跳 pre_permute/Sizes + SimdVF epilogue 折入路由权重；`down_t1` 28 块 80/64 列静态分区、L0C 跨 8 路由累加、`tile_k=256`、一次 L0C→GM 写回）。
-- `moe/qwen3_order_mega.py` (源 `src/tileops/kernels/ascend/moe/qwen3_order_mega.py`，SHA256 `b4ae67c7379aeccc2265a4f035eb764fd3ede5e390dd27bc0606f97d344ee1f6`) 与 `moe/down_post_order_mega.py` (SHA256 `65b2abf03373bae04f13d86b8f424547dccff10c3a78d8b64e95a3baf37be4a5`)：qwen3 ordered mega（保持基线配置；双桶/256 tile 变体实测否决）。
-- `moe/pre_permute.py` (源 `src/tileops/kernels/ascend/moe/pre_permute.py`，SHA256 `9c180ac22daff8fba727263e173c4fd727e91633407d9178a6fffe769498f1be`)
-- `moe/post_permute.py` (SHA256 `f2f86855eca2ce4956dc3a50c95a39ee886b8085a1c68ec855caec64983f165e`)
-- `moe/indexed_expert.py` (SHA256 `83f8b6e38a647f5e51a354c2db1dc5fac1624becaf43e29bc400facaefd68e47`)
-- `moe/call_spec.py` (源 `src/tileops/kernels/moe/call_spec.py`，SHA256 `bac759ea769bc9d09680eb06e937432bbb22fe2b7972564bc038eceaa17c833f`)
-- `ops/moe/staged.py` (源 `src/tileops/ops/moe/staged.py`，SHA256 `cc2ae690cbf3a5f239d4f4f886fb2abb5a47efe3c4bf1df46c94827813e396cd`)
-- `ops/moe/routed_expert/fused_routed_expert.py` (源 `src/tileops/ops/moe/routed_expert/fused_routed_expert.py`，SHA256 `6b108e61111be759fc4704ccf938a76ae364cbc47da124a9b8c5f9fc32e782d4`)
-  - 本轮：单 token 分支默认 b1 Direct Cube（其他 T==1 形状回退 GEMV）；`self._skew_routing` 专用 staged 分支（ds/kimi prefill）调用 `skew_prefill_staged.py` 的 gate/down/post 组合，非 skew 均匀路由保持原路径。
+完整运行树指纹为 `beac8201437cd8a523463cf1f9113414e5ebb9f719400aca8e008287a409ea8c`，算法见 [prepare_r34.py](../../FusedMoEExpertsFwdOp/tests/prepare_r34.py)。编译依赖为公开 TileLang 0.1.15 加进程级 [MoE Ring 扩展](../../FusedMoEExpertsFwdOp/tests/moe_ring/)。
 
-## 备份目录 `opt_backup_20261222/`
-
-- `fused_routed_expert.py.orig`、`gemm_grouped.py.orig`、`grouped_gemm.py`、`pre_gate_up_mega.py`：本轮开始前/第一轮改动前原件。
-- `qwen3_order_mega.py.qwen3orig`、`down_post_order_mega.py.qwen3orig`、`down_post_order_mega.py`：qwen3 双桶实验前备份（实验已回退）。
-- `grouped_gemm.py.pre_pref`、`grouped_gemm.py.pre_swigluoai_ends`、`gemm_grouped.py.pre_swigluoai_ends`：中间版本备份。
-- `fused_topk_tuned.py.simd`、`single_token_cube.py.pre_simd`：SimdVF 改动前备份。
-
-代表性能与正确性证据见 `../perf/`（`opt_log.md` §1–§16、`perf.json` 冻结旧值未覆盖）、`../perf_opt/优化方法.md`、`../专家评审材料_语义与本轮优化_20261222.md` 与 `/workspace/.tmp-fusedmoe-mbu/` 原始 run。
+| 快照 | 运行树中的文件 | 内容 | SHA-256 |
+|---|---|---|---|
+| [gemm/grouped.py](gemm/grouped.py) | `src/tileops/kernels/ascend/gemm/grouped.py` | 变更 | `0e539303ce88c2911947dc78c8a68a3ce723f9446da86542782b2f6cf4e7f601` |
+| [moe/down_post_mega.py](moe/down_post_mega.py) | `src/tileops/kernels/ascend/moe/down_post_mega.py` | 变更 | `1c0707da3d0c503ad7cbb7dd44b8015ecf2ecaf696a42fb2c6d4a752701ba52d` |
+| [moe/down_post_order_mega.py](moe/down_post_order_mega.py) | `src/tileops/kernels/ascend/moe/down_post_order_mega.py` | 变更 | `77ebd1c9e19f81320f618617bbd82ff13bd5c3e98b2a02aed4baf850a3105e65` |
+| [moe/grouped_gemm.py](moe/grouped_gemm.py) | `src/tileops/kernels/ascend/moe/grouped_gemm.py` | 变更 | `174170b8b32219c08d53f5da3f503103208cd870bcbaa644850f6334f25a505c` |
+| [moe/post_permute.py](moe/post_permute.py) | `src/tileops/kernels/ascend/moe/post_permute.py` | 变更 | `b27b7731fa0328484e1fa8d6857ead3e55cb436ea1e57be96e4452c3a45a5a3f` |
+| [moe/pre_gate_up_mega.py](moe/pre_gate_up_mega.py) | `src/tileops/kernels/ascend/moe/pre_gate_up_mega.py` | 变更 | `8f1b77ca29ce9258daa8216863cad2f9e68db8db0436e5b42cf83c6a52a8a850` |
+| [moe/pre_gate_up_order_mega.py](moe/pre_gate_up_order_mega.py) | `src/tileops/kernels/ascend/moe/pre_gate_up_order_mega.py` | 变更 | `c84b67d9f0f78a796fe3039c2b57f01bd098e362bc2e2e63541d48a5e0b7bbd9` |
+| [moe/pre_permute.py](moe/pre_permute.py) | `src/tileops/kernels/ascend/moe/pre_permute.py` | 变更 | `0b56d570396a81f180bb9ddf625f80d34f7a4f54be3ca325d0680e5f13aa0772` |
+| [moe/qwen3_order_mega.py](moe/qwen3_order_mega.py) | `src/tileops/kernels/ascend/moe/qwen3_order_mega.py` | 变更 | `16ff6aa2fba8ceb894b537918ad29d86336a60c2cf4199fa1ca50f961da5d4d3` |
+| [moe/single_token.py](moe/single_token.py) | `src/tileops/kernels/ascend/moe/single_token.py` | 变更 | `fcd0393ff67e0c6ae1341db1aec28ad488dfb7723d83bde5ddd091fc270e3b12` |
+| [moe/call_spec.py](moe/call_spec.py) | `src/tileops/kernels/moe/call_spec.py` | 变更 | `c73826bdf632f6d1ec30310950cf29cf775a4228f7e269591579bb850b78a19b` |
+| [ops/moe/routed_expert/fused_routed_expert.py](ops/moe/routed_expert/fused_routed_expert.py) | `src/tileops/ops/moe/routed_expert/fused_routed_expert.py` | 变更 | `437abe2062c00e17d20e0289266ceaf31d733215a8daee0847829f94123a5fdf` |
+| [ops/moe/staged.py](ops/moe/staged.py) | `src/tileops/ops/moe/staged.py` | 变更 | `c1d8f17c82a7a720509e6bfe1290484ff273b1bcf4cab278e4a298c3dd9aafa6` |
+| [moe/indexed_expert.py](moe/indexed_expert.py) | `src/tileops/kernels/ascend/moe/indexed_expert.py` | 沿用 | `83f8b6e38a647f5e51a354c2db1dc5fac1624becaf43e29bc400facaefd68e47` |
+| [ops/moe/fused_moe.py](ops/moe/fused_moe.py) | `src/tileops/ops/moe/fused_moe.py` | 沿用 | `5f7cdf593fd06a8e77a45a650e824c9deb5000c5d0a4fb3b78cf9e0224b62eea` |

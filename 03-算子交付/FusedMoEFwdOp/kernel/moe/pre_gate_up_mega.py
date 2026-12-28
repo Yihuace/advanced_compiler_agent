@@ -28,16 +28,16 @@ BLOCKS_AIV = 56
 
 # (num_tokens, top_k, experts, hidden, ffn, dtype_name) -> (G, tm, tn, tk, st, ring_rows)
 _CONFIGS = {
-    (4096, 8, 256, 7168, 2048, "float16"): (7, 192, 256, 256, 2, 1344),
-    (4096, 8, 256, 7168, 2048, "bfloat16"): (7, 192, 256, 256, 2, 1344),
-    (4096, 8, 128, 4096, 1536, "float16"): (7, 320, 192, 128, 4, 2304),
-    (4096, 8, 128, 4096, 1536, "bfloat16"): (7, 320, 192, 128, 4, 2304),
+    (4096, 8, 256, 7168, 2048, "float16"): (7, 192, 256, 256, 2, 32768),
+    (4096, 8, 256, 7168, 2048, "bfloat16"): (7, 192, 256, 256, 2, 32768),
+    (4096, 8, 128, 4096, 1536, "float16"): (7, 320, 192, 128, 4, 32768),
+    (4096, 8, 128, 4096, 1536, "bfloat16"): (7, 320, 192, 128, 4, 32768),
 }
 # Grouped/skewed routing (routed_scaling_factor != 1 on FusedMoEFwdOp manifests):
 # larger tile_m avoids repeated hot-expert weight reloads and ring_rows covers skew spans.
 _SKEW_CONFIGS = {
-    (4096, 8, 256, 7168, 2048, "float16"): (8, 256, 256, 256, 2, 2560),
-    (4096, 8, 256, 7168, 2048, "bfloat16"): (8, 256, 256, 256, 2, 2560),
+    (4096, 8, 256, 7168, 2048, "float16"): (7, 256, 256, 256, 2, 32768),
+    (4096, 8, 256, 7168, 2048, "bfloat16"): (7, 256, 256, 256, 2, 32768),
 }
 # A/B (2026-12-22): NORMAL_PREF for skewed B caused L2 thrash; keep NOTALLOC_KEEP.
 _SKEW_B_L2_CTRL = "NOTALLOC_KEEP"
@@ -49,7 +49,7 @@ _META_CACHE = {}
 
 
 def compiler_ready() -> bool:
-    return _ascend_transform is not None and hasattr(_ascend_transform, "ScopedMixExtractCube")
+    return _ascend_transform is not None and hasattr(_ascend_transform, "MoeRingExtract")
 
 
 def _mad_k_for(tile_m: int, tile_n: int, tile_k: int) -> int:
@@ -108,7 +108,6 @@ def make_pre_gate_up_megakernel(
     assert tile_k % mad_k == 0
     split_m = _l0_versions(tile_m, mad_k) == 1 and tile_m % 2 == 0
     sub_m = tile_m // 2 if split_m else tile_m
-    max_rows_per_aiv = (ring_rows + BLOCKS_AIV - 1) // BLOCKS_AIV
     chunk = (num_tokens + BLOCKS_AIV - 1) // BLOCKS_AIV
     chunks = ffn // 64
     groups = chunks // 4
@@ -125,7 +124,7 @@ def make_pre_gate_up_megakernel(
         RingG: T.Tensor((2, ring_rows, n), dtype),
         Activated: T.Tensor((numel, ffn), dtype),
     ):
-        T.func_attr({"tilelang_callee_allocated_outputs": 0})
+        T.func_attr({"tilelang_callee_allocated_outputs": 0, "tl.moe_ring": 1})
         with T.Kernel(blocks) as bx:
             with T.Cube():
                 a_l1 = T.alloc_l1((tile_m, tile_k), dtype)
@@ -348,7 +347,7 @@ def make_pre_gate_up_megakernel(
                         )
                         end_row = Ends[e1 - 1]
                         row_count = end_row - start_row
-                        for rk in T.serial(max_rows_per_aiv):
+                        for rk in T.serial(T.ceildiv(row_count, BLOCKS_AIV)):
                             local = rk * BLOCKS_AIV + aiv
                             if local < row_count:
                                 g_row = start_row + local
