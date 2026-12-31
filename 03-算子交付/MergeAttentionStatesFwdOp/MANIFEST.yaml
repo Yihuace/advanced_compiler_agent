@@ -16,10 +16,12 @@ perf:
   aggregation: arithmetic_mean
   mfu: 0.0023
   mbu: 1.1837
+  mfu_equal_weight: 0.0023
+  mbu_equal_weight: 1.1837
   target: 0.9
   met: true
   cases: 5
   cases_met: 5
 verdict: direct
-reason: "5-case 算术平均 MBU 118.37%（逐 case 97.70~142.81%）≥ 90%：ds 两例 ~109.5% 贴读墙（MTE2 96%）、llama 142.8%、ragged 132.3%、qwen3-dcp 97.7%（8.27~8.34us，DMA 地板 7.4us≈105%）"
+reason: "-"
 report: 验收报告.md

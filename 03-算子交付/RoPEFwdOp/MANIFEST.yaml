@@ -18,9 +18,11 @@ precision:
 perf:
   mfu: 0.023989
   mbu: 0.919765
+  mfu_equal_weight: 0.012919335085856968
+  mbu_equal_weight: 0.6979064779896693
   target: 0.90
   met: false
 
 verdict: exempt
-reason: "② 算法/形态：4 个 case MBU 90.6–92.6% 已达标；phi 88.2% 差 0.13 µs 到 90%（gather 0.57 + rotate 曝光 0.33）；decode 14–18% 受 launch 地板；perf10 5 候选+4 方向未过噪声门槛（plateau）。 见验收报告 §3。"
+reason: "逐用例等权 MFU 1.29%、MBU 69.79%，均未超过 90%；原主用例 MBU 91.98% 不作为全量判据，按豁免路径保留。"
 report: 验收报告.md

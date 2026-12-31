@@ -19,6 +19,7 @@ except ImportError:
 
 CATEGORIES = {"sparse_cv", "cv", "other"}
 VERDICTS = {"direct", "exempt", "failed"}
+CATEGORY_TARGET = {"sparse_cv": 0.50, "cv": 0.80, "other": 0.90}
 
 REQUIRED_TOP = ["op", "category", "source_commit", "kernel_commit",
                 "correctness", "precision", "perf", "verdict", "reason", "report"]
@@ -54,6 +55,7 @@ def main():
     corr = m.get("correctness", {}) or {}
     prec = m.get("precision", {}) or {}
     perf = m.get("perf", {}) or {}
+    target = CATEGORY_TARGET.get(m.get("category"))
 
     if not isinstance(corr.get("pass"), bool):
         errors.append("correctness.pass 必须是 true/false")
@@ -66,6 +68,40 @@ def main():
             errors.append(f"perf.{k} 缺失或非数字")
     if not isinstance(perf.get("met"), bool):
         errors.append("perf.met 必须是 true/false")
+
+    # 新验收口径：逐用例等权 MFU 或 MBU 任一严格超过类别阈值即为性能过线。
+    mfu_eq = perf.get("mfu_equal_weight")
+    mbu_eq = perf.get("mbu_equal_weight")
+    has_mfu_eq = isinstance(mfu_eq, (int, float))
+    has_mbu_eq = isinstance(mbu_eq, (int, float))
+    if m.get("verdict") == "direct":
+        if not (has_mfu_eq and has_mbu_eq):
+            errors.append(
+                "direct 必须同时提供 perf.mfu_equal_weight 与 perf.mbu_equal_weight"
+            )
+        elif target is not None:
+            if not (mfu_eq > target or mbu_eq > target):
+                errors.append(
+                    "direct 的等权 MFU/MBU 均未严格超过类别阈值"
+                )
+            expected_met = mfu_eq > target or mbu_eq > target
+            if perf.get("met") != expected_met:
+                errors.append("perf.met 与等权 MFU/MBU 过线结果不一致")
+
+    if m.get("verdict") != "direct" and target is not None:
+        equal_values = [v for v in (mfu_eq, mbu_eq) if isinstance(v, (int, float))]
+        if (
+            corr.get("pass") is True
+            and prec.get("pass") is True
+            and equal_values
+            and any(v > target for v in equal_values)
+        ):
+            errors.append("正确性/精度通过且等权 MFU/MBU 过线，verdict 应为 direct")
+        if (
+            len(equal_values) == 2
+            and perf.get("met") != any(v > target for v in equal_values)
+        ):
+            errors.append("perf.met 与等权 MFU/MBU 过线结果不一致")
 
     # 结论一致性
     if corr.get("pass") is False or prec.get("pass") is False:

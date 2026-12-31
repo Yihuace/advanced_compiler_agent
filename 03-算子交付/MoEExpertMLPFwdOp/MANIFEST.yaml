@@ -15,8 +15,10 @@ precision:
 perf:
   mfu: 0.31637
   mbu: 0.9247
+  mfu_equal_weight: 0.31637
+  mbu_equal_weight: 0.9247
   target: 0.9
-  met: false
-verdict: exempt
-reason: 访存/权重流受限型；v3 净冷 MBU 92.47%（3 组会话）≥ 90%，按 MBU 判据豁免达标
+  met: true
+verdict: direct
+reason: "-"
 report: 验收报告.md

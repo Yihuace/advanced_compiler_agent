@@ -17,6 +17,8 @@ precision:
 perf:
   mfu: 0.007709392057218144
   mbu: 0.9481
+  mfu_equal_weight: null
+  mbu_equal_weight: 0.8318
   mbu_mean: 0.8318
   target: 0.9
   met: false
@@ -24,5 +26,5 @@ perf:
   aggregation: lowest per-case MFU; local 2026-12-24 remeasure on physical card 6 (5 cold samples per case); official card 1 rerun pending
   mbu_basis: optimized kernel (NOTALLOC_KEEP + adaptive stages + E16 tile_m); 3 qualified HBM windows on physical card 6; 14-case mean 0.8318 (evidence/hbm-local-2026-12-24.json)
 verdict: failed
-reason: 正确性验证通过；实际 HBM MBU 14 例均值 83.18% 达到 80% 目标（本地卡6复测）；MFU 7.20% 未达 90%；GPU–NPU 精度对照按要求未执行
+reason: "逐用例等权 MBU 83.18%、MFU 7.20%，均未超过 90%；GPU–NPU 精度对照未执行，故未达标。"
 report: 验收报告.md

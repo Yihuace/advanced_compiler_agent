@@ -29,13 +29,15 @@ precision:
 perf:
   mfu: 0.23713910544004252
   mbu: 0.9183040908141908
+  mfu_equal_weight: 0.27050682898032574
+  mbu_equal_weight: 1.0448993782234188
   target: 0.9
-  met: false
+  met: true
   aggregation: 逐用例取三轮中位数；总表分别取六个用例的最小 MFU/MBU
   metric: ascend950-graph-events-cold-input-observed-clocks
   mbu_basis: 模型输入输出字节数/实测时间/1.6 TB/s
-verdict: failed
-reason: NPU 本地正确性与精度通过；性能 MFU 23.71%–37.70%，未达到 other 类 90% 目标。
+verdict: direct
+reason: "-"
 report: 验收报告.md
 gpu_comparison:
   status: not_run

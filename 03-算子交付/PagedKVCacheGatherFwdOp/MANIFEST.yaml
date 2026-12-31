@@ -16,6 +16,8 @@ perf:
   aggregation: arithmetic_mean
   mfu: 0.053571
   mbu: 1.1504
+  mfu_equal_weight: 0.053571
+  mbu_equal_weight: 1.1504
   target: 0.9
   met: true
   cases: 7

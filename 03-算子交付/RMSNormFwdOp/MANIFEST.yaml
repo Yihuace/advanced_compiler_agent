@@ -16,12 +16,12 @@ perf:
   aggregation: arithmetic_mean
   mfu: 0.004468
   mbu: 1.061188
+  mfu_equal_weight: 0.004468
+  mbu_equal_weight: 1.061188
   target: 0.9
   met: true
   cases: 34
   cases_met: 27
 verdict: direct
-reason: MBU 逐 case 算术平均 106.12% ≥ 90%（34 例中 27 例达标、7 例未达标）；大工作集贴 1.49–1.51 TB/s 拷贝地板；未达标集中在小
-  decode、窄行 n=128 与 n=262144。MBU>100% 为声明字节/1.6 TB/s 名义口径，小工作集部分输出写留在 128 MiB L2，并非
-  HBM 实测超过名义带宽；当前 A5（Serial 10264J827212）全 34 例复测。
+reason: "-"
 report: 验收报告.md

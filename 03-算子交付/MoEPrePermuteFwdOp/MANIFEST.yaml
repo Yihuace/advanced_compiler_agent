@@ -18,6 +18,8 @@ precision:
 perf:
   mfu: 0.0
   mbu: 6.42
+  mfu_equal_weight: 0.0
+  mbu_equal_weight: 0.06422571428571429
   target: 0.9
   met: false
 

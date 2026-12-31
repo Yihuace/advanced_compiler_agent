@@ -59,11 +59,11 @@ def build_table(rows):
         verdict = m.get("verdict", "failed")
         corr_txt = f"✅ {corr.get('cases','?')} 例" if corr.get("pass") else "❌"
         prec_txt = "✅" if prec.get("pass") else "❌"
-        mfu = perf.get("mfu")
+        mfu = perf.get("mfu_equal_weight", perf.get("mfu"))
         mfu_txt = f"{mfu*100:.0f}%" if isinstance(mfu, (int, float)) else "-"
         tgt = perf.get("target", CATEGORY_TARGET.get(m.get("category", "other")))
         tgt_txt = f"{tgt*100:.0f}%" if isinstance(tgt, (int, float)) else "-"
-        mbu = perf.get("mbu")
+        mbu = perf.get("mbu_equal_weight", perf.get("mbu"))
         mbu_txt = f"{mbu*100:.0f}%" if isinstance(mbu, (int, float)) else "-"
         reason = m.get("reason") or "-"
         report_link = os.path.join(

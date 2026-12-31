@@ -18,9 +18,11 @@ precision:
 perf:
   mfu: 0.000000
   mbu: 1.299653
+  mfu_equal_weight: 0.002943406232099976
+  mbu_equal_weight: 0.38848797249507183
   target: 0.90
   met: false
 
 verdict: exempt
-reason: "② 访存/契约：prefill MBU 130%（实测 1:1 混合带宽 ~2.0–2.15 TB/s，超名义 1.6）；decode 2.1–2.5 µs 是 launch 地板；fp8 14.5 µs 受精确 clamp 2.56 µs（torch 语义契约）限制。 见验收报告 §3。"
+reason: "逐用例等权 MFU 0.29%、MBU 38.85%，均未超过 90%；prefill 单例 MBU 130% 仅作诊断，按豁免路径保留。"
 report: 验收报告.md

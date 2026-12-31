@@ -28,9 +28,11 @@ precision:
 perf:
   mfu: 0.161025574
   mbu: 0.904640527
+  mfu_equal_weight: 0.16102557447826088
+  mbu_equal_weight: 0.9046405271739131
   target: 0.90
-  met: False
+  met: true
 
-verdict: exempt
-reason: "MFU 低于 90%：结构上限已见 DESIGN_LIMIT，走豁免（评估分析见验收报告 §3）"
+verdict: direct
+reason: "-"
 report: 验收报告.md

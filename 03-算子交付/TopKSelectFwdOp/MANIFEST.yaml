@@ -17,9 +17,11 @@ precision:
 perf:
   mfu: 0.0006
   mbu: 0.6196
+  mfu_equal_weight: null
+  mbu_equal_weight: null
   target: 0.50
-  met: true
+  met: false
 
-verdict: direct
-reason: "-"
+verdict: failed
+reason: "缺少逐用例等权 MFU/MBU 数据，无法按新口径判定直接达标；原 61.96% 是汇总口径。"
 report: 验收报告.md

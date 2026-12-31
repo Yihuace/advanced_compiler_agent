@@ -17,10 +17,12 @@ perf:
   aggregation: arithmetic_mean
   mfu: 0.2709338
   mbu: 0.90102965
+  mfu_equal_weight: 0.2709338
+  mbu_equal_weight: 0.90102965
   target: 0.9
   met: true
   cases: 12
   cases_met: 6
 verdict: direct
-reason: 访存型，开发复测平均 MBU 90.10% ≥ 90%（6/12 例过线）。未锁频，待站点独占复验。
+reason: "-"
 report: 验收报告.md

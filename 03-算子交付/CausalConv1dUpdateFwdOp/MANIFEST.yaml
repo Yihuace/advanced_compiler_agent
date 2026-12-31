@@ -17,9 +17,11 @@ precision:
 perf:
   mfu: 0.0020
   mbu: 0.9454
+  mfu_equal_weight: 0.00096
+  mbu_equal_weight: 0.456
   target: 0.90
-  met: true
+  met: false
 
-verdict: direct
-reason: "-"
+verdict: failed
+reason: "逐用例等权 MFU 0.096%、MBU 45.60%，均未严格超过纯 Vector 类 90% 阈值；原加权/汇总值不再作为直接达标依据。"
 report: 验收报告.md

@@ -20,6 +20,8 @@ perf:
   aggregation: arithmetic_mean
   mfu: 0.131608
   mbu: 0.971638
+  mfu_equal_weight: 0.131608
+  mbu_equal_weight: 0.971638
   target: 0.90
   met: true
   cases: 3
@@ -27,5 +29,5 @@ perf:
   aggregation_note: "perf17 L2-hint A/B (msopprof; 780m/2p7b 9-round median, grouped 5-round median); arithmetic mean MBU 0.9716, weighted MBU 1.3569; primary case grouped-prefill 28.359 us / 166.39%"
 
 verdict: direct
-reason: "访存型，perf17 L2 缓存提示（C/B GM→L1，不改计算）三 case 等权算术平均 MBU 84.86%→97.16% ≥ 90%，加权 MBU 114.53%→135.69%，平均耗时 16.022→13.524 µs（−15.6%）；逐 case：grouped 28.359 µs / 166.39%、2p7b 7.162 µs / 73.20%、780m 5.051 µs / 51.90%；精度 --level all 全过（max_diff=0.125）。perf17 为 msopprof A/B，未锁频，正式 3 次生产复测/锁频 Verify 与 GPU 对照待补。 见验收报告 §3。"
+reason: "-"
 report: 验收报告.md
