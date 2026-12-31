@@ -1,7 +1,7 @@
 # 源码来源
 
-- 新仓基线：xiaolv-667/advanced_compiler_agent，7431a58ecb83f3101344b8627e7d99bb70cca160。
-- 旧优化来源：Op-Development/tilelang-ascend-npu-ops，op/convolution/conv2d-liqianrui，5bd52331b659aaf498bd080152d9e60f7de4da4b。
+- 新仓基线：advanced_compiler_agent，7431a58ecb83f3101344b8627e7d99bb70cca160。
+- 旧优化来源：Op-Development/tilelang-ascend-npu-ops，op/convolution/conv2d-case-g，5bd52331b659aaf498bd080152d9e60f7de4da4b。
 - 当前保留版本：027b＋030；原始 950 baseline 同时保留用于同环境对照。
 - 新仓代码提交：f947d5c7e0e6b602112ee18a04935b620d1ac27f。
 

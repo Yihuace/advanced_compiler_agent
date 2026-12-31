@@ -293,7 +293,7 @@ O3→R3（32 步行前缀保留为 5 步 HS 扫描，意图「log/线性少步�
 5. `sorted_token_ids`：先把全部 `P` 个槽写成哨兵 `numel`，再把每条路由索引写进其 expert 区段的
    `[cs_e, cs_e + cnt_e)` 内（**互异槽位，expert 内部顺序未定义**）。
 
-适用场景：MoE decode / 小 prefill 的 token 分发（每步路由数 < 1024 且专家数 ≤ 32）。性能口径：
+适用场景：MoE decode / 小 prefill 的 token 分发（每步路由数 < 1024 且技术评审数 ≤ 32）。性能口径：
 `flops = 0`（纯整型索引重排），按延时 / 访存 / 发射评估。
 
 本 kernel **不产生 `cumsum` 输出**（与 align 段不同：前缀和是 UB 内部量），三个输出与另两条路径逐项同契约。

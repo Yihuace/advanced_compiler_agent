@@ -2,7 +2,7 @@
 
 一手证据：在 NPU 上跑交付实现，对**甲方交付仓自带的**参考实现与判定函数实测（不再引用任务 L0）。
 
-- 脚本：`team/lixing/work/landing/precision_client_ref.py`（可复跑；不改甲方任何代码）
+- 脚本：`workspace/work/landing/precision_client_ref.py`（可复跑；不改甲方任何代码）
 - 参考实现：甲方 `workloads/attention/gqa/dense.py::GQADenseDecodeWorkload.ref_program`（FP32）
 - 判定函数：`GQADenseDecodeWorkload.verification` → `dense_gqa_verification(float16)` → `Exact(rtol=atol=1e-3)`
 - 代表 case：`qwen3-30b-1k-float16`（float16）
@@ -17,4 +17,4 @@
 | 3 | 1236 | 1.000000000 | 1.913e-05 | 6.104e-05 | PASS |
 
 > `metric` 只取 `cos_sim`/`rel_err`（MANIFEST 约束）；真正判据是甲方 `verification`，结果见 `client_verification_pass`。
-> 说明与限制见 `team/lixing/work/landing/precision_client_ref_report.md`。
+> 说明与限制见 `workspace/work/landing/precision_client_ref_report.md`。

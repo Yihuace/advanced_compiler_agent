@@ -1,4 +1,4 @@
-# MLAVarlenBwdOp — Stage 4 task perf7：rank-2 跨步区域 dQ 原子（团队经验杠杆验证）
+# MLAVarlenBwdOp — Stage 4 task perf7：rank-2 跨步区域 dQ 原子（项目经验杠杆验证）
 
 - 算子：`MLAVarlenBwdOp`（packed/THD MLA prefill backward）。一次调用 = `Range`×2 + `ZerosLike` +
   N×`_bwd_main`（按 head slab 多次 launch）+ `_delta_main` + `_dq_land_main`。
@@ -65,7 +65,7 @@ smoke（`mla-varlen-bwd-smoke-bfloat16/float16`）只做精度、不采性能。
   一次 DMA 完成 64 行跨步区域原子。
 - 候选把目标改成 rank-2 视图 `dq_acc[qoff:qoff+BM, h*D:(h+1)*D]`（host 侧 `(T_q, H*D)` 视图），
   对同一几何（H=4 与 H=128、含生产 `total_kv=32768`）生成的 **设备码与基线逐字节相同**。
-- 因此团队经验里的「224→32 ns/行」收益（把慢的逐元素/块原子换成区域原子）在本工具链上**已由现有
+- 因此项目经验里的「224→32 ns/行」收益（把慢的逐元素/块原子换成区域原子）在本工具链上**已由现有
   4-D 写法实现**，rank-2 重写无法再改变指令、descriptor、burst 数或地址算术。
 
 > 早期尝试过在 kernel 内 `T.view(dq_acc, (T_q, H*D))`：H=4 也能生成相同指令，但 H=128 生产几何触发
@@ -148,7 +148,7 @@ smoke（`mla-varlen-bwd-smoke-bfloat16/float16`）只做精度、不采性能。
 
 - **达到**：`dk/dv` 全几何逐位、`dq` 在容差内、L0/L1、尾几何全过。
 - **未达到**：rank-2 杠杆无收益；mixed 384.3 ms（目标 365）、8x4k 133.1 ms（目标 128）。
-- **根因**：生产 4-D 原子目标已 lower 成单条 `asc_copy_l0c2gm` 跨步区域（每行连续 D），即团队经验的
+- **根因**：生产 4-D 原子目标已 lower 成单条 `asc_copy_l0c2gm` 跨步区域（每行连续 D），即项目经验的
   「rank-2 区域原子」形态；地址形态无可再改。dq 原子段 81.7 ms（mixed）由 store-atomic 的读改写语义决定。
 - 中止条件：`blocked`（该杠杆在当前工具链结构性无效），按实测如实交付。
 
@@ -166,7 +166,7 @@ smoke（`mla-varlen-bwd-smoke-bfloat16/float16`）只做精度、不采性能。
 1. **后台任务重复**：一次 background 启动被误判为「exited」后实际仍在跑，与第二次 A/B 并发抢同一张卡，
    首次读数 mixed 942 ms（真值 384 ms）、spread 14%。教训：跑性能前必须 `npu-smi info` + `pgrep` 确认无
    并发进程；单卡任务的 A/B 用前台 + 明确超时，或脚本内先 `pkill` 再启动。
-2. **杠杆结论必须先做代码生成对拍**：团队经验绑定的是「4-D 固定下标 → 逐元素慢原子」的实现；本仓库
+2. **杠杆结论必须先做代码生成对拍**：项目经验绑定的是「4-D 固定下标 → 逐元素慢原子」的实现；本仓库
    该写法已 lower 成区域原子。直接套用会浪费一轮完整 L0/L1/测量。建议 pattern-library 的 atomic 条目加
    「先 dump `asc_copy_l0c2gm` descriptor 判形态，再决定是否重写」的前置步骤。
 3. **in-kernel `T.view` 的 int32 边界**：`T.view(dq_acc,(T_q,H*D))` 在 H=128/大 token 数下编译期索引算术

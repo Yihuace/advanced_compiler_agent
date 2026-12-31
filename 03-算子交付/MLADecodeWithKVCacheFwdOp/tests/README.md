@@ -2,9 +2,9 @@
 
 从本算子交付目录执行：
 
-    TILEOPS_PHYSICAL_DEVICE=1 bash tests/run.sh /home/db/mla_decode_recheck
+    TILEOPS_PHYSICAL_DEVICE=1 bash tests/run.sh /workspace/results/mla_decode_recheck
 
-默认加载 /home/db/tileops-env/activate.sh，也可设置 MLA_ENV_SCRIPT。输出目录必须在仓库之外，包含 JIT/pytest 缓存、guard 日志、manifest 结果及边界测试 JUnit。
+默认加载 /opt/tileops-env/activate.sh，也可设置 MLA_ENV_SCRIPT。输出目录必须在仓库之外，包含 JIT/pytest 缓存、guard 日志、manifest 结果及边界测试 JUnit。
 
 tests/npu_guard.py 使用本机既有的 DSMI 查询与跨任务共享锁，只允许用户指定的物理 0–3 号卡，要求启动前健康且空闲。host PID 到容器 PID 的映射来自 npu-smi；标为 <INVALID> 且容器内已无进程的残留项单独记录，不视作运行任务。正确性入口使用 --record-conflicts：启动后若有锁外任务进入，记录并发并继续数值校验；设备告警仍中止。此模式不用于性能测量。
 

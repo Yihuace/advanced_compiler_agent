@@ -8,6 +8,6 @@ run_root=${KDA_RESULTS_ROOT:-/tmp/kda-fwd-results}
 run_dir="$run_root/$(date -u +%Y%m%dT%H%M%S)-device$TILEOPS_PHYSICAL_DEVICE"
 mkdir -p "$run_root"
 python "$package/perf/npu_guard.py" run \
-  --owner liqianrui/kda-newrepo --wait 43200 --timeout 14400 -- \
+  --owner workspace/kda-newrepo --wait 43200 --timeout 14400 -- \
   python "$package/perf/measure.py" --run-dir "$run_dir" "$@"
 python "$package/perf/summarize.py" "$run_dir"

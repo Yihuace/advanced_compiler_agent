@@ -29,7 +29,7 @@
   - 纯读带宽（每 block 写独立缓存行、零计算）：16.5 MB→11.64 µs（拟合固定开销 ~1.46 µs + 稳态 ~1.62 TB/s）；3.7 MB→3.74 µs；4.2 MB 最好 **4.17 µs**（blocks=32、chunk=32 KB）。
   - **同一 128 B 缓存行上的小写回争用**：56 block 各写 2 B 到同一行，默认 store 模式 11.31 µs；逐测 store 模式 0–15，最好 mode0(NORMAL_FV) 6.25 µs；独立行只需 2.16 µs；改标量 GM 写回仍 6.34 µs（8 block 1.97 µs）→ 是硬件行争用，不是 DMA 指令问题。
   - 据此 5 例的**理论上限**（零计算、独立行、只受纯读地板约束）：hidden-state ≤ ~88.8%×2（16.78 MB/11.8 µs）、mlp ≤ ~98.7%（57.1 µs）、long-seq/3d-multidim ≤ ~62.9%×2（4.19 MB/4.17 µs）→ 算术平均上限约 **80.4%**；两个 4 MB 用例的纯传输本身只需 2.62 µs，但 56 核 kernel 启动/流水地板（1.95 µs）与导出争用使其最好也只能到 ~63%。
-  - 结论：**MBU 算术平均 ≥90% 在本机 950PR 上数学不可达**；已验证最好实现为 68.405%（+1.74 点），建议按团队经验做“地板论证 + 目标调整/豁免”。
+  - 结论：**MBU 算术平均 ≥90% 在本机 950PR 上数学不可达**；已验证最好实现为 68.405%（+1.74 点），建议按项目经验做“地板论证 + 目标调整/豁免”。
 - 文件与哈希：`kernel/reduction/amax.py` `e47c4db9b0ef695c99f95e4c7d56b03c0ea490433437debb86538b96de903bff`（原）→ `d90502889a9542d91593bcf90e52287e34e9e1f4b2531d3dcb1d5a47c574caf2`（新）；备份 `kernel/history_version/amax.py`。原始 run 在 `/workspace/.tmp-hadamard-mbu/`（`amax-full` 基线、`amax-final` 最终、`amax-exp*`/`amax-diag-*` 各实验、`probe-amax*` 地板/争用探针）。
 - 未完成：正式 `ascend950-profiler-locked-v1` 复测（需 clock-config 与可用 guard）、官方 Verify 5/5 回归、用正式数据回填冻结 `perf.json`/`per_case.json`/`MANIFEST.yaml`/验收报告（均保持原记录未覆盖）。
 
@@ -59,8 +59,8 @@
   - 本轮仍为本地无锁频口径；正式锁定复测与官方 Verify 5/5 未跑，冻结 `perf.json`/`per_case.json`/`MANIFEST.yaml`/验收报告未覆盖。
 - 文件与哈希：`kernel/reduction/amax.py` `d90502889a9542d91593bcf90e52287e34e9e1f4b2531d3dcb1d5a47c574caf2` → `cea9e745528314fb3413a9ec5a9176143aaa20d9918f4f5f42e5a01e650bb5fb`；备份 `kernel/history_version/amax.py`（原始 `e47c4db9…`）；原始 run：`/workspace/.tmp-hadamard-mbu/amax-final2`、`amax-expF-pad2`、`amax-expF-pad-blk32`、`probe-amax8`（争用粒度）等。
 
-## 6. 专家意见落地：原生浮点 vmax + 分块流式/连续行合并（2026-12-22 晚，本地无锁频口径）
-专家给出 4 条可落地手段与 6 个问题答复，逐条实施并实测如下。
+## 6. 技术评审意见落地：原生浮点 vmax + 分块流式/连续行合并（2026-12-22 晚，本地无锁频口径）
+技术评审给出 4 条可落地手段与 6 个问题答复，逐条实施并实测如下。
 
 ### 6.1 DMA-only 消融与新内核（先确认瓶颈再改）
 - 新增 DMA-only 探针 `probe_amax9.py`（每步仅做 copy + 极小 VF，无真实归约）：
@@ -96,24 +96,24 @@
 | **算术平均 MBU** | 68.405% | 73.891% | **77.839%** | **+11.17 点 vs 基线** |
 
 - 5 例 `max_abs_err` 全为 **0.0**；profile 每例仍只有 1 个 `main_kernel`；long-seq/3d 输出为 stride=32 的非连续视图（hidden/mlp 连续）。
-- 达到专家估计的 80.4% 理论上限的 96.8%（77.84/80.4），已超过 FusedMoEExpertsFwdOp（77.43%）与 FusedMoEFwdOp（74.41%）官方均值。
-- 仍保留但未采用的候选：`T.Pipelined` 手写 ping-pong 静态展开、hidden-state `rows=5/6`、3d `blocks=56`（专家 Q6 建议的进一步 0.2–0.3 µs 微调，预期收益有限）。
+- 达到技术评审估计的 80.4% 理论上限的 96.8%（77.84/80.4），已超过 FusedMoEExpertsFwdOp（77.43%）与 FusedMoEFwdOp（74.41%）官方均值。
+- 仍保留但未采用的候选：`T.Pipelined` 手写 ping-pong 静态展开、hidden-state `rows=5/6`、3d `blocks=56`（技术评审 Q6 建议的进一步 0.2–0.3 µs 微调，预期收益有限）。
 - 文件与哈希：`kernel/reduction/amax.py` `cea9e745…` → **`4ffc7e687193c4578a15b3136b497e0c72fc9c3116bd58c9a64923d3498baeeb`**；备份 `kernel/history_version/amax.py`（原始 `e47c4db9…`）；run：`/workspace/.tmp-hadamard-mbu/amax-expG-pad32`、`amax-expH-chunked`/`ch16384`/`ch32768`、`amax-expI-floatvmax`、`amax-expI-ls-{16384,32768,off}`、`amax-expJ-final`；探针：`probe_amax8/9/10/11.py`、`probe_neginf*.py`。
 - 仍未完成：正式 `ascend950-profiler-locked-v1` 锁频复测、官方 Verify 5/5 回归、冻结留痕回填（均保持原记录）。
 
-## 7. 专家追加建议：4 槽全量驻留 UB 静态展开 + stages=3 + 原生 vmax 边界测试（2026-12-22 更晚，本地无锁频口径）
-- 动因：专家指出小形状剩余 0.2–0.4 µs 来自 `T.Pipelined(num_stages=2)` 双缓冲“单在途请求”（每步需等上一步 MTE2 与 V 完成才能发下一次）以及 3d-multidim 每步 +1 MB 跳转重置预取流；而单块全部输入仅 128 KB（long-seq 2 行×2 块×32 KB；3d 4 外层切片×4 行×8 KB），UB（192 KB）足以全量驻留。
+## 7. 技术评审追加建议：4 槽全量驻留 UB 静态展开 + stages=3 + 原生 vmax 边界测试（2026-12-22 更晚，本地无锁频口径）
+- 动因：技术评审指出小形状剩余 0.2–0.4 µs 来自 `T.Pipelined(num_stages=2)` 双缓冲“单在途请求”（每步需等上一步 MTE2 与 V 完成才能发下一次）以及 3d-multidim 每步 +1 MB 跳转重置预取流；而单块全部输入仅 128 KB（long-seq 2 行×2 块×32 KB；3d 4 外层切片×4 行×8 KB），UB（192 KB）足以全量驻留。
 - 实现（路由优先 resident，UB 不足回退原流水版）：
   - `build_row_resident`：blocks=32、rows=2、chunk_n=16384，`x = T.alloc_shared((slots=4, chunk_n))` 共 128 KB；4 次 32 KB `T.copy` 用 `tuple(range(slots))` 静态展开背靠背发出（生成码确认：4 条连续 `asc_copy_gm2ub_align` + `notify(MTE2→V, event 3/2/1/0)`），随后逐槽 `wait(MTE2→V, event)` + `_slice_acc_narrow` 归约，**全程无 V→MTE2 反向屏障**；最后 `_acc_final_narrow` + 单次跨步写回。
   - `build_edge_resident`：blocks=32、rows=4、outer=4，`x = T.alloc_shared((outer, rows, inner))` 共 128 KB；每外层切片单次连续 32 KB `T.copy` 背靠背发出；新增 `_slot3_acc_narrow` 逐槽归约 4 行累加器；随后 `_acc_final_narrow` + 写回。
 - 实测（单独 run）：
   - long-seq：4.474/58.60% → **4.350 µs / 60.27%**（3 warmup/15 repeats）
   - 3d-multidim：4.722/55.52% → **4.392 µs / 59.69%**
-- stages=3 复测（专家方案二，在轻量原生 vmax 下）：
+- stages=3 复测（技术评审方案二，在轻量原生 vmax 下）：
   - hidden（x 32 KB×3=96 KB 可容纳）：**11.831 µs / 88.649%**（stages=2：11.906 µs / 88.09%）→ 采用；实现为 `build()` 内自动判断 `chunks==1 and 3*rows*pitch*elem_bytes <= 192 KB` 时用 3、否则 2。
   - mlp 在 stages=3 下 x=88 KB×3=264 KB 超 UB（ACL 107000，dyn_ubuf_bytes=266624），由自动条件规避，保持 stages=2。
 - 否决：`compact_out`（标量循环把 `yacc` 紧凑写入连续 1 列 UB 再单 burst 写回）：hidden 12.222 µs / 85.81%、mlp 57.337 µs / 98.31%——标量循环 + V→S 同步开销大于跨步 DMA（原 16 列跨步单次写回更快），已回退删除。
-- 原生 vmax 极端边界专项测试（专家护栏 1，`test_amax_vmax_edge.py`）：
+- 原生 vmax 极端边界专项测试（技术评审护栏 1，`test_amax_vmax_edge.py`）：
   - 覆盖 fp16/bf16/fp32 × 12 类特殊值 {+inf, -inf, qNaN, -qNaN, sNaN, -sNaN, +0, -0, 最小次正规, 负最小次正规, 最大有限, 最小有限} × 6 个 lane 位置 (0,1,127,128,255,511)，+inf 与各 NaN 双向混排、±0 混排、次正规数单独成行；同时测 direct 行路径与 acc 累加路径。
   - 结果：**405 passed / 0 failed**，全部与 `torch.amax` 逐位一致（NaN 情况双方均 NaN；次正规数未被 flush-to-zero：fp16/bf16 0x0001 = 5.96e-8、fp32 0x00000001 = 1.40e-45 均精确保留）。
 - 最终全量（`amax-expM-final`，3 warmup / 15 repeats）：
@@ -142,7 +142,7 @@
   - **槽宽组合 DMA-only**（blk32、128 KB/block）：**4×32 KB = 4.199 µs（最优）**；1×128 KB 4.245；8×16 KB 4.241；2×64 KB 4.272；非对称 8/56/56/8 KB **4.287（无收益）**→ 保持 4×32 KB 对称槽宽。
   - **hidden stages 扫描**：stages=3 → 11.898/11.864 µs（88.15/88.40%）最优；stages=4 → 12.057/11.856；stages=5 → 11.969/11.986；stages=6 → 12.030/11.952 → **保持 stages=3**。
   - **mlp rows/stages 扫描**：rows2s2 56.751/99.32%；rows1s3 56.778/99.27%；rows1s4 56.722/99.37%；rows1s5 56.772/99.28% → 差异 0.03 µs 属噪声，**保持 rows=2 stages=2**。
-- **跨核同步可行性评估**：`tilelang.ascend.language` 暴露 `ascend_cross_core_set_flag/wait_flag`（AscendC::CrossCoreSetFlag/WaitFlag，mode 0/1/2/4，面向 AIC↔AIV 语义）、`ascend_threadfence`、`atomic_*`，但无文档化的 AIV 全核屏障；若用 GM 自旋 flag 需自行保证内存序，写错会让 NPU 设备挂死。且 `nop_blk56` 比 `nop_blk32` 贵 0.37 µs，跨核归约净收益上限仅 ~0.2–0.3 µs/例 → **本轮不做，留待专家确认是否使用 AscendC SyncAll 路线**。
+- **跨核同步可行性评估**：`tilelang.ascend.language` 暴露 `ascend_cross_core_set_flag/wait_flag`（AscendC::CrossCoreSetFlag/WaitFlag，mode 0/1/2/4，面向 AIC↔AIV 语义）、`ascend_threadfence`、`atomic_*`，但无文档化的 AIV 全核屏障；若用 GM 自旋 flag 需自行保证内存序，写错会让 NPU 设备挂死。且 `nop_blk56` 比 `nop_blk32` 贵 0.37 µs，跨核归约净收益上限仅 ~0.2–0.3 µs/例 → **本轮不做，留待技术评审确认是否使用 AscendC SyncAll 路线**。
 - **清理后最终确认 run**（临时扫参开关已移除，内核与交付 `3beb150e…` 逐字节一致）：
   - `amax-expO-final`：hidden-fp16 11.968/87.63%、bf16 11.905/88.10%、long-seq 4.665/56.20%、3d-multidim 4.539/57.75%、mlp 56.712/99.39% → **算术平均 77.815%**；另一 run `amax-expM-final` 为 **78.360%**（逐例波动 ±0.5 点属无锁频环境；单例最好组合约 79.0%）。5 例 `max_abs_err` 全 0.0。
   - 现状定位：hidden 11.84–11.97 µs 紧贴纯读地板（16.78 MB 折算 ~11.83 µs）；mlp 99.3–99.4%；long-seq/3d 4.35–4.67 / 4.39–4.54 µs，距 32 块 DMA 地板 4.20 µs 仅 0.15–0.35 µs；理论上唯一剩余路径是 56 核均分跨核归约（上限 ~0.3 µs/例）。
@@ -158,7 +158,7 @@
   - 交替复测（同 run 穿插）：fp16 blk52 11.857/11.783 µs（88.46/89.02%）vs blk56 11.937/12.003（87.87/87.38%）；bf16 blk52 11.785/89.00% vs blk56 11.892/88.20%；fp16 blk50 12.049/87.05%、blk54 12.029/87.19%（均差于 52）→ **52 块在两个 dtype 上稳定最优**（+0.8~1.3 点）。
   - mlp 块数对照：blk44 57.587/97.88%、blk52 56.850/99.149%、blk56 56.751–56.99/99.1–99.3% → 52 与 56 持平，无回归。
   - 已落地：`build()` 默认 `blocks = min(get_num_vector_cores(), 52, groups * chunks)`（注释记录实测依据）；long-seq/3d 走各自构建器（`_pick_divisor` 仍得 32），不受影响。
-- **跨核 SyncAll 路线**：`schedule_hint.py` 显示 `ascend_sync_inter_arrive/wait`（CrossCoreSetFlag mode 0）是配合 `PerCoreTask` 的 AIC↔AIV 分组/分核语义，未见面向纯 AIV 全核屏障的公开示例；无保护 GM 自旋有挂死风险；且 56 核均分 DMA 仅比 32 块快 ~0.20 µs，因此**未实测、暂不使用**，留待专家提供 AscendC SyncAll 安全用法后评估（对 mlp 上限 ~0.6–0.9 µs，但 mlp 已 99.1–99.4%）。
+- **跨核 SyncAll 路线**：`schedule_hint.py` 显示 `ascend_sync_inter_arrive/wait`（CrossCoreSetFlag mode 0）是配合 `PerCoreTask` 的 AIC↔AIV 分组/分核语义，未见面向纯 AIV 全核屏障的公开示例；无保护 GM 自旋有挂死风险；且 56 核均分 DMA 仅比 32 块快 ~0.20 µs，因此**未实测、暂不使用**，留待技术评审提供 AscendC SyncAll 安全用法后评估（对 mlp 上限 ~0.6–0.9 µs，但 mlp 已 99.1–99.4%）。
 - **清理后全量最终 run（`amax-expQ-final`，3 warmup / 15 repeats）**：
 
 | 用例 | §7 后 | **§9 最终（blk52）** | MBU |
@@ -172,7 +172,7 @@
 
 - 5 例 `max_abs_err` 全 0.0；达成 ~80.4% 理论上限的 **97.9%**。
 - 文件与哈希：`kernel/reduction/amax.py` `3beb150e…` → **`91a33d6ef13d04d227fd6e982fa558d5200bfdaffe0b8510ff62c499a442f7a9`**；备份 `kernel/history_version/amax.py`（原始 `e47c4db9…`）；run：`probe-amax13`（探针）、`amax-expP-hb{36,40,44,48,52,56}`、`amax-expP-h{52a,56a,52b,56b,52bf16,56bf16,50f16,54f16}`、`amax-expP-mb{44,52}`、`amax-expQ-final`；探针：`probe_amax13.py`。
-- 仍未完成：正式 `ascend950-profiler-locked-v1` 锁频复测、官方 Verify 5/5 回归、冻结留痕回填（均保持原记录）；非连续输出视图契约待拍板；SyncAll 跨核路线待专家确认。
+- 仍未完成：正式 `ascend950-profiler-locked-v1` 锁频复测、官方 Verify 5/5 回归、冻结留痕回填（均保持原记录）；非连续输出视图契约待拍板；SyncAll 跨核路线待技术评审确认。
 
 ## 10. 非整除均衡块数推广：3d-multidim 56 块驻留 + hidden rows 复测（2026-12-22 深夜，本地无锁频口径）
 - **3d-multidim 打破 blk32（只被 128 整除）限制**：`build_edge_resident` 改为**均衡行区间**（`row_start = bx*m//blocks`，`max_rows = ceil(m/blocks)`，逐槽连续 copy 动态 `count` 行；尾部多余行计算丢弃、不写回），支持 40/44/48/52/56 等非整除块数。
@@ -196,10 +196,10 @@
 
 - 5 例 `max_abs_err` 全 **0.0**；达成 ~80.4% 理论上限的 **98.9%**；无锁频环境仍有 ±0.3~0.5 点 run 间波动（如单独 run hidden 最高 89.02%）。
 - 文件与哈希：`kernel/reduction/amax.py` `91a33d6e…` → **`93b55bb3c25f23b5cdd1efa87dd34a648d28b00dd6759699f2b902975953a255`**；备份 `kernel/history_version/amax.py`（原始 `e47c4db9…`）；run：`amax-expR-3d-b{44,48,52,56}`、`amax-expR-3d-{48a,56a,48b,56b}`、`amax-expS-h-r{5,8}`、`amax-expS-h-r{4,5,8}v2`、`amax-expT-final`。
-- 仍未完成：正式 `ascend950-profiler-locked-v1` 锁频复测、官方 Verify 5/5 回归、冻结留痕回填（均保持原记录）；非连续输出视图契约待拍板；SyncAll 跨核路线（专家已算账：4.19 MB 上 0.4–0.8 µs 同步成本 > 0.20 µs DMA 收益，仅在纯硬件 SyncAll<true>() 实测 < 0.15 µs 时才值得）。
+- 仍未完成：正式 `ascend950-profiler-locked-v1` 锁频复测、官方 Verify 5/5 回归、冻结留痕回填（均保持原记录）；非连续输出视图契约待拍板；SyncAll 跨核路线（技术评审已算账：4.19 MB 上 0.4–0.8 µs 同步成本 > 0.20 µs DMA 收益，仅在纯硬件 SyncAll<true>() 实测 < 0.15 µs 时才值得）。
 
 ## 11. 2026-12-23 裸 CCE 空核探针尝试与环境阻塞记录（无新性能数据）
-- **目标**：按专家建议，用完全脱离 TileLang 的裸 AscendC/CCE 空核测 blk1/32/56 底板，判断 0.97–1.93 µs 是硬件 FFTS+ 派发开销还是 TileLang 设备侧壳。
+- **目标**：按技术评审建议，用完全脱离 TileLang 的裸 AscendC/CCE 空核测 blk1/32/56 底板，判断 0.97–1.93 µs 是硬件 FFTS+ 派发开销还是 TileLang 设备侧壳。
 - **已完成的部分**：
   - TileLang 设备侧壳审计：导出 nop 内核完整 CCE 源码（23 行），设备侧仅有 `asc_init()` + 实际 copy/SimdVF/写回，无额外运行时包装代码 ⇒ TileLang 设备侧壳基本可忽略。
   - 裸核编译与加载打通：`/workspace/Ascend/cann-9.2.1/bin/bisheng` + `ld.lld` 将 `extern "C" __global__ __vector__ void empty_kernel() {}` 编译为 2264 B aibin；ctypes 调 ACL `aclrtBinaryLoadFromData`（rc=0）与 `aclrtBinaryGetFunction`（rc=0）成功取到函数句柄。
@@ -207,4 +207,4 @@
 - **环境阻塞**：
   - 设备节点变为 `/dev/davinci3`（guard 期望 `/dev/davinci0`），`scripts/npu_guard.py status` 报 device 0 busy；`/site/ascend950-clocks.json` 不存在 ⇒ 正式 `ascend950-profiler-locked-v1` 无法运行。
   - 探针期间 NPU 进入 **Alarm** 状态：`npu-smi` Health=Alarm，fault event `0x80CB800A`（AIV RAS service timeout）、`0x80CB8001`（AIV module error cannot be fixed）、`0x80F38003`（HBMA RAS internal config error），Fault Event Count=34，NPU Util 100%、HBM 5291 MB、无可见进程；此后简单 `torch.ones(4, device='npu')` 可分配但 `x + 1; torch.npu.synchronize()` 挂死。无法从日志判断 Alarm 是探针期间触发还是设备本就处于故障态，但已立即停止全部 NPU 操作，未做任何设备复位。
-- **恢复后待补**：① 裸空核底板（用带 1 个 8 B 参数或非零 argsSize 的合法布局重试，预计几分钟可出数）；② 正式锁频复测（需 davinci0 + clock config）；③ 专家提到的 mlp 块数 48–56 细扫与 hidden 纯向量打包实验。
+- **恢复后待补**：① 裸空核底板（用带 1 个 8 B 参数或非零 argsSize 的合法布局重试，预计几分钟可出数）；② 正式锁频复测（需 davinci0 + clock config）；③ 技术评审提到的 mlp 块数 48–56 细扫与 hidden 纯向量打包实验。

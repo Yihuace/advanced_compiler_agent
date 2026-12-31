@@ -1,8 +1,7 @@
 op: MergeAttentionStatesFwdOp
-owner: fanfangfei
 category: other
 source_commit: "7431a58"
-kernel_commit: "2362d1e (基线快照) + 2026-12-22..24 fanfangfei 优化增量（同步仓 main 58b91d65）"
+kernel_commit: "2362d1e (基线快照) + 2026-12-22..24 case-b 优化增量（同步仓 main 58b91d65）"
 correctness:
   pass: true
   cases: 5

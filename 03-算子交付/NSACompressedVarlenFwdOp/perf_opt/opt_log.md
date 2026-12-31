@@ -2,7 +2,7 @@
 
 ## 复用实现
 
-从原团队仓库的 NSA 优化提交 `278f336484daf4834577d7a20ca9072e90ef060e` 复用已验证的 950PR kernel。当前新仓已有接入，本次替换同一 Ascend kernel 文件，保持现有公开 Op、manifest 和 workload。
+从原项目仓库的 NSA 优化提交 `278f336484daf4834577d7a20ca9072e90ef060e` 复用已验证的 950PR kernel。当前新仓已有接入，本次替换同一 Ascend kernel 文件，保持现有公开 Op、manifest 和 workload。
 
 - 将 8 个 token 与 32 个 query head 合并成一个计算块，增加 Cube 运算规模，复用同一压缩 K/V。
 - Q 分成 4 个子块，使用两组 L0B 缓冲并安排 Cube–Vector 流水，减少搬运与计算的串行等待。

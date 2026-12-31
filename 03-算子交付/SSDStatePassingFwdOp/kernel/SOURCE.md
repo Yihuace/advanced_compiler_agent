@@ -1,10 +1,10 @@
 # Kernel 来源
 
 - 算子：`SSDStatePassingFwdOp`
-- 来源仓：`yyttt6/TileOPs`，分支 `ascend950`
+- 来源仓：`TileOPs`，分支 `ascend950`
 - 基线 commit：`10f335b`（GPU 参考实现随仓）
 - 交付快照 kernel commit：`4230fb7`（`scans.py` / `chunks.py`）
-- **2026-12-22 ~ 12-24 优化增量（fanfangfei）**：新增下列 11 个文件；`scans.py`、`chunks.py` 未改
+- **2026-12-22 ~ 12-24 优化增量（case-b）**：新增下列 11 个文件；`scans.py`、`chunks.py` 未改
 
 ## 快照文件
 

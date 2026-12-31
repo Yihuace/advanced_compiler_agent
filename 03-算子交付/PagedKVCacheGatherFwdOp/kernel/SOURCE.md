@@ -1,9 +1,9 @@
 # Kernel 来源
 
 - 算子：`PagedKVCacheGatherFwdOp`
-- 来源仓：`yyttt6/TileOPs`，分支 `ascend950`
+- 来源仓：`TileOPs`，分支 `ascend950`
 - 基线 commit：`10f335b`；生效 kernel commit：`4230fb7`（交付快照）
-- **2026-12-22/23 优化增量（fanfangfei）**：新增 `paged_cache_gather_l2/v3/v4.py`，并改 `CallSpec`（`total`）与 ops 调用点（仅 V3/V4 打开时传 `total`）
+- **2026-12-22/23 优化增量（case-b）**：新增 `paged_cache_gather_l2/v3/v4.py`，并改 `CallSpec`（`total`）与 ops 调用点（仅 V3/V4 打开时传 `total`）
 
 ## 快照文件
 

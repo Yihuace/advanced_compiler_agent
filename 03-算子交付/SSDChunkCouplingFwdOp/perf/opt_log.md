@@ -254,7 +254,7 @@
   - 汇总：算术平均 MBU 81.82→**85.51%**（+3.69 pp）；加权 MBU 107.90→**115.48%**（+7.58 pp）。
 - **perf_records 回写**：`append_production_perf13.py` 向 `perf_opt/perf_records.jsonl` **append-only** 追加 **9 行** `phase=merged`（3 次报告 × 3 tune case；总行数 63→72，原 63 行 sha `b8cc3c68…` 追加前后不变；`artifact_sha256=256677b3…`，`candidate_id=final_r3_p2_persistent_corner_simd_zh16`，`parent_id=r1_p0_persistent_corner_simd`，含 `adoption_run` / `duration_us` / `mbu_percent` / `mfu_percent` / `acceptance_notes` / `msprof_raw_path` / `report_status=passed`）。`statectl gate 4 --dir examples/ssd_chunk_coupling_perf13` 复核仍 `pass=true`。
 - **遗留 / 分母口径**：无 GPU 同 shape 对照（既有排除项，需 GPU 机器）；MBU 分母仍为名义 1.6 TB/s（grouped >100% 报告自带实测混合读写峰值 ~2.0–2.15 TB/s 注记，本轮 grouped 中位 2.145 TB/s 已贴近该带上沿）；MFU 因 HBM 带宽上限固定 13.54% cap（memory-bound，非缺陷）；780m 生产 3 次中位较旧 6 次中位 +1.87% 属同源码窗口噪声（旧范围覆盖该值），若需更窄置信区间建议追加生产样本。
-- **未改**：op / manifest / test / bench / wrapper / 团队仓均未改；仅覆盖部署 kernel 并新增其 `history_version` 备份。
+- **未改**：op / manifest / test / bench / wrapper / 项目仓均未改；仅覆盖部署 kernel 并新增其 `history_version` 备份。
 - Raw logs：`logs/prod_adopt/adopt_copy.log`、`pytest_mamba.log`、`deployed_precision_all.log`、`report_run_1.log`、`report_run_2.log`、`report_run_3.log`、`append_records.log`。
 
 ---

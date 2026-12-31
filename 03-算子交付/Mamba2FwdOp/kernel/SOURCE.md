@@ -1,10 +1,10 @@
 # Kernel 来源
 
 - 算子：`Mamba2FwdOp`
-- 来源仓：`yyttt6/TileOPs`，分支 `ascend950`
+- 来源仓：`TileOPs`，分支 `ascend950`
 - 基线 commit：`7431a58`（GPU 参考实现随仓）
 - 基线 kernel commit：`2362d1e`
-- **2026-12-16 ~ 12-25 优化增量（fanfangfei）**：新增/更新下列文件；`ops/mamba/mamba2_fwd.py`（门控/默认链）一并给出
+- **2026-12-16 ~ 12-25 优化增量（case-b）**：新增/更新下列文件；`ops/mamba/mamba2_fwd.py`（门控/默认链）一并给出
 
 ## 快照文件
 

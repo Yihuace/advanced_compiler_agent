@@ -1,8 +1,7 @@
 op: SSDStatePassingFwdOp
-owner: fanfangfei
 category: other
 source_commit: 10f335b
-kernel_commit: "4230fb7 (scans/chunks 交付快照) + 2026-12-22..24 fanfangfei 优化增量（同步仓 main 9f473925）"
+kernel_commit: "4230fb7 (scans/chunks 交付快照) + 2026-12-22..24 case-b 优化增量（同步仓 main 9f473925）"
 correctness:
   pass: true
   cases: 6

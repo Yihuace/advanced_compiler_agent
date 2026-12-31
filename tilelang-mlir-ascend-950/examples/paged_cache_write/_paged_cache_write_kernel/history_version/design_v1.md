@@ -2,7 +2,7 @@
 
 > **任务平台**：`ascend-950pr-9579`（Ascend950PR_9579，dav-3510）；后端 `ascend`（`import tilelang.ascend.language as T`、`tilelang.compile(..., target="ascend")`）；工具链 tilelang 0.1.15+git0efd65c8、torch 2.13.0+cpu、torch-npu 2.13.0rc1、CANN 9.2.0（编译 SDK）+ CANN 9.1.0（runtime/OPP），见 `.agents/platforms/toolchains/ascend/toolchain.lock.json`（profile `ascend950pr-9579-x86_64-v3`）。
 >
-> **设计期未做设备验证**：本阶段按任务约束拒绝一切编译、运行、benchmark、msprof 与设备侧诊断命令（也未设置或修改任何设备可见性环境变量）。本文所有 API 结论来自**静态源码核对**（选中工具链本机安装 `tilelang` 的 ascend language 模块，dev root `/home/l00970450/zuo/tilelang-fork/build`，源码 `/home/l00970450/zuo/tilelang-fork/tilelang/ascend/language`）与**外部仓 ascend 测试用例阅读**，凡未经设备实证的条目显式标注「待 Stage 3 用真实编译确认」。
+> **设计期未做设备验证**：本阶段按任务约束拒绝一切编译、运行、benchmark、msprof 与设备侧诊断命令（也未设置或修改任何设备可见性环境变量）。本文所有 API 结论来自**静态源码核对**（选中工具链本机安装 `tilelang` 的 ascend language 模块，dev root `/opt/ascend/tilelang-fork/build`，源码 `/opt/ascend/tilelang-fork/tilelang/ascend/language`）与**外部仓 ascend 测试用例阅读**，凡未经设备实证的条目显式标注「待 Stage 3 用真实编译确认」。
 >
 > **编程模式**：SIMT（`T.SimtVF(threads=128)` + `T.Parallel`）；平台 `programming_modes.migration_default` 为 `simd`，偏离理由与备选路径见 §2.4。
 >
@@ -117,7 +117,7 @@ GM[Slots] --lane 读--> 标量 slot（决定目标行地址，随机行）
 | 13 autotune（8 配置） | 优化 | GPU 计时 + 搜索框架 | 无（本次不引入；内部可调参数仅 2 个） | 舍弃 | wrapper 的 K8 已移除 `autotune_configs/tune`，只走 `init_config` 启发式；舍弃理由：搜索空间仅 2 维且基准配置已覆盖全部 workload 宽度 |
 | 14 SMEM tiling / 双缓冲 / swizzle | 优化 | shared memory | 无源使用 | 舍弃（不适用） | 源码中不存在（§0.3），无优化意图可承接 |
 
-> 每项处置依据：语义项引用 §0.1；API 项引用外部仓（`/home/l00970450/zuo/tilelang-fork`）的 ascend 测试用例与选中工具链 language 模块源码；舍弃项均写明理由。**未发现**「GPU warp shuffle / swizzle / 三维 Kernel / TMA」类源手段——本算子本体不含归约与矩阵运算。
+> 每项处置依据：语义项引用 §0.1；API 项引用外部仓（`/opt/ascend/tilelang-fork`）的 ascend 测试用例与选中工具链 language 模块源码；舍弃项均写明理由。**未发现**「GPU warp shuffle / swizzle / 三维 Kernel / TMA」类源手段——本算子本体不含归约与矩阵运算。
 
 ### 0.6 NPU 算法重设计
 
@@ -148,10 +148,10 @@ GM[Slots] --lane 读--> 标量 slot（决定目标行地址，随机行）
 
 | 用途 | 路径 | 说明 |
 |------|------|------|
-| 源算子（GPU TileLang） | `/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs/src/tileops/_kernels/attention/paged_cache_write.py` | §0.1–§0.4 的解读对象；kernel factory 签名 `_paged_cache_write_kernel(heads_kv, dim, physical_tokens, in_dtype, cache_dtype)`（内部 `(block_rows, block_cols, threads)`） |
-| golden 基准（独立参考） | `/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs/workloads/attention/paged_cache_write.py` 的 `ref_program` | 逐 token gather + `clamp(-limit, limit)` + `flat[rows] = stored`，`Exact(rtol=0, atol=0)`；§8.1 直接移植 |
+| 源算子（GPU TileLang） | `/workspace/xiangmu/TileOPs/src/tileops/_kernels/attention/paged_cache_write.py` | §0.1–§0.4 的解读对象；kernel factory 签名 `_paged_cache_write_kernel(heads_kv, dim, physical_tokens, in_dtype, cache_dtype)`（内部 `(block_rows, block_cols, threads)`） |
+| golden 基准（独立参考） | `/workspace/xiangmu/TileOPs/workloads/attention/paged_cache_write.py` 的 `ref_program` | 逐 token gather + `clamp(-limit, limit)` + `flat[rows] = stored`，`Exact(rtol=0, atol=0)`；§8.1 直接移植 |
 | L0 基准用例 | `examples/TileOPs/tests/ops/test_paged_kv_cache_write.py` | 饱和/NaN/±inf/ties、全负 slot、零 token、契约拒绝、roofline 断言 |
-| 算子契约与 workload | `/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs/src/tileops/manifest/spec/attention.yaml`（`PagedKVCacheWriteFwdOp`，6 个 workload，`outputs: {}`） | 输入规格与 `Exact` 精度要求的机器可读来源 |
+| 算子契约与 workload | `/workspace/xiangmu/TileOPs/src/tileops/manifest/spec/attention.yaml`（`PagedKVCacheWriteFwdOp`，6 个 workload，`outputs: {}`） | 输入规格与 `Exact` 精度要求的机器可读来源 |
 | 冻结接口（Stage 0） | `examples/TileOPs/tileops/kernels/attention/paged_cache_write/paged_cache_write.py` | `default_config = {"block_rows": 16, "block_cols": 128}`、`forward` 的 view/早退/dispatch 逻辑；本文设计须与其接口一致 |
 
 > golden 以 §0.1 语义为唯一依据（移植源仓 `ref_program`），**不复刻** §0.6 的 NPU 算法，保证验证独立性。
@@ -561,7 +561,7 @@ def _paged_cache_write_kernel(heads_kv, dim, physical_tokens, in_dtype, cache_dt
 | `T.SimtVF(threads=128)` | `frame.py`：`def SimtVF(threads: int \| list[int] \| tuple = 128, latency: int = 0)`；`test_tilelang_ascend_clamp.py`（threads 32/128）、`test_dynamic_outputs.py`（threads=128） | ✅ 签名确认 + 用例；待 Stage 3 用真实编译确认 |
 | `T.Parallel(R, cols)`（2-D，2048 元素 / 128 线程） | `test_tilelang_ascend_print.py`（16×16）、`test_ascend_fractal_storage_integration.py`（`T.Parallel(rows, cols)` 512–1024 元素，设备验证）；16 元素/线程由 `test_tilelang_ascend_simtvf_cast.py`（n = threads×16 = 2048）覆盖 | ✅ 用例级；**2048 元素/128 线程的组合为 2–4× 外推**，待 Stage 3 用真实编译确认 |
 | `T.dynamic("tokens")` | `tilelang/language/symbolics.py`：`def dynamic(name, dtype="int32")`；外部仓 `ROWS = T.dynamic("rows")` | ✅ |
-| `T.cast(x, dtype)` | 外部仓 ascend 后端深 gemm 示例的 `transform_sf.py`（多处以 `T.cast` 做 dtype 转换，文件位于 `/home/l00970450/zuo/tilelang-fork` 的 deepgemm kernels 目录）；`test_tilelang_ascend_simtvf_cast.py` 断言 fp32↔e4m3 bit-exact | ✅ |
+| `T.cast(x, dtype)` | 外部仓 ascend 后端深 gemm 示例的 `transform_sf.py`（多处以 `T.cast` 做 dtype 转换，文件位于 `/opt/ascend/tilelang-fork` 的 deepgemm kernels 目录）；`test_tilelang_ascend_simtvf_cast.py` 断言 fp32↔e4m3 bit-exact | ✅ |
 | `T.clamp(dst, min_val, max_val)` | `tilelang/language/customize.py`：`def clamp(dst, min_val, max_val)`，docstring 注明 *"NaN behavior follows the target's min/max operations without additional checks"*；`test_tilelang_ascend_clamp.py` 覆盖 fp16/fp32/±inf（**未覆盖 NaN**） | ⚠️ 存在性确认；NaN 行为待 Stage 3 用真实编译确认（§9 R3） |
 | `T.if_then_else(cond, a, b)` | common language 逐元素 select；`test_simtvf_vectorized_select.py` 验证 SimtVF 内 select 的向量化 codegen | ✅ 存在性；NaN 兜底语义待 Stage 3 用真实编译确认 |
 | 直接 GM 逐元素写 `GM[i, j] = 表达式` | `test_dynamic_outputs.py`（`positive[row, i] = source[row, i] + bias`，设备验证、`Exact` 比对）；`test_ascend_fractal_storage_integration.py`（`C[...] = ub[...]`，设备验证） | ✅ 设备用例；**fp8 目标 dtype 的 GM 直写**为唯一未取证组合，待 Stage 3 用真实编译确认（§9 R2） |
@@ -569,7 +569,7 @@ def _paged_cache_write_kernel(heads_kv, dim, physical_tokens, in_dtype, cache_dt
 | `T.alloc_shared(shape, dtype, scope="shared.dyn")`（= UB） | `allocate.py`：`def alloc_shared(shape, dtype, scope="shared.dyn")` | ✅（仅 B 备选路径使用） |
 | `T.copy(GM_region, UB)` / `T.copy(UB, GM_region)` | 外部仓 `test_tilelang_ascend_dma_copy.py`（`T.copy(src[:n, 0, :], ub[:n, :])`、`T.copy(acc, out[0, 0])`）；区域 copy 要求两侧元素数相等 | ✅（仅 B 备选路径使用；行级 region 形状待 Stage 3 用真实编译确认） |
 
-**静态查证方法说明**：按平台规则（`workflow.md`：*"仓库根的同名源码包会遮蔽安装包，静态查询不要在仓库根运行"*），全部源码核对在外部 dev root `/home/l00970450/zuo/tilelang-fork` 内执行，先确认 `tilelang.__file__` = `/home/l00970450/zuo/tilelang-fork/tilelang/__init__.py`（版本 `0.1.15+git0efd65c8`，`Loading tilelang libs from dev root: /home/l00970450/zuo/tilelang-fork/build`），再读 `tilelang/ascend/language/*.py` 的导出与签名。仓库根 `tilelang/language/` 与 `docs/Tilelang.language/` 属另一工具链，**未**作为本平台 API 依据。
+**静态查证方法说明**：按平台规则（`workflow.md`：*"仓库根的同名源码包会遮蔽安装包，静态查询不要在仓库根运行"*），全部源码核对在外部 dev root `/opt/ascend/tilelang-fork` 内执行，先确认 `tilelang.__file__` = `/opt/ascend/tilelang-fork/tilelang/__init__.py`（版本 `0.1.15+git0efd65c8`，`Loading tilelang libs from dev root: /opt/ascend/tilelang-fork/build`），再读 `tilelang/ascend/language/*.py` 的导出与签名。仓库根 `tilelang/language/` 与 `docs/Tilelang.language/` 属另一工具链，**未**作为本平台 API 依据。
 
 ## 3.5 技术约束确认
 
@@ -612,7 +612,7 @@ def _paged_cache_write_kernel(heads_kv, dim, physical_tokens, in_dtype, cache_dt
 | `examples/elementwise/vec_add_2d.py` | 中（结构参考） | 2-D 逐元素并行的 tile 划分与 `T.Parallel` 使用形态 |
 | `examples/indexer/indexer_fwd.py` | 中（索引路径参考） | 索引/散射类算子的索引张量载入与 guard 组织方式 |
 | `.agents/platforms/toolchains/ascend/kernel_template.py` | 高（模板） | 平台 kernel 骨架：`@T.prim_func` + `T.Kernel` + `T.SimtVF(threads=256)` 的 1-D 结构与本设计同构（线程数取 128） |
-| 外部仓 `/home/l00970450/zuo/tilelang-fork`（ascend 后端测试集） | 高（API 证据） | `test_dynamic_outputs.py`（1-D 动态网格 + SimtVF + GM 直写）、`test_ascend_fractal_storage_integration.py`（2-D `T.Parallel` → GM 写）、`test_tilelang_ascend_clamp.py`、`test_tilelang_ascend_simtvf_cast.py`、`test_simtvf_arithmetic.py`、`test_simtvf_vectorized_select.py`、`test_tilelang_ascend_dma_copy.py` |
+| 外部仓 `/opt/ascend/tilelang-fork`（ascend 后端测试集） | 高（API 证据） | `test_dynamic_outputs.py`（1-D 动态网格 + SimtVF + GM 直写）、`test_ascend_fractal_storage_integration.py`（2-D `T.Parallel` → GM 写）、`test_tilelang_ascend_clamp.py`、`test_tilelang_ascend_simtvf_cast.py`、`test_simtvf_arithmetic.py`、`test_simtvf_vectorized_select.py`、`test_tilelang_ascend_dma_copy.py` |
 ---
 
 ## 4. 数据规格与内存规划
@@ -1081,7 +1081,7 @@ T.simd.vld(k_ub 行) → T.simd.vcvt(f32) → T.simd.vdiv(ks) → T.simd.vmaxs(-
 | `.agents/skills/_shared/standards/hardware-cost-model.md` | D-2 估算行格式与常数引用纪律 |
 | `.agents/skills/_shared/standards/core-split-strategy.md` | §5.5 三要素（逻辑核数 / 物理核数实查 / 规模判定） |
 | `statectl platform --task-dir examples/paged_cache_write/_paged_cache_write_kernel` | `ascend-950pr-9579` 的容量预算、`observed_cores`（cube 28 / vector 56）、`core_source`、`execution` 上下文 |
-| 外部仓 `/home/l00970450/zuo/tilelang-fork` 的 `tilelang/ascend/language/{kernel,frame,allocate,math}.py` | `T.Kernel`（1-D、无 `threads`）、`T.SimtVF(threads=128, latency=0)`、`T.alloc_shared(shape, dtype, scope)`、`T.dynamic(name, dtype="int32")` 的签名与 docstring |
+| 外部仓 `/opt/ascend/tilelang-fork` 的 `tilelang/ascend/language/{kernel,frame,allocate,math}.py` | `T.Kernel`（1-D、无 `threads`）、`T.SimtVF(threads=128, latency=0)`、`T.alloc_shared(shape, dtype, scope)`、`T.dynamic(name, dtype="int32")` 的签名与 docstring |
 | 外部仓 ascend 测试集（`test_dynamic_outputs.py`、`test_ascend_fractal_storage_integration.py`、`test_tilelang_ascend_clamp.py`、`test_tilelang_ascend_simtvf_cast.py`、`simtvf/test_simtvf_arithmetic.py`、`simtvf/test_simtvf_vectorized_select.py`、`test_tilelang_ascend_dma_copy.py`） | API 可用性与数值证据（详见 §3.4） |
 | 本目录 `verify_equiv.py` | §1.6.1 / §11.1 的全部数值结论（torch CPU + fp64 参照） |
 

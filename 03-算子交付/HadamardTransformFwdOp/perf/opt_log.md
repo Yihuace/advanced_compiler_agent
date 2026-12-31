@@ -38,8 +38,8 @@
 - 做法：8B decode（rows=64,n=4096,bf16）从 v8 两段融合 GEMM decode 切到持久化融合预填充内核（tile_r=4：Cube 算 H_64，UB 内 fp32 SIMD 蝶形完成 H_64，一次读入一次写出）；70B decode 保持 v8 融合内核。
 - 效果：8B decode 延迟 4.06→3.39 µs、MBU 16.13%→19.31%；7 例平均 MBU 76.05%→76.44%（+0.38 点）；相对正式基线 55.37%→76.44%（+21.07 点），官方 Verify 7/7。
 
-## 11. 复用团队经验：L2 缓存提示 + 行密度（2026-12-22，本地无锁频口径）
-- 依据（逐个读过全部 43 份 `perf/opt_log.md`、`团队算子优化经验-总汇.md` 与各 `perf_opt/优化方法.md` 后挑出的可复用杠杆）：
+## 11. 复用项目经验：L2 缓存提示 + 行密度（2026-12-22，本地无锁频口径）
+- 依据（逐个读过全部 43 份 `perf/opt_log.md`、`算子优化经验-总汇.md` 与各 `perf_opt/优化方法.md` 后挑出的可复用杠杆）：
   - `WBH_FV(8)` 输出写回 L2 提示：MLAKVCacheWriteFwdOp（MBU 87.67→112.83%）、PagedKVCacheWriteFwdOp（prefill MBU 96.4→131.4%，16-bit 写回切 DMA + WBH_FV）。
   - `NOTALLOC_KEEP(4)` 流式输入读提示：FusedMoEExpertsFwdOp（权重 GM→L1 读，MBU 77.24→85.10%）。
   - 行密度/尾波重扫：PagedKVCacheWrite（32→16 行 −5.5%）、EngramGateConv（rows 一波最优）。

@@ -57,7 +57,7 @@
       "target_pct": 90.0,
       "target_value_pct": 73.840867,
       "met": false,
-      "reason": "预填充按专家分桶，三个大矩阵核占主要耗时，距 90% 还需缩短 744.81 µs"
+      "reason": "预填充按技术评审分桶，三个大矩阵核占主要耗时，距 90% 还需缩短 744.81 µs"
     },
     {
       "case": "ds-v3-grouped-decode-bfloat16",
@@ -81,7 +81,7 @@
       "target_pct": 90.0,
       "target_value_pct": 79.962033,
       "met": false,
-      "reason": "偏斜路由选择分阶段执行，专家矩阵乘和权重搬运占主要耗时，距 90% 还需缩短 1653.81 µs"
+      "reason": "偏斜路由选择分阶段执行，技术评审矩阵乘和权重搬运占主要耗时，距 90% 还需缩短 1653.81 µs"
     },
     {
       "case": "kimi-k2-decode-bfloat16",
@@ -105,7 +105,7 @@
       "target_pct": 90.0,
       "target_value_pct": 78.95569,
       "met": false,
-      "reason": "偏斜路由选择分阶段执行，专家矩阵乘和权重搬运占主要耗时，距 90% 还需缩短 1757.24 µs"
+      "reason": "偏斜路由选择分阶段执行，技术评审矩阵乘和权重搬运占主要耗时，距 90% 还需缩短 1757.24 µs"
     },
     {
       "case": "qwen3-30b-decode-b1-bfloat16",

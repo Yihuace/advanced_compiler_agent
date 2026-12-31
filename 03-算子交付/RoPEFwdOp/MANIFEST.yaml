@@ -1,9 +1,8 @@
 # 算子交付清单（MANIFEST）
 op: RoPEFwdOp
-owner: lvpanhao
 category: other
 source_commit: "2485b53"
-kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+kernel_commit: "786de16 + delivery branch feat/op-case-f-11ops"
 
 correctness:
   pass: true

@@ -14,7 +14,7 @@
 ## 1. 一次性准备
 
 ```bash
-cd ~/advanced-compiler/team/lvpanhao/xiangmu/tilelang-mlir-ascend-950
+cd ~/advanced-compiler/workspace/xiangmu/tilelang-mlir-ascend-950
 source .agents/platforms/toolchains/ascend/env-950pr.sh
 ```
 
@@ -24,7 +24,7 @@ source .agents/platforms/toolchains/ascend/env-950pr.sh
 |---|---|---|
 | `ASCEND_HOME_PATH` / `ASCEND_RUNTIME_ROOT` | `/usr/local/Ascend/cann-9.1.0` | CANN 工具链与运行时 |
 | `ASCEND_NPU_ARCH` | `dav-3510` | 必须与硬件档案的 `architecture` 一致，否则 `--probe` 直接失败 |
-| `ASCEND_RT_VISIBLE_DEVICES` | 默认 `0,2` | 团队只允许 0–3；**3、4 号当前 Alarm**，避开 |
+| `ASCEND_RT_VISIBLE_DEVICES` | 默认 `0,2` | 项目只允许 0–3；**3、4 号当前 Alarm**，避开 |
 | venv | `xiangmu/.venvs/ascend950` | python 3.12.3 / torch 2.13.0+cpu / torch-npu 2.13.0rc1 / tilelang 0.1.15 —— 与工具链锁逐项对应 |
 | `TILELANG_CACHE_DIR` | `xiangmu/.cache/tilelang-950pr` | 独立缓存，避免不同实验互相污染 |
 
@@ -63,7 +63,7 @@ opencode                 # 选 tilelang-op-conductor（primary）
 
 ```text
 # 在 opencode 会话里发：
-$GPU_REPO=/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs
+$GPU_REPO=/workspace/xiangmu/TileOPs
 迁移 PagedKVCacheWriteFwdOp 到 Ascend950PR
 ```
 

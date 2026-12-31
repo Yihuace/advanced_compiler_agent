@@ -10,7 +10,7 @@
     "start_ticks": 20129068,
     "uid": 0,
     "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
-    "owner": "liqianrui/ssd-validation",
+    "owner": "workspace/ssd-validation",
     "device": 0,
     "command": "python",
     "phase": "running",

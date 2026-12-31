@@ -1,5 +1,5 @@
 From 6375d2baa0e6ce7c4001a736af7eb0db40130021 Mon Sep 17 00:00:00 2001
-From: lvpanhao <xiaolv-667@users.noreply.github.com>
+From: contributor <noreply@example.invalid>
 Date: Mon, 21 Dec 2026 11:05:25 +0000
 Subject: [PATCH] =?UTF-8?q?feat(ascend):=20=E6=96=B0=E5=A2=9E=20ScopedMix?=
  =?UTF-8?q?=20=E6=8A=BD=E5=8F=96/=E6=8B=BC=E5=9B=9E=20Pass=20=E4=B8=8E?=
@@ -12,7 +12,6 @@ Content-Transfer-Encoding: 8bit
 - ir_structure/task_analysis 增加 kCrossCoreBarrier 特殊寄存器位
 - pipeline.py 与 transform/__init__.py 接入并暴露新 Pass
 
-Co-Authored-By: AtomCode (deepseek-flash) <noreply@atomgit.com>
 ---
  .../transform/auto_schedule/ir_structure.h    |   6 +-
  .../transform/auto_schedule/task_analysis.h   |   1 +

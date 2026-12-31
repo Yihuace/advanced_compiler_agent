@@ -137,7 +137,7 @@ entry uses the actual checked-out source, not another editable checkout. Existin
 workflows and the 910 `main` branch retain their own hardware scope.
 
 The public website uses a separate `Official Ascend 950 nightly` workflow in
-`yyttt6/TileOPs.github.io`, scheduled at 00:00 UTC on the remote production runner.
+`TileOPs.github.io`, scheduled at 00:00 UTC on the remote production runner.
 This branch's local correctness CI does not publish website performance. The
 remote workflow freezes the source commit before checks and preserves the shared
 protocol, raw samples, source hashes and clock readbacks. No supported host clock

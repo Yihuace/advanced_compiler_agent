@@ -1,7 +1,7 @@
 # _ssd_chunk_scan_fwd_kernel 算子设计文档（SSDChunkScanFwdOp · GPU→NPU 迁移 · Expert 模式 MixCV）
 
 > 项目：`ssd_chunk_scan`（TileOPs Mamba-2/SSD 族，NPU 仓 `examples/TileOPs`）；算子：`_ssd_chunk_scan_fwd_kernel`（迁移任务，harness 模式，**revision v2**，上一版 `history_version/design_v1.md`）。
-> 源算子：`/home/tilelang/l00970450/TileOPs/tileops/kernels/mamba/ssd_chunk_scan.py`（GPU TileLang，三维 grid + SMEM swizzle + 双向 GEMM + anchor 因子化）。
+> 源算子：`/home/tilelang/worker/TileOPs/tileops/kernels/mamba/ssd_chunk_scan.py`（GPU TileLang，三维 grid + SMEM swizzle + 双向 GEMM + anchor 因子化）。
 > 迁移目标接口：`examples/TileOPs/tileops/kernels/mamba/ssd_chunk_scan/_s_s_d_chunk_scan_fwd_kernels.py`（Stage 0 pattern B 提取；`threads` 参数为 GPU 后端实现参数，NPU 侧迁移时移除——接口其余部分不变）。
 > 用户指定编程模式：**expert**（显式指定，不可改为 developer）。
 > 物理核数实查（2026-09-20 12:31，本机 Ascend910B2C，当前工具链 `tilelang 0.1.2+4515de8`；Stage 2 两轮检视独立复查均 24）：`NPUUtils.get().get_aicore_num()` 返回 **24**（混合 Cube+Vector 算子直接使用）。
@@ -271,7 +271,7 @@ GM[prev]──T.Parallel guard(转置+cast)──▶ SMEM[state_tile, bn×bp] �
 
 ### 0.7 标杆实现
 
-- **源算子路径（迁移对象）**：`/home/tilelang/l00970450/TileOPs/tileops/kernels/mamba/ssd_chunk_scan.py`（工厂 `_ssd_chunk_scan_fwd_kernel` + custom_op wrapper + `SSDChunkScanFwdKernel` 类）。
+- **源算子路径（迁移对象）**：`/home/tilelang/worker/TileOPs/tileops/kernels/mamba/ssd_chunk_scan.py`（工厂 `_ssd_chunk_scan_fwd_kernel` + custom_op wrapper + `SSDChunkScanFwdKernel` 类）。
 - **NPU 仓已提取的 kernel 骨架（迁移目标文件）**：`examples/TileOPs/tileops/kernels/mamba/ssd_chunk_scan/_s_s_d_chunk_scan_fwd_kernels.py`（pattern B 提取，本设计 §3.3 伪代码的落地位置——**Stage 3 将其重写为 target="npuir" Expert 实现**）。
 - **NPU 仓 wrapper/Kernel class（已移植，接口契约）**：`examples/TileOPs/tileops/kernels/mamba/ssd_chunk_scan/ssd_chunk_scan.py`（K5/K7/K8/K9 适配完成：`npub::ssd_chunk_scan_fwd`、无 autotune、无 threads；default_config = {block_l:64, block_p:64, block_n:min(64,N), block_s:64, num_stages:3}——Stage 3 按本设计更新 default 为 {block_l:64, block_p:64, block_n:min(128,N), block_s:64, num_stages:2}，bn 提升依据见 §5.2）。
 - **golden 参考实现（测试基准，源仓移植）**：`examples/TileOPs/tileops/testing/mamba2_reference.py`（`ssd_chunk_scan_fwd_ref` 函数）——纯 fp32 PyTorch materialize（einsum 双路径 + tril 掩码），**独立于本设计 NPU 算法**（无因子化、无 dtype 量化、无向量化结构），满足 golden 独立性要求（§8.1 直接采用）。

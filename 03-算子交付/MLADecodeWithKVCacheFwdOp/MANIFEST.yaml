@@ -1,5 +1,4 @@
 op: MLADecodeWithKVCacheFwdOp
-owner: liqianrui
 category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: b96604c94d9bbd6d430b1b97132d44fe65944009

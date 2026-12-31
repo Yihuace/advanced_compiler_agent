@@ -1,5 +1,4 @@
 op: SSDChunkStateFwdOp
-owner: liqianrui
 category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: 02b322daf1850bd833c6fe5583bbf47c5aa7f494

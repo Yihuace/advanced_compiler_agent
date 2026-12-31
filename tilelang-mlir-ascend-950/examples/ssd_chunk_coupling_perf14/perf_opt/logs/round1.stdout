@@ -1,8 +1,8 @@
 [W1218 07:45:27.325573538 Module.cpp:234] Warning: AclrtGetDeviceInfo failed to get total global memory, error code is 507899. The possible cause is that the driver version is too old or does not match CANN. Fall back to aclrtGetMemInfo. Please upgrade the driver to the matching version. (function operator())
-[ARM] base /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/deployed_baseline.py sha256=256677b33fa1336f5651c1d0a958058acf8541846de331dceaeaf0e44e01949e
-[ARM] A /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp_round1_A.py sha256=b761c6ee5b948310c8c6c7f202320cfab73d3bf9b8630e67876cb37a16d4ca40
-[ARM] B /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp_round1_B.py sha256=202c43e294188dcb1679682eab6a4bf10111d16c81b55ba04fa2a9fdd2f74048
-[ARM] C /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp_round1_C.py sha256=5966e9ca5a1080a1b48c85eb0f01ff3f8f72a0ab6244267d2816a1a9138e5d51
+[ARM] base /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/deployed_baseline.py sha256=256677b33fa1336f5651c1d0a958058acf8541846de331dceaeaf0e44e01949e
+[ARM] A /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp_round1_A.py sha256=b761c6ee5b948310c8c6c7f202320cfab73d3bf9b8630e67876cb37a16d4ca40
+[ARM] B /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp_round1_B.py sha256=202c43e294188dcb1679682eab6a4bf10111d16c81b55ba04fa2a9fdd2f74048
+[ARM] C /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp_round1_C.py sha256=5966e9ca5a1080a1b48c85eb0f01ff3f8f72a0ab6244267d2816a1a9138e5d51
 {"round": 0, "arm": "base", "workload": "mamba2-780m-float16", "duration_us": 5.024, "block_dim": "16", "op": "main_kernel"}
 {"round": 0, "arm": "A", "workload": "mamba2-780m-float16", "duration_us": 5.066, "block_dim": "16", "op": "main_kernel"}
 {"round": 0, "arm": "B", "workload": "mamba2-780m-float16", "duration_us": 5.158, "block_dim": "16", "op": "main_kernel"}

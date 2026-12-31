@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-source = Path("/home/db/tileops-env/bin/npu_guard.py").read_text()
+source = Path("/opt/tileops-env/bin/npu_guard.py").read_text()
 anchor = 'DEVICE = int(os.environ.get("TILEOPS_PHYSICAL_DEVICE", "0"))'
 if source.count(anchor) != 1:
     raise RuntimeError("Site guard changed; review the card-selection adapter")

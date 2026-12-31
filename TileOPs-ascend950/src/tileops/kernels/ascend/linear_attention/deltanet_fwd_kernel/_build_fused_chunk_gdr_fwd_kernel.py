@@ -38,7 +38,7 @@ constant CONST-950-compile-sdk-env).  Run from this directory:
     BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1 \
     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1 \
     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0 \
-    /home/l00970450/env/tileops-l1/bin/python3 _build_fused_chunk_gdr_fwd_kernel.py --level L0
+    /workspace/env/tileops-l1/bin/python3 _build_fused_chunk_gdr_fwd_kernel.py --level L0
 """
 
 import argparse

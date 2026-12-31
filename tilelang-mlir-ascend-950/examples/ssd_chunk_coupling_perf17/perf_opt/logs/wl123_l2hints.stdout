@@ -1,6 +1,6 @@
 [W1221 08:39:24.195031739 Module.cpp:234] Warning: AclrtGetDeviceInfo failed to get total global memory, error code is 507899. The possible cause is that the driver version is too old or does not match CANN. Fall back to aclrtGetMemInfo. Please upgrade the driver to the matching version. (function operator())
-[ARM] base /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf17/perf_opt/deployed_baseline.py sha256=256677b33fa1336f5651c1d0a958058acf8541846de331dceaeaf0e44e01949e
-[ARM] l2 /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf17/perf_opt/l2_hints.py sha256=11050f01863516c7a6eb92be63f601ba2105980b896710c35050c063979279bf
+[ARM] base /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf17/perf_opt/deployed_baseline.py sha256=256677b33fa1336f5651c1d0a958058acf8541846de331dceaeaf0e44e01949e
+[ARM] l2 /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf17/perf_opt/l2_hints.py sha256=11050f01863516c7a6eb92be63f601ba2105980b896710c35050c063979279bf
 {"round": 0, "arm": "base", "workload": "mamba2-780m-float16", "duration_us": 5.115, "block_dim": "16", "op": "main_kernel"}
 {"round": 0, "arm": "l2", "workload": "mamba2-780m-float16", "duration_us": 5.149, "block_dim": "16", "op": "main_kernel"}
 {"round": 0, "arm": "l2", "workload": "mamba2-2p7b-bfloat16", "duration_us": 6.979, "block_dim": "28", "op": "main_kernel"}

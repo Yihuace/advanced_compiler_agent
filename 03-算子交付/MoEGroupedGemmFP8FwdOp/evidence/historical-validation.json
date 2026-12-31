@@ -1,5 +1,5 @@
 {
-  "report_dir": "/home/db/tilelang-ascend-npu-ops-moe-grouped-gemm-fp8-liqianrui/examples/TileOPs/reports/tileops/20261209_113351_616199_MoEGroupedGEMMFP8FwdOp",
+  "report_dir": "/workspace/results/tilelang-ascend-npu-ops-moe-grouped-gemm-fp8-case-g/examples/TileOPs/reports/tileops/20261209_113351_616199_MoEGroupedGEMMFP8FwdOp",
   "correctness_tests": 18,
   "baseline_tests": 14,
   "benchmark_tests": 14,

@@ -1,6 +1,6 @@
 # 性能证据范围
 
-历史原始采集保存在 /home/db/mla_dense_decode_submission_20261209/runs/cold-r1/profiles/，每条样本包含全部必要 kernel（打包、主计算、合并和命名 AICPU）的设备执行时间。15 次采样前各驱逐 1 GiB 缓存，预热 3 次。
+历史原始采集保存在 /workspace/results/mla_dense_decode_submission_20261209/runs/cold-r1/profiles/，每条样本包含全部必要 kernel（打包、主计算、合并和命名 AICPU）的设备执行时间。15 次采样前各驱逐 1 GiB 缓存，预热 3 次。
 
 历史协议 ascend950-isolated-ffts-v3 使用 kernel 时长之和；新仓 ascend950-profiler-locked-v1 使用设备执行区间并集并要求锁频。两者不能混成同一组验收结果。历史记录保留了并发进程/时钟快照，个别记录有明显波动，未删去慢样本。
 

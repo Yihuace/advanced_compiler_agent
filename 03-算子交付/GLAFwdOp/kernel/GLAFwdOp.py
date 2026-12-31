@@ -113,7 +113,7 @@ because ``T.copy`` on this toolchain does not convert dtypes.
 Build/run needs the CANN 9.2.x compile SDK in BISHENG_HOME / ASCEND_HOME_PATH
 (platform constant CONST-950-compile-sdk-env).  Run from this directory:
 
-    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     /home/l00970450/env/tileops-l1/bin/python3 gla_precompute_g_kernel.py --level all
+    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     /workspace/env/tileops-l1/bin/python3 gla_precompute_g_kernel.py --level all
 """
 import argparse
 import functools
@@ -468,7 +468,7 @@ fallback with an exact per-pair diagonal band runs, where both gated factors are
 Build/run needs the CANN 9.2.x compile SDK in BISHENG_HOME / ASCEND_HOME_PATH
 (platform constant CONST-950-compile-sdk-env).  Run from this directory:
 
-    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     /home/l00970450/env/tileops-l1/bin/python3 gla_fwd_a_kernel.py --level all
+    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     /workspace/env/tileops-l1/bin/python3 gla_fwd_a_kernel.py --level all
 """
 import argparse
 import functools
@@ -1155,7 +1155,7 @@ allocated *inside* the ``T.SimtVF`` frame, and writes the accumulator back once 
 Build/run needs the CANN 9.2.x compile SDK in BISHENG_HOME / ASCEND_HOME_PATH (platform
 constant CONST-950-compile-sdk-env).  Run from this directory:
 
-    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     TILEOPS_TASK_DIR=/home/l00970450/src/tilelang-mlir-ascend/examples/gla_fwd     /home/l00970450/env/tileops-l1/bin/python3 _gla_fwd_h_summary_kernel.py --level all
+    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     TILEOPS_TASK_DIR=/workspace/src/tilelang-mlir-ascend/examples/gla_fwd     /workspace/env/tileops-l1/bin/python3 _gla_fwd_h_summary_kernel.py --level all
 """
 import argparse
 import functools
@@ -1792,7 +1792,7 @@ so reading the caller's placeholder is impossible by construction.
 Build/run needs the CANN 9.2.x compile SDK in BISHENG_HOME / ASCEND_HOME_PATH (platform
 constant CONST-950-compile-sdk-env).  Run from this directory:
 
-    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     TILEOPS_TASK_DIR=/home/l00970450/src/tilelang-mlir-ascend/examples/gla_fwd     /home/l00970450/env/tileops-l1/bin/python3 _gla_fwd_h0_scan_kernel.py --level all
+    BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0     TILEOPS_TASK_DIR=/workspace/src/tilelang-mlir-ascend/examples/gla_fwd     /workspace/env/tileops-l1/bin/python3 _gla_fwd_h0_scan_kernel.py --level all
 """
 import argparse
 import functools

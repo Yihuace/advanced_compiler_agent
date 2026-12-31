@@ -1,13 +1,13 @@
-# SSDChunkCouplingFwdOp — 调优交底与专家会诊文档
+# SSDChunkCouplingFwdOp — 调优交底与技术评审文档
 
-> 整理日期：2026-12-16 ｜ 负责人：lvpanhao ｜ 目标平台：Ascend 950PR（`ascend-950pr-9579`，28 Cube / 56 Vector，128 GiB HBM）
-> 用途：把本算子的语义、契约、当前实现、七轮调优的全部实测证据、已采纳/已否决路线、以及尚未解决的问题整理给专家，重点请专家判断“下一刀”往哪里切。
+> 整理日期：2026-12-16 ｜ 执行流程：case-f ｜ 目标平台：Ascend 950PR（`ascend-950pr-9579`，28 Cube / 56 Vector，128 GiB HBM）
+> 用途：把本算子的语义、契约、当前实现、七轮调优的全部实测证据、已采纳/已否决路线、以及尚未解决的问题整理给技术评审，重点请技术评审判断“下一刀”往哪里切。
 > 当前生效实现：`examples/TileOPs/tileops/kernels/mamba/ssd_chunk_coupling/ssd_chunk_coupling_kernel/perf_opt/_ssd_chunk_coupling_kernel.py`（sha256 `183d65c8…`）
 > 设计文档：`examples/ssd_chunk_coupling/_ssd_chunk_coupling_kernel/DESIGN.md` ｜ 生产报告：`examples/TileOPs/reports/tileops/20261203_052906_725766_SSDChunkCouplingFwdOp/`
 
 ---
 
-## 0. 一页摘要（先给专家看结论）
+## 0. 一页摘要（先给技术评审看结论）
 
 - **算子**：Mamba-2 / SSD 的 `tril(C @ Bᵀ)`，每个 `(batch, chunk, group)` 独立算一个 `chunk_len × chunk_len` 的因果下三角矩阵；fp16/bf16 输入、fp32 累加、单次舍入写回。
 - **当前成绩**（生产报告，单次 msprof，`status=passed`，correctness 8/8）：
@@ -25,7 +25,7 @@
   - 2p7b 已越过早先估计的装箱下确界 8.8 µs，当前 **7.42 µs**；其剩余空间与 28 块上的任务装箱强相关；
   - 780m 的硬约束是 **16 个面板 < 28 个 Cube 核**，当前是单块串行处理一个完整面板（256 KB 读写），**46.51% MBU 是三者中最弱、也是算术平均 90% 的主要缺口**；
   - 设计层曾因为 `panels < 28` 缺并行度提出过 `[DESIGN_LIMIT]`，实际逐轮尝试后已把很多“拆块”路线实测否决（读放大、前导暴露、波次量化）。
-- **请专家重点回答**：
+- **请技术评审重点回答**：
   1. 780m 在“不增加块数/不引入跨核归约”的前提下，能否继续压面板串行链（Cube 侧 C/B 载入、fixpipe 写回、片上缓冲流水、或跨面板预取）？
   2. 780m 是否值得重新评估一种**低读放大的 chunk 内并行**（例如沿 `d_state` 拆分 + 规约、或不同于行带拆分的任务分解）？已有 split-K 实测 +208~+325% 字节被否决，是否有别的低代价形态？
   3. 2p7b 的两带（band0/band1）任务装箱在 28 块上已达到 min-max 重块 384 KB；是否还有“少一次 B 重读 / 两带共享 L1 / 不同粒度任务”的结构收益？
@@ -93,7 +93,7 @@ cb[b, c, g, l, s] = Σ_{n=0}^{N-1} Cb[l, n] * Bb[s, n]    if s <= l
 
 > ⚠️ 口径提醒：
 > - 生产报告是**单次** msprof（仓规要求 3 次中位，本次交付标注“单次”，未补 3 轮）；
-> - 交付包/团队 `01-验收总览` 的 `perf.mfu/mbu` 取的是**主 case**（grouped 113.17%），不是全 case 平均；按“平均 shape”口径应看下面的算术/加权平均；
+> - 交付包/项目 `01-验收总览` 的 `perf.mfu/mbu` 取的是**主 case**（grouped 113.17%），不是全 case 平均；按“平均 shape”口径应看下面的算术/加权平均；
 > - 无 GPU 机器，GPU-vs-NPU 持平对比**尚未实测**（`exempt` 的正式证据缺口，见 §13）。
 
 ---
@@ -250,7 +250,7 @@ _ssd_chunk_coupling_kernel(batch, num_chunks, n_groups, chunk_len, d_state, dtyp
 
 ## 7. 已实测否决 / 已关闭的方向（不要重复踩）
 
-> 下表每一项都有 msopprof 数字或编译/语义证据；但注意：其中部分是在**旧 grid / 旧 epilogue 结构**下测的，专家如需重开请先确认前提已变化。
+> 下表每一项都有 msopprof 数字或编译/语义证据；但注意：其中部分是在**旧 grid / 旧 epilogue 结构**下测的，技术评审如需重开请先确认前提已变化。
 
 | 方向 | 实测 / 结果 | 否决理由（根因） |
 |---|---|---|
@@ -307,9 +307,9 @@ _ssd_chunk_coupling_kernel(batch, num_chunks, n_groups, chunk_len, d_state, dtyp
 
 ---
 
-## 9. 尚未解决的问题 / 请专家判断的方向
+## 9. 尚未解决的问题 / 请技术评审判断的方向
 
-> 下面是**日志中未见完整验证**的假设，不是已证收益；请专家按物理约束排优先级。
+> 下面是**日志中未见完整验证**的假设，不是已证收益；请技术评审按物理约束排优先级。
 
 ### 9.1 780m（优先级最高：算术平均的主要缺口）
 
@@ -337,8 +337,8 @@ _ssd_chunk_coupling_kernel(batch, num_chunks, n_groups, chunk_len, d_state, dtyp
 ### 9.4 通用（全 case）
 
 - 生产报告单次 vs 3 次中位：需要补 3 次中位 + GPU 同输入对照（本机无 GPU，正规豁免要求的缺口）。
-- `MBU` 的分母：名义 1.6 TB/s、实测 copy 1.424 TB/s、混合读写 ~1.75 TB/s；对外报告/验收应明确用哪个分母（当前报告用 1.6 + 注解；若改用 1.75，grouped 会变为 ~103%，算术平均也会变，需团队统一口径）。
-- `T.Pipelined` / 手工双缓冲 / 跨核 flag 的可用边界与工具链陷阱，需专家/平台确认（见 §11 陷阱）。
+- `MBU` 的分母：名义 1.6 TB/s、实测 copy 1.424 TB/s、混合读写 ~1.75 TB/s；对外报告/验收应明确用哪个分母（当前报告用 1.6 + 注解；若改用 1.75，grouped 会变为 ~103%，算术平均也会变，需项目统一口径）。
+- `T.Pipelined` / 手工双缓冲 / 跨核 flag 的可用边界与工具链陷阱，需技术评审/平台确认（见 §11 陷阱）。
 
 ---
 
@@ -378,7 +378,7 @@ _ssd_chunk_coupling_kernel(batch, num_chunks, n_groups, chunk_len, d_state, dtyp
 | 生产报告（当前最终） | `examples/TileOPs/reports/tileops/20261203_052906_725766_SSDChunkCouplingFwdOp/` |
 | 工作负载清单（5 例） | `examples/ssd_chunk_coupling_perf5/perf_opt/workload_inventory.json` 等 |
 | 测试 | `examples/TileOPs/tests/ops/test_mamba.py`（`-k ssd_chunk_coupling`，8 例） |
-| 交付包（团队仓副本） | `/tmp/opencode/aca/03-算子交付/SSDChunkCouplingFwdOp/`（MANIFEST / 验收报告 / kernel / perf / tests / precision） |
+| 交付包（项目仓副本） | `/tmp/opencode/aca/03-算子交付/SSDChunkCouplingFwdOp/`（MANIFEST / 验收报告 / kernel / perf / tests / precision） |
 
 ### 11.2 复现命令模板（示例）
 
@@ -415,7 +415,7 @@ npu-smi info   # 确认单卡空闲
 
 ---
 
-## 12. 对专家的问题清单（按优先级）
+## 12. 对技术评审的问题清单（按优先级）
 
 1. **780m**：在 256 KB/面板的流量下界和 16 面板 < 28 核的物理事实下，能否通过 **Cube 侧流水/预取/写回重叠** 把 5.636 µs 向 2.62 µs 下界推进？具体哪些路径（GM→L1 双缓冲、fixpipe 与其他 GEMM 重叠、L1 复用）在本平台工具链合法？
 2. **780m 并行度**：是否存在**低读放大**的 28 核利用方式（区别于已 +46% 的行带拆分和 +208%+ 的 split-K）？例如用 Vector 核承担零区写回、或 28 块承载 32 个半任务但以整面板共享缓冲的变体？
@@ -428,9 +428,9 @@ npu-smi info   # 确认单卡空闲
 
 ## 13. 已知限制 / 需如实披露
 
-- 生产报告为**单次** msprof（团队仓规要求 3 次中位，本次未补）；各调优轮次内部是交错多臂中位，但生产验收只跑了 1 次。
-- **无 GPU 对照**：正式豁免要求 GPU 同 shape/同 dtype 3 次中位加速比 ≥1.0×；当前交付包写“GPU 对比待补”，严格按团队 `02-验收口径` 只能算“待补证据”，不能当作正式已达标。
-- 交付包 MANIFEST 的主 case MBU 是 **grouped 113.17%**，不是全 case 平均 **76.78%**；口径切换需团队统一（当前文档已列出两者）。
+- 生产报告为**单次** msprof（项目仓规要求 3 次中位，本次未补）；各调优轮次内部是交错多臂中位，但生产验收只跑了 1 次。
+- **无 GPU 对照**：正式豁免要求 GPU 同 shape/同 dtype 3 次中位加速比 ≥1.0×；当前交付包写“GPU 对比待补”，严格按项目 `02-验收口径` 只能算“待补证据”，不能当作正式已达标。
+- 交付包 MANIFEST 的主 case MBU 是 **grouped 113.17%**，不是全 case 平均 **76.78%**；口径切换需项目统一（当前文档已列出两者）。
 - 性能数字受跨窗口设备噪声影响（grouped ±5%、2p7b 8.2↔10.5、780m ±3%）；引用历史数字时需注意窗口。
 - 当前代码 `N=128` tune 路径把整个 N 一次载入 L0（无 K 循环）；若未来 `N` 更大或非整除，需核对缓冲容量/回落策略（`_tile_shape` 与 v3 的边界需重新评估）。
 - 本算子未做手写跨核同步，依赖 auto-schedule；任何新引入的手工同步/双缓冲都需单独做同步配对与 codegen 验证。
@@ -451,7 +451,7 @@ npu-smi info   # 确认单卡空闲
 1. 同 pipe DMA 的 Python 发射顺序重排不产生重叠收益；需要跨 pipe 依赖消解或多缓冲。
 2. 生成码层面 fixpipe 直存已与后续独立 GEMM 并行；当前 AIC 串行链来自**单缓冲 `x1/y1` 的 MTE1↔M 交替**与**单缓冲 `cvh` 的 FIX↔AIV 交替**，要动需要加缓冲/改结构（本工单外，工具链/风险未验证）。
 3. 28 块半带装箱按 GM 字节平衡不足够，AIV 重 epilogue 任务应按 AIC/AIV 分别计时并配轻量任务。
-4. 780m 三支探针均 <3% 且偏慢；结论与专家回复的“精准外科手术、先压 780m”一致，但当前**不改缓冲结构的低风险手术空间已实测收窄**；要继续只剩“加缓冲/改结构/跨核流水”这一类高成本方向，或转向验收闭环（3 次中位、口径统一、GPU 对照）。
+4. 780m 三支探针均 <3% 且偏慢；结论与技术评审回复的“精准外科手术、先压 780m”一致，但当前**不改缓冲结构的低风险手术空间已实测收窄**；要继续只剩“加缓冲/改结构/跨核流水”这一类高成本方向，或转向验收闭环（3 次中位、口径统一、GPU 对照）。
 
 ---
 
@@ -525,7 +525,7 @@ npu-smi info   # 确认单卡空闲
 | mamba2-grouped-prefill | **44.372 µs** | **106.34%** | 42.273–47.535 | +6.42%（41.695→44.372，窗口波动；生成源码未变） |
 
 - 汇总（3 case 中位）：算术平均 MBU **76.23%**，加权 MBU **96.82%**。
-- 说明：grouped 三次范围 42.273–47.535 µs（跨窗口/整机波动大），而 persistent 生成源码 sha `ec1dbb94…` 与基线逐字节相同，判定非代码回退；团队仓 `perf/` 已改为 3 次中位 + 原始值留档，`MANIFEST.yaml` 取主 case（grouped）3 次中位（mfu 0.1440 / mbu 1.0634）。
+- 说明：grouped 三次范围 42.273–47.535 µs（跨窗口/整机波动大），而 persistent 生成源码 sha `ec1dbb94…` 与基线逐字节相同，判定非代码回退；项目仓 `perf/` 已改为 3 次中位 + 原始值留档，`MANIFEST.yaml` 取主 case（grouped）3 次中位（mfu 0.1440 / mbu 1.0634）。
 - 剩余缺口：GPU 同 shape/同 dtype 参考对照（需 GPU 机器）；MBU 分母/报告注记口径已更新为报告自带的 `bandwidth-above-nominal-hbm(1.6)` 说明。
 
 ---

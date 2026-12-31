@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / "TileOPs-ascend950"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
-GUARD = Path("/home/db/moe-grouped-gemm-fp8-team-20261209/scripts/npu_guard.py")
+GUARD = Path("/workspace/results/moe-grouped-gemm-fp8-team-20261209/scripts/npu_guard.py")
 
 
 def dump(path, data):

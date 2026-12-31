@@ -12,16 +12,16 @@
     ],
     "failure_stage": "test input construction, before operator invocation",
     "cause": "native FP8 DLPack import and E4M3-to-E5M2 device conversion unsupported by installed runtime",
-    "raw_result": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/correctness-01/result.json",
+    "raw_result": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/correctness-01/result.json",
     "raw_result_sha256": "6d6c8b5e48d286b0f70ada44ceb2f0ce96e22e3bf60d655ea020aae407d9e605"
   },
   "interrupted_run": {
-    "directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/correctness-02",
+    "directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/correctness-02",
     "status": "cancelled",
     "reason": "unchanged runner was started before the input-construction edit applied; no acceptance conclusion"
   },
   "final_run": {
-    "directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/correctness-03",
+    "directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/correctness-03",
     "status": "passed",
     "passed": 32,
     "failed": 0

@@ -1244,7 +1244,7 @@ L0 门槛（Stage 3 必须先全绿才进 L1）：
 | E4 | 改用 `T.MixedKernel` 显式分区 | 想给 AIV 精确的 `sid` | 编译失败 `Need input to be in SSA form dup sid`（探针 X1/X2） | 用普通 `T.Kernel` 的自动提升（§0.6 R4） |
 | E5 | 在普通 `T.Kernel` 里包 `T.Vector(...) as sid` 来拆平移行 | 想消除两个 AIV 的重复写 | 能编译，但 AIV 段的 UB 暂存**丢失 MTE2→MTE3 同步**（探针 H7 对比） | 不采纳该写法；接受重复写（同字节值、无读者、无别名） |
 | E6 | 把平移放到「每个 batch tile」块上 | `mt > 1`（batch=17） | 同一列片被 `mt` 个块重复写（幂等但翻倍流量，且与 `m0==0` 守卫的意图冲突） | 保留 `m0 == 0` 守卫（源实现的 `row_block == 0` 同理） |
-| E7 | partial-cache 的 golden 用未填充的 `conv_state` 调源参考 | `L < max_conv_len` | `engram_decode_step_torch` 在该分支返回 **`L+1` 行**（第 465–470 行），与 op 契约（恒 `max_conv_len` 行）不一致；`examples/TileOPs/tests/ops/test_engram.py` 第 464 行的 `ref_state.shape == (batch, max_conv_len, d)` 断言会与当前参考冲突 | golden 先左填充到 `max_conv_len` 再调参考（§8.1 的 `state = F.pad(...)`），使参考走「满 cache」分支返回 `max_conv_len` 行；该不一致须回报 harness 维护者 |
+| E7 | partial-cache 的 golden 用未填充的 `conv_state` 调源参考 | `L < max_conv_len` | `engram_decode_step_torch` 在该分支返回 **`L+1` 行**（第 465–470 行），与 op 契约（恒 `max_conv_len` 行）不一致；`examples/TileOPs/tests/ops/test_engram.py` 第 464 行的 `ref_state.shape == (batch, max_conv_len, d)` 断言会与当前参考冲突 | golden 先左填充到 `max_conv_len` 再调参考（§8.1 的 `state = F.pad(...)`），使参考走「满 cache」分支返回 `max_conv_len` 行；该不一致须回报 harness 审核流程 |
 | E8 | 忘记 `an` 截断 | `d_padded % block_n != 0`（如 272） | 越界写 `kv` / 越界读 `W` | 全部区域与 `asc_mmad` 的 N 用 `an`（§5.4） |
 | E9 | 沿用 GPU 的 `block_k=64, num_stages=4` | 直接照抄 harness `default_config` | 能运行但 K 段数 ×4、L0B 只用 1/4，且 `num_stages=4` 与 L0B 预算的耦合被打破 | 按 §4.7 / §5.6 改写配置 |
 

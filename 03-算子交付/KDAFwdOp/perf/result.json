@@ -29,5 +29,5 @@
     "protocol": "kda-event-reserved-default-clock-v1",
     "formal_locked_protocol": false
   },
-  "run_directory": "/home/db/kda-newrepo-20261210/runs/20261210T131403-device3-full"
+  "run_directory": "/workspace/results/kda-newrepo-20261210/runs/20261210T131403-device3-full"
 }

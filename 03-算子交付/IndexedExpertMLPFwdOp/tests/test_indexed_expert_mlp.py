@@ -6,7 +6,7 @@ Covers the two cheapest invariants of the three ported interfaces:
 * ``route_stats`` reports the same per-expert route counts as the CPU golden.
 
 The heavier gate-up/down numerics are covered by the op-level acceptance script
-(``team/lixing/work/landing/accept_iem_landing.py``), which needs the full MoE host
+(``workspace/work/landing/accept_iem_landing.py``), which needs the full MoE host
 harness and is not duplicated here.
 """
 

@@ -1,6 +1,6 @@
 {
   "operator": "GQADenseBwdOp",
-  "kernel_commit": "advanced_compiler_agent:feat/op-GQADenseBwdOp-duanyingjun (2026-12-21, c87_final)",
+  "kernel_commit": "advanced_compiler_agent:feat/op-GQADenseBwdOp-case-c (2026-12-21, c87_final)",
   "reference": "FP32 dense attention autograd, rounded once to output dtype; computed on NPU",
   "formal_cases": 16,
   "additional_cases": 4,

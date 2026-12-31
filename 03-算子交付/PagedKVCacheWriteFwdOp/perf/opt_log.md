@@ -102,7 +102,7 @@ bfloat16-float8_e4m3fn}`，shapes `k=[5,2,64] cache=[3,7,2,64]` → 候选 3/3 �
 ### Round 1 — 写回 GM 的 L2 策略（只动 store，不动 read）
 
 **现象**：`op/copy.cc` 的 store 默认 `kStoreDefaultL2CacheCtrl = 4`（`NOTALLOC_CLEAN`），load 默认 `0`。
-预期 ≤64 MB 量级的写能被 L2 吸收；团队经验要求只试 `WBH_FV(8)` / `NOTALLOC_KEEP(4)`，`NOTALLOC_DROP(6)` 已否。
+预期 ≤64 MB 量级的写能被 L2 吸收；项目经验要求只试 `WBH_FV(8)` / `NOTALLOC_KEEP(4)`，`NOTALLOC_DROP(6)` 已否。
 
 | branch | 单一优化点 | workload | 平台时延 (baseline → 分支) | Δ | MBU | 向量/MTE3 每块 (max) | L0 | 结论 |
 |---|---|---|---:|---:|---|---|---|---|

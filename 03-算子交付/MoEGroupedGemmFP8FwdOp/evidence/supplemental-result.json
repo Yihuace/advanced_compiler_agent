@@ -114,7 +114,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-00/profiling_data/l00970450_2980182_20261210182416815_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-00/profiling_data/worker_2980182_20261210182416815_ascend_pt"
           },
           {
             "latency_ms": 0.079127,
@@ -137,7 +137,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-01/profiling_data/l00970450_2980182_20261210182417479_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-01/profiling_data/worker_2980182_20261210182417479_ascend_pt"
           },
           {
             "latency_ms": 0.072907,
@@ -160,7 +160,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-02/profiling_data/l00970450_2980182_20261210182417961_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-02/profiling_data/worker_2980182_20261210182417961_ascend_pt"
           },
           {
             "latency_ms": 0.073858,
@@ -183,7 +183,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-03/profiling_data/l00970450_2980182_20261210182418532_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-03/profiling_data/worker_2980182_20261210182418532_ascend_pt"
           },
           {
             "latency_ms": 0.072655,
@@ -206,7 +206,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-04/profiling_data/l00970450_2980182_20261210182419038_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-04/profiling_data/worker_2980182_20261210182419038_ascend_pt"
           },
           {
             "latency_ms": 0.074254,
@@ -229,7 +229,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-05/profiling_data/l00970450_2980182_20261210182419622_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-05/profiling_data/worker_2980182_20261210182419622_ascend_pt"
           },
           {
             "latency_ms": 0.074451,
@@ -252,7 +252,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-06/profiling_data/l00970450_2980182_20261210182420306_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-06/profiling_data/worker_2980182_20261210182420306_ascend_pt"
           },
           {
             "latency_ms": 0.074572,
@@ -275,7 +275,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-07/profiling_data/l00970450_2980182_20261210182420928_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-07/profiling_data/worker_2980182_20261210182420928_ascend_pt"
           },
           {
             "latency_ms": 0.074398,
@@ -298,7 +298,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-08/profiling_data/l00970450_2980182_20261210182421518_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-08/profiling_data/worker_2980182_20261210182421518_ascend_pt"
           },
           {
             "latency_ms": 0.072797,
@@ -321,7 +321,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-09/profiling_data/l00970450_2980182_20261210182422125_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-09/profiling_data/worker_2980182_20261210182422125_ascend_pt"
           },
           {
             "latency_ms": 0.073278,
@@ -344,7 +344,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-10/profiling_data/l00970450_2980182_20261210182422673_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-10/profiling_data/worker_2980182_20261210182422673_ascend_pt"
           },
           {
             "latency_ms": 0.073861,
@@ -367,7 +367,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-11/profiling_data/l00970450_2980182_20261210182423293_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-11/profiling_data/worker_2980182_20261210182423293_ascend_pt"
           },
           {
             "latency_ms": 0.076923,
@@ -390,7 +390,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-12/profiling_data/l00970450_2980182_20261210182423826_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-12/profiling_data/worker_2980182_20261210182423826_ascend_pt"
           },
           {
             "latency_ms": 0.073582,
@@ -413,7 +413,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-13/profiling_data/l00970450_2980182_20261210182424624_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-13/profiling_data/worker_2980182_20261210182424624_ascend_pt"
           },
           {
             "latency_ms": 0.073625,
@@ -436,7 +436,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-14/profiling_data/l00970450_2980182_20261210182425293_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/baseline/repeat-14/profiling_data/worker_2980182_20261210182425293_ascend_pt"
           }
         ],
         "mfu": 0.014404615666496572
@@ -492,7 +492,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-00/profiling_data/l00970450_2980182_20261210182425918_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-00/profiling_data/worker_2980182_20261210182425918_ascend_pt"
           },
           {
             "latency_ms": 0.123247,
@@ -515,7 +515,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-01/profiling_data/l00970450_2980182_20261210182426490_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-01/profiling_data/worker_2980182_20261210182426490_ascend_pt"
           },
           {
             "latency_ms": 0.070925,
@@ -538,7 +538,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-02/profiling_data/l00970450_2980182_20261210182427009_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-02/profiling_data/worker_2980182_20261210182427009_ascend_pt"
           },
           {
             "latency_ms": 0.085337,
@@ -561,7 +561,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-03/profiling_data/l00970450_2980182_20261210182427581_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-03/profiling_data/worker_2980182_20261210182427581_ascend_pt"
           },
           {
             "latency_ms": 0.082643,
@@ -584,7 +584,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-04/profiling_data/l00970450_2980182_20261210182428108_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-04/profiling_data/worker_2980182_20261210182428108_ascend_pt"
           },
           {
             "latency_ms": 0.069863,
@@ -607,7 +607,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-05/profiling_data/l00970450_2980182_20261210182428716_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-05/profiling_data/worker_2980182_20261210182428716_ascend_pt"
           },
           {
             "latency_ms": 0.070825,
@@ -630,7 +630,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-06/profiling_data/l00970450_2980182_20261210182429344_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-06/profiling_data/worker_2980182_20261210182429344_ascend_pt"
           },
           {
             "latency_ms": 0.070176,
@@ -653,7 +653,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-07/profiling_data/l00970450_2980182_20261210182429918_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-07/profiling_data/worker_2980182_20261210182429918_ascend_pt"
           },
           {
             "latency_ms": 0.078747,
@@ -676,7 +676,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-08/profiling_data/l00970450_2980182_20261210182430489_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-08/profiling_data/worker_2980182_20261210182430489_ascend_pt"
           },
           {
             "latency_ms": 0.115166,
@@ -699,7 +699,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-09/profiling_data/l00970450_2980182_20261210182431020_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-09/profiling_data/worker_2980182_20261210182431020_ascend_pt"
           },
           {
             "latency_ms": 0.07209,
@@ -722,7 +722,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-10/profiling_data/l00970450_2980182_20261210182431515_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-10/profiling_data/worker_2980182_20261210182431515_ascend_pt"
           },
           {
             "latency_ms": 0.073532,
@@ -745,7 +745,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-11/profiling_data/l00970450_2980182_20261210182432040_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-11/profiling_data/worker_2980182_20261210182432040_ascend_pt"
           },
           {
             "latency_ms": 0.123098,
@@ -768,7 +768,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-12/profiling_data/l00970450_2980182_20261210182432733_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-12/profiling_data/worker_2980182_20261210182432733_ascend_pt"
           },
           {
             "latency_ms": 0.071095,
@@ -791,7 +791,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-13/profiling_data/l00970450_2980182_20261210182433316_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-13/profiling_data/worker_2980182_20261210182433316_ascend_pt"
           },
           {
             "latency_ms": 0.069679,
@@ -814,7 +814,7 @@
                 "current_mhz": 1650
               }
             ],
-            "profile_path": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-14/profiling_data/l00970450_2980182_20261210182433933_ascend_pt"
+            "profile_path": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/perf-qwen-repeat-01/profiles/qwen3-235b-dec-b64-down/C12/repeat-14/profiling_data/worker_2980182_20261210182433933_ascend_pt"
           }
         ],
         "mfu": 0.014757887417063447

@@ -1,5 +1,4 @@
 op: DeltaNetChunkFwdOp
-owner: fanfangfei
 category: other
 source_commit: "7431a58"
 kernel_commit: "2362d1e"

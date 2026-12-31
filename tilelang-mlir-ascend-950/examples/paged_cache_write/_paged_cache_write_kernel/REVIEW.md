@@ -8,7 +8,7 @@
 - 文档: `examples/paged_cache_write/_paged_cache_write_kernel/DESIGN.md`（含 `修订记录 — revision 1`，第 11 行）
 - 轮次: 第 2 轮（针对 revision 1；上一轮判定为不通过，阻塞 2 项 / 建议 9 项，本轮均已闭环）
 - 任务类型: 迁移（TileOPs GPU `PagedKVCacheWriteFwdOp` → Ascend950PR_9579 / `target="ascend"`，harness 子模式）
-- 源算子: `/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs/src/tileops/_kernels/attention/paged_cache_write.py`（本轮重读全文 226 行）
+- 源算子: `/workspace/xiangmu/TileOPs/src/tileops/_kernels/attention/paged_cache_write.py`（本轮重读全文 226 行）
 - 检视维度: 9 项（0 源算子理解与迁移分析 / 1 API / 2 内存层级 / 3 Tiling / 4 技术约束 / 5 循环同步 / 6 验证方案 / 7 完整性 / 8 算法优化分析）
 - 阻塞级问题数: 0
 - 建议级问题数: 11（编号沿用上一轮 3–11，新增 12–13；均不影响结论）
@@ -16,7 +16,7 @@
 
 ## 机械复核（D-1/D-5）
 
-1. `verify_equiv.py` 重跑: **PASS**。命令 `/home/l00970450/zuo/.environment/venv/bin/python examples/paged_cache_write/_paged_cache_write_kernel/verify_equiv.py`（torch 2.10.0+cpu，纯 CPU，无设备参与），收尾行 `adopted items: 8, failed: 0` / `ADOPTED_VERDICT: ALL_PASS`；8 个采纳项（O1 ×4：bf16/fp16 × scale 1.25/0.75；O2 ×2；O3 int32 域全枚举 + guard；G1 ×4）与 `DESIGN.md#1.6.1` 内嵌结果表逐行一致（违反数 0、违反率 0.000e+00、最大 ulp 差 0.000）。被否决项数字与 `#11.1` 一致：X1 `scale=7.0` → 60/65536（bf16 与 fp16 同值）、`1.7` → 30/65536、`0.3` → 2/65536；X2 bf16 → 127/65536、fp16 → 0；X3 bf16 4/16、fp16 2/16。
+1. `verify_equiv.py` 重跑: **PASS**。命令 `/opt/ascend/.environment/venv/bin/python examples/paged_cache_write/_paged_cache_write_kernel/verify_equiv.py`（torch 2.10.0+cpu，纯 CPU，无设备参与），收尾行 `adopted items: 8, failed: 0` / `ADOPTED_VERDICT: ALL_PASS`；8 个采纳项（O1 ×4：bf16/fp16 × scale 1.25/0.75；O2 ×2；O3 int32 域全枚举 + guard；G1 ×4）与 `DESIGN.md#1.6.1` 内嵌结果表逐行一致（违反数 0、违反率 0.000e+00、最大 ulp 差 0.000）。被否决项数字与 `#11.1` 一致：X1 `scale=7.0` → 60/65536（bf16 与 fp16 同值）、`1.7` → 30/65536、`0.3` → 2/65536；X2 bf16 → 127/65536、fp16 → 0；X3 bf16 4/16、fp16 2/16。
 2. `design_calc_check`: `python3 .agents/tools/design_calc_check.py --design examples/paged_cache_write/_paged_cache_write_kernel/DESIGN.md --task-dir examples/paged_cache_write/_paged_cache_write_kernel`，`checks` 摘要：
    - `ub_budget` **pass** — "UB: 4 buffer entries sum = 12.0 KB (declared 合计 12.0 KB, recompute matches: True); capacity = 248.0 KB"
    - `l0c_budget` **skip** — "no Ascend Cube GEMM call found in the design pseudocode"；**人工复核**：本算子无 `T.gemm`、不分配 L0A/L0B/L0C（`#3.5.1`/`#5.1`/`#5.3`），L0C 预算不适用，skip 符合预期。

@@ -1,9 +1,8 @@
 # 算子交付清单（MANIFEST）
 op: SSDChunkCouplingFwdOp
-owner: lvpanhao
 category: other
 source_commit: "2485b53"
-kernel_commit: "786de16 + feat/op-lvpanhao-11ops + perf10/11/12/13 combo 256677b3 + perf17 L2 hints 11050f01"
+kernel_commit: "786de16 + feat/op-case-f-11ops + perf10/11/12/13 combo 256677b3 + perf17 L2 hints 11050f01"
 
 correctness:
   pass: true

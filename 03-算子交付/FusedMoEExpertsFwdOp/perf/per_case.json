@@ -54,7 +54,7 @@
       "target_pct": 90.0,
       "target_value_pct": 73.929395,
       "met": false,
-      "reason": "预填充按专家分桶，三个大矩阵核占主要耗时，距 90% 还需缩短 739.57 µs"
+      "reason": "预填充按技术评审分桶，三个大矩阵核占主要耗时，距 90% 还需缩短 739.57 µs"
     },
     {
       "case": "qwen3-235b-prefill-bfloat16",
@@ -66,7 +66,7 @@
       "target_pct": 90.0,
       "target_value_pct": 74.002018,
       "met": false,
-      "reason": "预填充按专家分桶，三个大矩阵核占主要耗时，距 90% 还需缩短 735.50 µs"
+      "reason": "预填充按技术评审分桶，三个大矩阵核占主要耗时，距 90% 还需缩短 735.50 µs"
     },
     {
       "case": "ds-v3-decode-float16",

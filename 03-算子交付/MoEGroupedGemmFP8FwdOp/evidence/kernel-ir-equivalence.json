@@ -1,5 +1,5 @@
 {
-  "original_source": "/home/db/tilelang-ascend-npu-ops-moe-grouped-gemm-fp8-liqianrui/examples/TileOPs/tileops/kernels/moe/moe_grouped_gemm_fp8/moe_grouped_gemm_fp8_kernel/perf_opt/_moe_grouped_gemm_fp8_kernel.py",
+  "original_source": "/workspace/results/tilelang-ascend-npu-ops-moe-grouped-gemm-fp8-case-g/examples/TileOPs/tileops/kernels/moe/moe_grouped_gemm_fp8/moe_grouped_gemm_fp8_kernel/perf_opt/_moe_grouped_gemm_fp8_kernel.py",
   "original_sha256": "57a2a77039c6c7933fd25143e16980889319dce99b2d96890e42d42fc9ba6aaf",
   "cases": [
     {

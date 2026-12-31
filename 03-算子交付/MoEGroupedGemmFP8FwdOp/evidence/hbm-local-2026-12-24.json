@@ -1,12 +1,12 @@
 {
   "op": "MoEGroupedGemmFP8FwdOp",
   "date": "2026-12-24",
-  "owner": "duanyingjun",
+  "owner": "workspace",
   "kernel_sha256": "6d915e40e5cb7161d1206d57c4ccfd29874fa7a6cc7e57a720f8d15d00dfa18b",
   "environment": {
     "device": "Ascend950PR_9579 (28 Cube / 56 Vector)",
     "physical_card": 6,
-    "note": "健康验收卡 1 在本机为 Alarm/占用且 /home/db 预约环境缺失；本轮用同口径本地复刻脚本在物理卡 6 采集，非正式卡 1 验收。"
+    "note": "健康验收卡 1 在本机为 Alarm/占用且 /workspace/results 预约环境缺失；本轮用同口径本地复刻脚本在物理卡 6 采集，非正式卡 1 验收。"
   },
   "hbm_protocol": "32-call NPUGraph replay; msprof --sys-devices=6 --sys-period=30 --sys-hardware-mem=on --sys-hardware-mem-freq=100 --sys-lp=on; same validity filters as perf/analyze_hbm.py; MBU = whole-device HBM read+write bytes / valid_time / 1.6e12",
   "cases": [

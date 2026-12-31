@@ -1,7 +1,7 @@
 # kernel 生效件
 
 - 来源：`TileOPs-ascend950-v010/src/tileops/_kernels/ascend/attention/gqa_lse.py`
-- 提交：`c42dada6`（branch `op/attention/gqa-lse-perf-20261216-duanyingjun`，基于 `0737bfed`）
+- 提交：`c42dada6`（branch `op/attention/gqa-lse-perf-20261216-case-c`，基于 `0737bfed`）
 - 最终实现为 128-key 单 tile Cube kernel（`_make_cube_lse_kernel`）：
   - QK/PV 使用显式 L0A/L0B 操作数（`qk_a/qk_b`、`pv_a/pv_b`，各 32 KB，占满 L0A/L0B 64 KB），
     避开 L1 输入 `ascend_gemm_l1` 模板单 sub-K 的 L0 串行锁，使 L1→L0 (MTE1) 与 MAC 重叠；

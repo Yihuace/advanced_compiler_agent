@@ -875,5 +875,5 @@ examples/ssd_chunk_coupling/_ssd_chunk_coupling_kernel/
 - 性能目标（用户指定）：全 case 算术平均 MBU（caseMFU）尽力提升到 **90%**；优先优化两个低指标 case（780m、2p7b），grouped 不回退。
 - TileOPs benchmark 参数化入口：`examples/TileOPs/benchmarks/ops/bench_mamba.py::test_ssd_chunk_coupling_fwd_bench`（3 tune + 2 smoke，不得从 DESIGN/manifest 推断或缩减 workload 集合）。
 - 回归入口：`examples/TileOPs/tests/ops/test_mamba.py -k ssd_chunk_coupling` 与优化 kernel 内嵌 `--level all`（L0/L1 阻塞、L2/Boundary 告警）。
-- 调优必需信息：噪声阈值 3%（小 kernel <5% 按交错 A/B/A/B 协议裁决）、`max_rounds=10`、`max_experiments=30`；外部经验参考：`团队算子优化经验-总汇.md`、`03-算子交付/SSDChunkCouplingFwdOp/EXPERT_HANDOFF.md` 与 `.agents/platforms/toolchains/ascend/knowledge/` 知识库。
+- 调优必需信息：噪声阈值 3%（小 kernel <5% 按交错 A/B/A/B 协议裁决）、`max_rounds=10`、`max_experiments=30`；外部经验参考：`算子优化经验-总汇.md`、`03-算子交付/SSDChunkCouplingFwdOp/TECHNICAL_HANDOFF.md` 与 `.agents/platforms/toolchains/ascend/knowledge/` 知识库。
 - 产物只写 `examples/ssd_chunk_coupling_perf14/perf_opt/`；基准 kernel 与 wrapper 不修改。

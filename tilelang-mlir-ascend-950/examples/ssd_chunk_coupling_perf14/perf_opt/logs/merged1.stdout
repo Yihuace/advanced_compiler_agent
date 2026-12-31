@@ -1,6 +1,6 @@
 [W1218 07:58:55.248042528 Module.cpp:234] Warning: AclrtGetDeviceInfo failed to get total global memory, error code is 507899. The possible cause is that the driver version is too old or does not match CANN. Fall back to aclrtGetMemInfo. Please upgrade the driver to the matching version. (function operator())
-[ARM] base /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/deployed_baseline.py sha256=256677b33fa1336f5651c1d0a958058acf8541846de331dceaeaf0e44e01949e
-[ARM] CB1 /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp.py sha256=c22b32dcf7c8be4a3cd92075c40bad21541f7ef4758045ad5b61850547617434
+[ARM] base /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/deployed_baseline.py sha256=256677b33fa1336f5651c1d0a958058acf8541846de331dceaeaf0e44e01949e
+[ARM] CB1 /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt/SSDChunkCouplingFwdOp.py sha256=c22b32dcf7c8be4a3cd92075c40bad21541f7ef4758045ad5b61850547617434
 2026-12-18 07:58:58  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
 2026-12-18 07:58:59  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
 {"round": 0, "arm": "base", "workload": "mamba2-780m-float16", "duration_us": 5.249, "block_dim": "16", "op": "main_kernel"}

@@ -109,7 +109,7 @@ the upstream CUDA implementations. Ascend users should follow the
 - [TileLang](https://github.com/tile-ai/tilelang) 0.1.15
 
 ```bash
-git clone -b ascend950 https://github.com/yyttt6/TileOPs
+git clone -b ascend950 https://github.com/TileOPs
 cd TileOPs
 pip install -e '.[dev]' -c constraints.txt   # constraints.txt pins what CI validates
 pre-commit install

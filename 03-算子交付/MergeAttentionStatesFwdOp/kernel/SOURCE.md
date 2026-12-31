@@ -1,10 +1,10 @@
 # Kernel 来源
 
 - 算子：`MergeAttentionStatesFwdOp`
-- 来源仓：`yyttt6/TileOPs`，分支 `ascend950`
+- 来源仓：`TileOPs`，分支 `ascend950`
 - 基线 commit：`7431a58`
 - 基线 kernel commit：`2362d1e`
-- **2026-12-22 ~ 12-24 优化增量（fanfangfei）**：更新 `merge_attention_states.py`（默认已含 load4/store0 + v3 body），并给出 4 个变体镜像（gate 门控，默认不生效）
+- **2026-12-22 ~ 12-24 优化增量（case-b）**：更新 `merge_attention_states.py`（默认已含 load4/store0 + v3 body），并给出 4 个变体镜像（gate 门控，默认不生效）
 
 ## 快照文件
 

@@ -4,7 +4,7 @@
     "start_ticks": 19924526,
     "uid": 0,
     "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
-    "owner": "liqianrui/nsa-delivery",
+    "owner": "workspace/nsa-delivery",
     "device": 3,
     "command": "python",
     "phase": "running",
@@ -105,7 +105,7 @@
   "physical_device": 3,
   "site_guard_sha256": "362f3f0e62e4d4b5284985913f6614db647d321fa99f419a35e9c1a28582c2f5",
   "runtime_root": "/usr/local/Ascend/cann-9.1.0",
-  "compiler_root": "/home/l00970450/advanced-compiler/team/lixing/.tools/cann-9.2.0",
+  "compiler_root": "/workspace/.tools/cann-9.2.0",
   "python": "3.12.15 (main, Nov  2 2026, 09:47:44) [GCC 13.3.0]",
   "packages": {
     "torch": "2.13.0+cpu",

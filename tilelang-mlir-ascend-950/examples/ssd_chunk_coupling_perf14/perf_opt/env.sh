@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Stage 4 perf14 measurement environment (task examples/ssd_chunk_coupling_perf14).
 # Usage:  source perf_opt/env.sh
-source /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/.agents/platforms/toolchains/ascend/env-950pr.sh
+source /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/.agents/platforms/toolchains/ascend/env-950pr.sh
 export TMPDIR=/workspace
 export TILELANG_CACHE_DIR=/tmp/opencode/tl-cache-opt-ssd14
-export TILEOPS_TASK_DIR=/workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14
-export PYTHONPATH=/workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/TileOPs:${PYTHONPATH:-}
-cd /workspace/lvpanhao/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt
+export TILEOPS_TASK_DIR=/workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14
+export PYTHONPATH=/workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/TileOPs:${PYTHONPATH:-}
+cd /workspace/advanced_compiler_agent/tilelang-mlir-ascend-950/examples/ssd_chunk_coupling_perf14/perf_opt

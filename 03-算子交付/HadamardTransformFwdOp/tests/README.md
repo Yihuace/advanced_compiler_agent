@@ -1,6 +1,6 @@
 # tests
 
-正确性用例取自 `/home/developer/TileOPs-hadamard-all-20261216`：
+正确性用例取自 `/workspace/TileOPs-hadamard-all-20261216`：
 
 - `test_hadamard_transform.py`（源 `test_hadamard_transform.py`）
 - `test_hadamard_schedule.py`（源 `test_hadamard_schedule.py`）

@@ -1,8 +1,7 @@
 op: Mamba2FwdOp
-owner: fanfangfei
 category: other
 source_commit: "7431a58"
-kernel_commit: "2362d1e (基线快照) + 2026-12-16..25 fanfangfei 优化增量（同步仓 main a87f9af6）"
+kernel_commit: "2362d1e (基线快照) + 2026-12-16..25 case-b 优化增量（同步仓 main a87f9af6）"
 correctness:
   pass: true
   cases: 8

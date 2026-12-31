@@ -100,7 +100,7 @@ SMEM s_cumsum --(÷B, 变长内层循环, 逐元素 GM store)--> GM expert_ids  
 ```
 
 - **循环与并行结构**：grid = 2 block；block 内 `threads` 个线程（默认 `MAX_BLOCK_THREADS`）；
-  `tx % 32` 为 lane、`tx // 32` 为 warp；`num_chunks = ceildiv(num_experts, threads)` 为专家方向的分块数。
+  `tx % 32` 为 lane、`tx // 32` 为 warp；`num_chunks = ceildiv(num_experts, threads)` 为技术评审方向的分块数。
 - **保留的中间量**：`s_warp_excl/s_total/s_carry` 是**跨 chunk 的前缀传递状态**（`s_carry`），
   仅在 `num_experts > threads` 时非零。
 - **host 侧逻辑**：`max_padded`/`max_num_blocks` 计算；`forward` 里分配 4 个输出 + `cumsum`；
@@ -207,7 +207,7 @@ O1/O2/O3/O4/O5/O6 属实现层（SMEM、原子、warp、block 分工、chunk car
 **R4 `expert_ids` 重设计（源：expert 主序变长 scatter → NPU：rank-count 恒等式）**
 
 - 源方案：`for e: e_start=cumsum[e]//B; for b in serial(cumsum[e+1]//B - e_start): expert_ids[e_start+b]=e`
-  ——写数最少（= 有效 block 数），但 trip count 数据相关、专家间串行。
+  ——写数最少（= 有效 block 数），但 trip count 数据相关、技术评审间串行。
 - NPU 新算法：对输出 block 下标 `b` **并行**求
   `owner(b) = #{e ∈ [0,E) : cumsum[e] ≤ b·B} − 1`，`b·B ≥ cumsum[E]` 时写 `num_experts`。
   等价性证明（含零计数 expert）：因 `cumsum` 非减且区间 `[cumsum[e], cumsum[e+1])` 互不相交地铺满

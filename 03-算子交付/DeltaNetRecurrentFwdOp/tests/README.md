@@ -1,6 +1,6 @@
 # tests
 
-正确性用例取自 `/home/developer/TileOPs-deltanet-simd-20261216`：
+正确性用例取自 `/workspace/TileOPs-deltanet-simd-20261216`：
 
 - `test_deltanet.py`（源 `test_deltanet.py`）
 

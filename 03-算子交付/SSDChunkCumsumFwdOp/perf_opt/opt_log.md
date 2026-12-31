@@ -11,7 +11,7 @@
 
 2026-12-07 的第二轮测量比较了 35 个命名版本。核块数、head tile 宽度、整行搬运、UB padding、额外缓冲和指令展开等方向未发现稳定超过约 2% 的进一步收益。该结论只针对已测方向，不是全局最优证明。
 
-历史原始记录：`/home/db/ssd-chunk-cumsum-kda-20261207/round2-screens.csv`、`round2-decisions.jsonl`。原始 profiler 摘要及哈希见 `../evidence/optimization-history.json`。
+历史原始记录：`/workspace/results/ssd-chunk-cumsum-kda-20261207/round2-screens.csv`、`round2-decisions.jsonl`。原始 profiler 摘要及哈希见 `../evidence/optimization-history.json`。
 
 ## 新仓迁移
 

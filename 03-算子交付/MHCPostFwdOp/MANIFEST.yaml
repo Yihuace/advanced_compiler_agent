@@ -1,5 +1,4 @@
 op: MHCPostFwdOp
-owner: guoyihua
 category: other
 source_commit: 10f335b
 kernel_commit: 4230fb7

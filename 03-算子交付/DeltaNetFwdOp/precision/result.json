@@ -55,7 +55,7 @@
   "torch": "2.13.0+cpu",
   "run_device": "npu:0",
   "visible_devices": "3",
-  "client_repo": "/home/l00970450/advanced-compiler/team/lixing/work/acceptance/TileOPs-ascend950",
+  "client_repo": "/workspace/work/acceptance/TileOPs-ascend950",
   "client_workload": "workloads/linear_attention/deltanet.py",
   "torch_npu": "2.13.0.rc1",
   "npu_name": "Ascend950PR_9579"

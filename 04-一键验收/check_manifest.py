@@ -20,7 +20,7 @@ except ImportError:
 CATEGORIES = {"sparse_cv", "cv", "other"}
 VERDICTS = {"direct", "exempt", "failed"}
 
-REQUIRED_TOP = ["op", "owner", "category", "source_commit", "kernel_commit",
+REQUIRED_TOP = ["op", "category", "source_commit", "kernel_commit",
                 "correctness", "precision", "perf", "verdict", "reason", "report"]
 REQUIRED_DIRS = ["kernel", "tests", "precision", "perf"]
 

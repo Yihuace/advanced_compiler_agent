@@ -1,4 +1,4 @@
-"""Env-gated shape route for SSDStatePassingFwdOp over guoyihua's delivered image (Ascend 950).
+"""Env-gated shape route for SSDStatePassingFwdOp over case-h's delivered image (Ascend 950).
 
 2026-12-22, new files only: `scans.py` / `chunks.py` are untouched.  The gate is a
 default-0 block at the end of `tileops/kernels/ascend/__init__.py` (same style as the
@@ -6,7 +6,7 @@ other case-split gates); with `TILEOPS_SSD_PASSING_ROUTE=0` nothing in this modu
 imported.
 
 Measured motivation (card 6, 5 repeats, read-flush, same window A/B/A, 2026-12-22 18:36):
-  delivered guoyihua            : 6-case arithmetic-mean MBU 40.65 / 40.52 (A1 / A2)
+  delivered case-h            : 6-case arithmetic-mean MBU 40.65 / 40.52 (A1 / A2)
   this route                    : 43.38 (+2.80 pp)
     4x 1p3b small cases         : ~15% both; launch-floor bound (3.3-3.9 us), a wash
     init 1p3b (fp16 / bf16)     : 13.79/14.33 -> 15.36/15.37

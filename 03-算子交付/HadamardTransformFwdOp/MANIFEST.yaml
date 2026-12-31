@@ -1,5 +1,4 @@
 op: HadamardTransformFwdOp
-owner: wangyikang
 category: other
 source_commit: 369b990
 kernel_commit: 6b56949f
