@@ -1,4 +1,18 @@
 op: PagedKVCacheGatherFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 7
+  total_cases: 7
+  metric: MBU
+  equal_weight_mean: 1.10799
+  target: 0.9
+  gap_pp: 20.799
+  updated: 2026-12-29
 category: other
 source_commit: 10f335b
 kernel_commit: "4230fb7 (paged_cache_gather 基线) + 2026-12-22/23 case-b 优化增量（同步仓 main bbaab5e7）"

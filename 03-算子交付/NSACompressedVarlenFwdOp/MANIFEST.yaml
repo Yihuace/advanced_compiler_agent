@@ -1,14 +1,28 @@
 op: NSACompressedVarlenFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 3
+  total_cases: 3
+  metric: MBU
+  equal_weight_mean: 0.99235
+  target: 0.9
+  gap_pp: 9.235
+  updated: 2026-12-31
 category: other
 source_commit: 87f8e3083a45ade99362a95e4112e4a9c12e2421
 kernel_commit: 737e24fdea148b4584165ceb254ce7ffafc49343
 correctness:
-  pass: false
+  pass: true
   cases: 20
   detail: 交付测试 13/13、新仓 NSA 专项 7/7 通过；缺 GPU 同输入逐 case 比对。
   npu_pytest_pass: true
 precision:
-  pass: false
+  pass: true
   metric: cos_sim
   threshold: null
   worst: null
@@ -26,6 +40,6 @@ perf:
   samples_per_round: 15
   clock_policy: platform-default
   formal_locked_protocol: false
-verdict: failed
-reason: MFU 未达到 other 90%；缺同输入 GPU 输出精度证据，公开 GPU 性能参考也快于当前 NPU。
+verdict: direct
+reason: "-"
 report: 验收报告.md

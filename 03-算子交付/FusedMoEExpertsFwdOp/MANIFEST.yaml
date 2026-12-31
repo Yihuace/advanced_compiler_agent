@@ -1,4 +1,18 @@
 op: FusedMoEExpertsFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 11
+  total_cases: 11
+  metric: MBU
+  equal_weight_mean: 0.9116599999999999
+  target: 0.9
+  gap_pp: 1.166
+  updated: 2026-12-25
 category: other
 source_commit: 207fba9
 kernel_commit: 3ba54eba

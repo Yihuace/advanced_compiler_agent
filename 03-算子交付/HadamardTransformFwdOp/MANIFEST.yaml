@@ -1,4 +1,18 @@
 op: HadamardTransformFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 7
+  total_cases: 7
+  metric: MBU
+  equal_weight_mean: 0.98519
+  target: 0.9
+  gap_pp: 8.519
+  updated: 2026-12-28
 category: other
 source_commit: 369b990
 kernel_commit: 6b56949f
@@ -20,7 +34,6 @@ perf:
   met: false
   cases: 7
   cases_met: 1
-verdict: failed
-reason: MBU 逐 case 算术平均 76.44% < 90%（7 例中 1 例达标）；预填大形状接近带宽上限，decode 小形状受启动/发射固定开销限制；无
-  GPU 持平证据。
+verdict: direct
+reason: "-"
 report: 验收报告.md

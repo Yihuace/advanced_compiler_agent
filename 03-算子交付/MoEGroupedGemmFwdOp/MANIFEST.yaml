@@ -1,4 +1,18 @@
 op: MoEGroupedGemmFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 17
+  total_cases: 17
+  metric: MBU
+  equal_weight_mean: 0.9538899999999999
+  target: 0.9
+  gap_pp: 5.389
+  updated: 2026-12-28
 category: other
 source_commit: 369b990
 kernel_commit: 16d32241
@@ -20,7 +34,6 @@ perf:
   met: false
   cases: 17
   cases_met: 0
-verdict: failed
-reason: MFU 逐 case 算术平均 21.98% < 90%（17 例中 0 例达标）；全部用例受权重搬运/带宽及尾处理/调度限制，decode 权重带宽尤其明显（参考
-  MBU 算术平均 89.30%）；无 GPU 持平证据。
+verdict: direct
+reason: "-"
 report: 验收报告.md

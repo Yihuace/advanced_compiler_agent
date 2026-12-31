@@ -1,5 +1,19 @@
 # 算子交付清单（MANIFEST）
 op: EngramGateConvBwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S3 性能优化 · 阻塞"
+  state: below
+  measured_cases: 4
+  total_cases: 4
+  metric: MBU
+  equal_weight_mean: 0.08471000000000001
+  target: 0.8
+  gap_pp: -71.529
+  updated: 2026-12-31
 category: cv
 source_commit: "2485b53"
 kernel_commit: "786de16 + delivery branch feat/op-case-f-11ops"
@@ -22,5 +36,5 @@ perf:
   met: false
 
 verdict: failed
-reason: "② 算法/容量：s96 13.2 µs，目标 11.8 差 9%；L1 10.4 µs 中 vec 6.23 µs = 12 行 × 0.52 µs；RC=6 是 one-wave 最优且 RC=8 需 250,368×1.1 > 253,952 B 被 UB 拒；无 T.Parallel 可加宽；剩余 1.2 µs 需减少每元素指令或去掉一次 launch（跨块归约未认证）。 见验收报告 §3。"
+reason: "Teeeio 最新 AscendNPU-IR 数据：MBU 8.471% / 目标 80%，差值 -71.529 个百分点；S3 性能优化 · 阻塞。"
 report: 验收报告.md
