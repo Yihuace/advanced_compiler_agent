@@ -8,10 +8,10 @@
 # 卡：默认 CARD=1（卡 0 在本次实测期间 92-97°C，超过 <=80°C 门禁；需要卡 0 时 CARD=0）。
 set -uo pipefail
 CARD="${CARD:-1}"
-LANDING=/home/l00970450/advanced-compiler/team/lixing/work/landing
+LANDING=/workspace/work/landing
 source "$HOME/env/activate-align.sh" >/dev/null 2>&1
 export TILEOPS_ALIGN_DEVICES="$CARD" ASCEND_RT_VISIBLE_DEVICES="$CARD"
-export PYTHONPATH=/home/l00970450/advanced-compiler/team/lixing/work/tilelang-mlir-ascend/examples/TileOPs:${PYTHONPATH:-}
+export PYTHONPATH=/workspace/work/tilelang-mlir-ascend/examples/TileOPs:${PYTHONPATH:-}
 cd "$LANDING" || exit 2
 python3 fp8_same_dtype_precision.py
 rc=$?

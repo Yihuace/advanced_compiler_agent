@@ -1,5 +1,4 @@
 op: SSDChunkCumsumFwdOp
-owner: liqianrui
 category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: d617c29ae9517c86c65c038794adf5ab2ed66013

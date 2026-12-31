@@ -4,15 +4,15 @@
 
 ## 复现
 
-以下命令使用站点环境 `/home/db/tileops-env`。正确性在健康的 0 卡完成；0 卡 profiling 通道不可用，性能改在健康的 3 卡采集。用户授权范围为 0～3；任务独立配置保留原 guard 的健康检查、逐设备锁和进程身份检查，只扩展设备选择范围。共享配置未修改，证据见 `evidence/device_policy.json`。所有临时结果写到仓库外 `/home/db/`。
+以下命令使用站点环境 `/opt/tileops-env`。正确性在健康的 0 卡完成；0 卡 profiling 通道不可用，性能改在健康的 3 卡采集。用户授权范围为 0～3；任务独立配置保留原 guard 的健康检查、逐设备锁和进程身份检查，只扩展设备选择范围。共享配置未修改，证据见 `evidence/device_policy.json`。所有临时结果写到仓库外 `/workspace/results/`。
 
 ```bash
-cd /home/db/advanced_compiler_agent-fp8-lightning-indexer-liqianrui
-bash 03-算子交付/FP8LightningIndexerFwdOp/tests/run.sh /home/db/fp8-correctness-rerun
-FP8_DEVICE=3 FP8_GUARD=/home/db/fp8-lightning-newrepo-20261210/npu_guard.py \
-  bash 03-算子交付/FP8LightningIndexerFwdOp/perf/run.sh /home/db/fp8-perf-rerun
+cd /workspace/results/advanced_compiler_agent-fp8-lightning-indexer-case-g
+bash 03-算子交付/FP8LightningIndexerFwdOp/tests/run.sh /workspace/results/fp8-correctness-rerun
+FP8_DEVICE=3 FP8_GUARD=/workspace/results/fp8-lightning-newrepo-20261210/npu_guard.py \
+  bash 03-算子交付/FP8LightningIndexerFwdOp/perf/run.sh /workspace/results/fp8-perf-rerun
 python3 03-算子交付/FP8LightningIndexerFwdOp/perf/summarize.py \
-  /home/db/fp8-perf-rerun/result.json --out /home/db/fp8-perf-rerun/summary.json
+  /workspace/results/fp8-perf-rerun/result.json --out /workspace/results/fp8-perf-rerun/summary.json
 ```
 
 每次性能重跑使用新的目录。上述 guard 路径指向本机任务副本，其内容与站点原脚本仅相差配置文件路径；配置及两份脚本哈希见 `evidence/device_policy.json`。`perf/run.sh` 完成后将最终数值写回 `perf/result.json`；原始 profiler、编译缓存等仍保存在外部目录。`tests/run.sh` 验证交付用例与新仓已有算子测试；`--tileops-target builtin --tileops-device npu` 确保选择本次 NPU 实现。
@@ -24,7 +24,7 @@ python3 03-算子交付/FP8LightningIndexerFwdOp/perf/summarize.py \
 共享 `04-一键验收/run_all.sh` 不负责站点预约，也不传入 Ascend 设备选项；本交付复现使用上面的站点入口。提交材料检查与总表生成沿用原脚本：
 
 ```bash
-source /home/db/tileops-env/activate.sh
+source /opt/tileops-env/activate.sh
 python 04-一键验收/check_manifest.py FP8LightningIndexerFwdOp
 python 04-一键验收/generate_report.py
 ```

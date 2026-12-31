@@ -1,6 +1,5 @@
 # 算子交付清单（MANIFEST）
 op: MLAVarlenBwdOp
-owner: lvpanhao
 category: other
 source_commit: "2485b53"
 kernel_commit: "9335474 + feat/op-mla-varlen-perf9"

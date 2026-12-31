@@ -1,9 +1,8 @@
 op: GQADenseBwdOp
-owner: liqianrui
-contributor: duanyingjun
+contributor: case-c
 category: other
 source_commit: 7431a58ecb83f3101344b8627e7d99bb70cca160
-kernel_commit: "advanced_compiler_agent:feat/op-GQADenseBwdOp-duanyingjun (2026-12-21, c87_final; based on C75 @ d087f67f)"
+kernel_commit: "advanced_compiler_agent:feat/op-GQADenseBwdOp-case-c (2026-12-21, c87_final; based on C75 @ d087f67f)"
 correctness:
   pass: true
   cases: 20

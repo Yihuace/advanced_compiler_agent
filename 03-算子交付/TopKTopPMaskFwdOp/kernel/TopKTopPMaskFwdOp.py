@@ -108,14 +108,14 @@ sourced):
 
 * C1 -- **dual SDK**. Compilation needs the compiler SDK root of the lock:
   ``ASCEND950_COMPILER_ROOT`` = ``ASCEND_HOME_PATH`` = ``ASCEND_TOOLKIT_HOME`` =
-  ``/home/l00970450/advanced-compiler/team/lixing/.tools/cann-9.2.0`` with its ``bin`` (and
+  ``/workspace/.tools/cann-9.2.0`` with its ``bin`` (and
   ``tools/bisheng_compiler/bin``) first on ``PATH``; the runtime/OPP stays CANN 9.1.0
   (``/usr/local/Ascend/cann-9.1.0/lib64`` first on ``LD_LIBRARY_PATH``, ``PYTHONPATH`` unset).
   With ``ASCEND_HOME_PATH`` left at 9.1.0 the build dies in bishengir
   (``asc_pack_to_high`` / ``asc_load_l2_cache_mode`` undeclared).
 * C2 -- a cache hit hides a compile failure (build 0.0 s), so an environment fix is only
   verified with a fresh ``TILELANG_CACHE_DIR``; this attempt used
-  ``/home/l00970450/env/cache/tilelang-s3-reopen-20261127`` for the first (real) build.
+  ``/workspace/env/cache/tilelang-s3-reopen-20261127`` for the first (real) build.
 * C3 -- ``torch.npu.device_count()`` follows ``ASCEND_RT_VISIBLE_DEVICES`` (``0,1,2,3`` -> 4).
 * C4 -- the candidate #0 anchors are the current-environment numbers of DESIGN.md 12.6:
   **llama-8b-b64 711.50 us / gpt2-b17-mixed 344.00 us** (protocol B: 1 GiB flush +
@@ -134,8 +134,8 @@ sourced):
 
 Run (from this directory; the platform's ``execution`` context):
 
-    /home/l00970450/env/tileops-l1-align/bin/python3 _top_k_top_p_mask_kernel.py --level L0
-    /home/l00970450/env/tileops-l1-align/bin/python3 _top_k_top_p_mask_kernel.py --level all
+    /workspace/env/tileops-l1-align/bin/python3 _top_k_top_p_mask_kernel.py --level L0
+    /workspace/env/tileops-l1-align/bin/python3 _top_k_top_p_mask_kernel.py --level all
 
 Test levels: ``--level {L0,L1,L2,boundary,all}``; exit code 0 means every blocking case
 (L0, L1) passed.  Precision follows DESIGN.md 8.2 / ``tests/ops/test_top_k_top_p_mask.py``

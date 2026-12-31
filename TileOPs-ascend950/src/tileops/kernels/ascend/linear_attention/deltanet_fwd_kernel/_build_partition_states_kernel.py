@@ -35,7 +35,7 @@ Build/run needs the CANN 9.2.x compile SDK in BISHENG_HOME / ASCEND_HOME_PATH
     BISHENG_HOME=/data/shared/cann/9.2.1/cann-9.2.1 \
     ASCEND_HOME_PATH=/data/shared/cann/9.2.1/cann-9.2.1 \
     ASCEND_RUNTIME_ROOT=/usr/local/Ascend/cann-9.1.0 \
-    /home/l00970450/env/tileops-l1/bin/python3 _build_partition_states_kernel.py --level L0
+    /workspace/env/tileops-l1/bin/python3 _build_partition_states_kernel.py --level L0
 """
 
 import argparse

@@ -10,7 +10,7 @@
 - 噪声阈值: 3%；max_rounds=10
 - 测试 shape: N=1048576（L0 代表 shape，fp16/fp32/bf16 三 dtype）
 - 环境: `source /home/tilelang/lxn50063176/Ascend/cann-8.5.0/set_env.sh`, conda env `tilelang_sim`
-- 运行目录: `/home/tilelang/l00970450/upload/test/mish_kernel/perf_opt/`
+- 运行目录: `/home/tilelang/worker/upload/test/mish_kernel/perf_opt/`
 
 ## Dispatch Path 分析
 

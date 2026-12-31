@@ -1,6 +1,6 @@
 # 测量证据
 
-- 机器原始采集：`/home/db/fp8-lightning-newrepo-20261210/measurement-02/`。
+- 机器原始采集：`/workspace/results/fp8-lightning-newrepo-20261210/measurement-02/`。
 - `environment.json`：设备预约、软件版本、代码哈希、测量前设备状态。
 - `receipt.json`：18 个用例完成及测量后设备状态。
 - `../perf/result.json`：每个用例 baseline/C18 的 15 个样本、各次 profiler 摘要和原始路径。

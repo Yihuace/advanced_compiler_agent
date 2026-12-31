@@ -1,7 +1,7 @@
 # Kernel 来源
 
 - 算子：`MLAKVCacheWriteFwdOp`
-- 来源仓：`yyttt6/TileOPs`，分支 `ascend950`（guoyihua 工作树）
+- 来源仓：`TileOPs`，分支 `ascend950`（case-h 工作树）
 - 基线 commit：`7431a58`；基线 kernel commit：`2362d1e`
 - **2026-12-21 ~ 12-24 v9 优化增量**：更新 4 个 Ascend kernel 快照；`ops/attention/mla_cache_write.py`、`workloads/attention/mla_cache_write.py`、`manifest/spec/attention.yaml`、`perf/formulas.py` 及测试文件为只读未改动。
 

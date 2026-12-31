@@ -1,8 +1,8 @@
 # kernel 来源
 
-2026-12-24 · wuzhipeng · 950PR 开发快照 R34。R35 复测使用相同源码。
+2026-12-24 · case-i · 950PR 开发快照 R34。R35 复测使用相同源码。
 
-以本仓 `479b66f5396335d074ea5dbf6fc25aab64c862ca` 的 `TileOPs-ascend950/` 为基线。表中列出 13 个变更文件和未改动的关联文件。复现时使用[独立副本](../tests/README.md)，共享运行时保留原实现。此前的来源与贡献记录见[原版 SOURCE.md](https://github.com/xiaolv-667/advanced_compiler_agent/blob/479b66f5396335d074ea5dbf6fc25aab64c862ca/03-算子交付/FusedMoEExpertsFwdOp/kernel/SOURCE.md)。
+以本仓 `479b66f5396335d074ea5dbf6fc25aab64c862ca` 的 `TileOPs-ascend950/` 为基线。表中列出 13 个变更文件和未改动的关联文件。复现时使用[独立副本](../tests/README.md)，共享运行时保留原实现。此前的来源与贡献记录见[原版 SOURCE.md](https://github.com/your-org/advanced_compiler_agent/blob/479b66f5396335d074ea5dbf6fc25aab64c862ca/03-算子交付/FusedMoEExpertsFwdOp/kernel/SOURCE.md)。
 
 完整运行树指纹为 `beac8201437cd8a523463cf1f9113414e5ebb9f719400aca8e008287a409ea8c`，算法见 [prepare_r34.py](../../FusedMoEExpertsFwdOp/tests/prepare_r34.py)。编译依赖为公开 TileLang 0.1.15 加进程级 [MoE Ring 扩展](../../FusedMoEExpertsFwdOp/tests/moe_ring/)。
 

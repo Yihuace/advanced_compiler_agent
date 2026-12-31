@@ -1,5 +1,4 @@
 op: NSACompressedVarlenFwdOp
-owner: liqianrui
 category: other
 source_commit: 87f8e3083a45ade99362a95e4112e4a9c12e2421
 kernel_commit: 737e24fdea148b4584165ceb254ce7ffafc49343

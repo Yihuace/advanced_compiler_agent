@@ -1,6 +1,6 @@
 # KDA 来源与源码快照
 
-- 950 优化来源：旧团队仓库 op/linear_attention/kda-fwd-liqianrui。
+- 950 优化来源：旧项目仓库 op/linear_attention/kda-fwd-case-g。
 - 950 来源 commit：95b02f759b58d16aa944edbf5f62156aaf2d7bf6。
 - 本仓基准：7431a58ecb83f3101344b8627e7d99bb70cca160。
 - 本仓 kernel commit：1a436600448cbe8347498b333a98f0625dd5ca72。

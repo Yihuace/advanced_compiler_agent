@@ -12,7 +12,7 @@
     "start_ticks": 21086559,
     "uid": 0,
     "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
-    "owner": "liqianrui/kda-newrepo",
+    "owner": "workspace/kda-newrepo",
     "device": 3,
     "command": "bash",
     "phase": "running",

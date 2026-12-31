@@ -2,8 +2,8 @@
   "status": "blocked",
   "protocol": "fp8-site-profiler-platform-clock-v1",
   "attempts": [
-    "/home/db/fp8-lightning-newrepo-20261210/measurement-01",
-    "/home/db/fp8-lightning-newrepo-20261210/profile-probe"
+    "/workspace/results/fp8-lightning-newrepo-20261210/measurement-01",
+    "/workspace/results/fp8-lightning-newrepo-20261210/profile-probe"
   ],
   "reason": "Device 0 profiling HDC channel returned DRV_ERROR_REMOTE_NOT_LISTEN (35); no FFTS records from either full FP8 baseline call or independent add probe. NPU correctness passed.",
   "device_compute_health": "OK",

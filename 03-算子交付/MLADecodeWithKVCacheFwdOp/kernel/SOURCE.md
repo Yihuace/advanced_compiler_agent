@@ -1,6 +1,6 @@
 # 实现来源与接入
 
-- 团队新仓基线：xiaolv-667/advanced_compiler_agent，main commit 7431a58ecb83f3101344b8627e7d99bb70cca160。
+- 项目新仓基线：advanced_compiler_agent，main commit 7431a58ecb83f3101344b8627e7d99bb70cca160。
 - 旧交付源码：Op-Development/tilelang-ascend-npu-ops，commit 63012cef63c6d98364c3463b0f80df01def453da。
 - 旧名称 MLADenseDecodeFwdOp 对应本仓已有的 MLADecodeWithKVCacheFwdOp：四个输入 q/q_pe/k/k_pe，K 同时作为 V，输出 [B,H,D]。复用已有 Op、CallSpec、Manifest、Workload 和 benchmark 注册。
 - 生产实现：TileOPs-ascend950/src/tileops/kernels/ascend/attention/mla_decode.py；通过 register_kernel_type 添加 Ascend backend。

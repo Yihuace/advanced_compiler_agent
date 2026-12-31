@@ -1,9 +1,8 @@
 # 算子交付清单（MANIFEST）
 op: GQADenseWithLSEFwdOp
-owner: duanyingjun
 category: cv
 source_commit: "TileOPs 库内 Ascend 参考实现（移植基线）"
-kernel_commit: "TileOPs-ascend950-v010 gqa_lse.py @ c42dada6（branch op/attention/gqa-lse-perf-20261216-duanyingjun，基于 0737bfed）"
+kernel_commit: "TileOPs-ascend950-v010 gqa_lse.py @ c42dada6（branch op/attention/gqa-lse-perf-20261216-case-c，基于 0737bfed）"
 
 correctness:
   pass: true

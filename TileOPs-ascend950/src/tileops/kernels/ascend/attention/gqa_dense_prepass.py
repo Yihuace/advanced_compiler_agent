@@ -12,7 +12,7 @@ forms ``(x.to(out_dtype).float() * scale).to(out_dtype)``, i.e. the FP8 code is 
 the 16-bit type and the scale multiplies in FP32 before one round-to-nearest-even.  E4M3FN
 values are exact in float16/bfloat16 (3 mantissa bits, exponent in [-9, 8]), so the decode
 below is exact and the kernel reproduces the reference bitwise (measured: ``max_abs=0`` on
-both 16-bit types, see ``team/lixing/work/landing/gqa_missing3_report.md``).
+both 16-bit types, see ``workspace/work/landing/gqa_missing3_report.md``).
 
 The load/convert/store idiom (``UNPK4_B8`` -> ``vcvt`` float32 -> ``BRC_B32`` broadcast
 scale -> ``vcvt`` 16-bit -> ``PK_B32``) is the one the in-tree FP8 KV-cache decoder

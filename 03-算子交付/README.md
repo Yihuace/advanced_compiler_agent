@@ -1,6 +1,6 @@
-# 11 算子交付批次（lvpanhao，2026-12-10）
+# 11 算子交付批次（case-f，2026-12-10）
 
-本目录是 `lvpanhao` 负责的 11 个 Ascend 950PR 算子的验收包，来源是
+本目录是 `case-f` 负责的 11 个 Ascend 950PR 算子的验收包，来源是
 `tilelang-mlir-ascend-950/examples/TileOPs` 上已经跑过生产报告与 Stage 4 调优的生效实现。
 
 ## 1. 总表

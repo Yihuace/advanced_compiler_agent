@@ -1,6 +1,6 @@
 # Conv2dFwdOp · Ascend 950PR
 
-负责人：liqianrui。类别：cv；目标 MFU >80%。源码位于本仓 TileOPs-ascend950/src/tileops/kernels/ascend/convolution。
+类别：cv；目标 MFU >80%。源码位于本仓 TileOPs-ascend950/src/tileops/kernels/ascend/convolution。
 
 ## 环境与调用
 
@@ -11,7 +11,7 @@ source 03-算子交付/Conv2dFwdOp/env.sh
 python -c "from tileops.convolution import Conv2dFwdOp; print(Conv2dFwdOp())"
 ```
 
-默认复用 /home/db/tileops-env/activate.sh；可用 CONV2D_SITE_ENV 指定等价站点环境。
+默认复用 /opt/tileops-env/activate.sh；可用 CONV2D_SITE_ENV 指定等价站点环境。
 环境只在当前进程设置 PYTHONPATH，不修改共享 Python 安装。默认使用已配置的 0 号卡。
 站点 guard 负责预约；本次用户明确允许共享卡，结果保留占用快照，不声明独占或锁频。
 
@@ -19,9 +19,9 @@ python -c "from tileops.convolution import Conv2dFwdOp; print(Conv2dFwdOp())"
 
 ```bash
 source 03-算子交付/Conv2dFwdOp/env.sh
-python /home/db/tileops-env/bin/npu_guard.py run --owner liqianrui/conv2d-check --wait 600 --timeout 1800 -- python -m pytest 03-算子交付/Conv2dFwdOp/tests -q
+python /opt/tileops-env/bin/npu_guard.py run --owner workspace/conv2d-check --wait 600 --timeout 1800 -- python -m pytest 03-算子交付/Conv2dFwdOp/tests -q
 bash 03-算子交付/Conv2dFwdOp/precision/run.sh
-bash 03-算子交付/Conv2dFwdOp/perf/run.sh /home/db/conv2d-newrepo-results/<唯一运行目录>
+bash 03-算子交付/Conv2dFwdOp/perf/run.sh /workspace/results/conv2d-newrepo-results/<唯一运行目录>
 python 04-一键验收/check_manifest.py Conv2dFwdOp
 ```
 

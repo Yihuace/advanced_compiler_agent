@@ -19,7 +19,7 @@
 
 | title | vp_type | evidence | repro | toolchain_stamp | target_doc |
 |---|---|---|---|---|---|
-| bf16/fp16 域「除法 → 乘倒数」不数值等价：`x * (1/s)` 在 scale=7.0 / 1.7 / 0.3 时出现 1 ulp 偏差（bf16 分别 60 / 30 / 2 个元素每 65536），逐元素 scale 除法应保留 `vdiv` 而非改写成 `vmul`。 | D | `examples/paged_cache_write/_paged_cache_write_kernel/verify_equiv.py`（X1 行）；`DESIGN.md#1.6.1` | `/home/l00970450/zuo/.environment/venv/bin/python examples/paged_cache_write/_paged_cache_write_kernel/verify_equiv.py`（CPU，torch 2.10.0+cpu） | tilelang 0.1.15+git0efd65c8；CPU 数值实验，无设备参与 | `pattern-library / numeric-pitfalls` |
+| bf16/fp16 域「除法 → 乘倒数」不数值等价：`x * (1/s)` 在 scale=7.0 / 1.7 / 0.3 时出现 1 ulp 偏差（bf16 分别 60 / 30 / 2 个元素每 65536），逐元素 scale 除法应保留 `vdiv` 而非改写成 `vmul`。 | D | `examples/paged_cache_write/_paged_cache_write_kernel/verify_equiv.py`（X1 行）；`DESIGN.md#1.6.1` | `/opt/ascend/.environment/venv/bin/python examples/paged_cache_write/_paged_cache_write_kernel/verify_equiv.py`（CPU，torch 2.10.0+cpu） | tilelang 0.1.15+git0efd65c8；CPU 数值实验，无设备参与 | `pattern-library / numeric-pitfalls` |
 | 依赖 cast 饱和不可靠：bf16 输入 4/16 个超出 ±448 的元素在转 fp8 时未饱和（fp16 2/16），fp8 存前必须显式 `clamp(±448)`；NaN 需单独保留。 | D | `DESIGN.md#1.6.1`（X3 行）与 `#3.3` 伪码；`verify_equiv.py` X3 行 | 同上脚本（X3 用例，16 元素角点集） | tilelang 0.1.15+git0efd65c8；CPU 数值实验 | `pattern-library / numeric-pitfalls` |
 | 逐元素小算子被**向量发射开销**主导：qwen3-235b-fp8 形态计算 8.65 µs，而 1024 个逻辑块的发射开销 54.9 µs（6.3×）；此类算子在小规模时应与相邻算子融合，而非独立发射。 | D | `DESIGN.md#1.6.0` D-2 表（launch 0.5 µs/op × 逻辑块数） | 无设备复现；常数取 `CONST-vector-launch-overhead`（tilelang 0.1.2+3a214cde / CANN 8.5.0 / 910B2C / 2026-09-09） | 常数为他平台实测，本平台（Ascend950PR_9579 / CANN 9.1.0）**未实测** | `pattern-library / constants`（补 950PR 实测行） |
 | GPU「fancy-index scatter + 布尔 mask」→ NPU「1-D 逻辑块 + lane 谓词」的映射模式：把行索引/列段折叠进 `T.Kernel(bx)`，`slot == -1` 用 lane 级谓词跳过而非「select 旧值」（后者需要读越界地址）。 | C | `DESIGN.md#0.6`（R1/R2 重设计项）与 `#1.6.2` 第 6 条 | none | tilelang 0.1.15+git0efd65c8 | `references/migration-analysis.md`（NPU 重设计模式库） |
@@ -27,7 +27,7 @@
 
 ### Transferable Lessons（可迁移教训）
 
-- 本平台无 `target="ascend"` 的 `examples/` 示例可引用；API 证据取 `/home/l00970450/zuo/tilelang-fork/tilelang/ascend/language/` 源码，引用时只写 fork 内相对路径（`tilelang/ascend/language/...`）或其 basename，**不得**拼出 `examples/` 或 `testing/` 前缀的假路径（`gate_lint` 会把它们当成仓库内引用并判失败）。
+- 本平台无 `target="ascend"` 的 `examples/` 示例可引用；API 证据取 `/opt/ascend/tilelang-fork/tilelang/ascend/language/` 源码，引用时只写 fork 内相对路径（`tilelang/ascend/language/...`）或其 basename，**不得**拼出 `examples/` 或 `testing/` 前缀的假路径（`gate_lint` 会把它们当成仓库内引用并判失败）。
 - 迁移分页写类算子时，把「行索引 × 列段」折叠成 1-D `T.Kernel(nblocks)` 的 `bx // nchunks`、`bx % nchunks`，可让 `nchunks` 成为编译期常量并消除块内串行；`cols` 是否整除 `block_cols` 必须在编译期判定后写死。
 - 谓词化稀疏写（`slot == -1` 跳过）不要改写成「写时 select 旧值」——旧值读取地址是 `Pages[-1, col]`，属越界；用 lane 级 `if` 谓词或块级行 guard。
 - fp8 输出路径：必须显式 `clamp(±448)`，且 NaN 用 `T.if_then_else(d == d, clamped, d)` 保留；仅当 `vmaxs/vmins` 被证实传播 NaN 时才可省略该保护（设计期按「未证实」处理，列入风险点）。

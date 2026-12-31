@@ -59,7 +59,7 @@ kernel_id（全部案例唯一目标 kernel）：`tileops/kernels/mamba/ssd_chun
 
 **排序理由**：结构收益集中在稳态 workload（PL-1.18 方法论：persistent 任务流水的瓶颈诊断以最长任务串画像为取景框——longctx-2p7b-32k 的 baseline 画像：Cube mte2 4313µs / 86.4% 忙比（段数墙）、cube_wait 0.934 / mte1_wait 0.896（数据饥饿）、AIV vec 0.594 非关键——与旧 w4 稳态画像同构）；先处理模型级稳态，再瞬态，最后欠载域。
 
-**probe-w2 锚点重验（E-5）**：`probe-w2-780m-s4k`（B1·C16·L256·H48，非 inventory 成员，bench.py probe case）= **217.58µs**（median of 20，profiles/phase1/probe_w2_anchor/）vs 旧一轮 final 217.65µs（round 6）/ 219.23µs（round 7 复测）——**−0.03%，无工具链漂移**；旧 PL-1.18 量级锚点（217µs@w2 / 二轮 final ~204µs）在新工具链 96f287e 上存活，可作为本会话增益目标参照。
+**probe-w2 锚点重验（E-5）**：`probe-w2-780m-s4k`（B1·C16·L256·H48，非 inventory 使用者，bench.py probe case）= **217.58µs**（median of 20，profiles/phase1/probe_w2_anchor/）vs 旧一轮 final 217.65µs（round 6）/ 219.23µs（round 7 复测）——**−0.03%，无工具链漂移**；旧 PL-1.18 量级锚点（217µs@w2 / 二轮 final ~204µs）在新工具链 96f287e 上存活，可作为本会话增益目标参照。
 
 **设计估算 vs 实测偏差行（D-2 回填）**：DESIGN §1.6.0 估算下界 ~170–280µs@w2 vs 实测 217.58µs——**落在区间内，偏差 <1.3×，无失准项**（段数+scalar 主导的判断成立；本会话 baseline 画像 mte2 86.4% 忙比与设计段数墙归因一致）。
 

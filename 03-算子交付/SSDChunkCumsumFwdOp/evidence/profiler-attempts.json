@@ -1,12 +1,12 @@
 {
   "attempts": [
     {
-      "run": "/home/db/cumsum-newrepo-20261210/run-01",
+      "run": "/workspace/results/cumsum-newrepo-20261210/run-01",
       "status": "failed_before_operator_measurement",
       "error": "CANN profiling HDC channel connection ret=35; no FFTS records"
     },
     {
-      "run": "/home/db/cumsum-newrepo-20261210/run-02",
+      "run": "/workspace/results/cumsum-newrepo-20261210/run-02",
       "status": "failed_before_operator_measurement",
       "error": "CANN profiling HDC channel connection ret=35; no FFTS records"
     }

@@ -6,7 +6,7 @@ along one axis, FP32 accumulation and results in the operand dtype. Six calls,
 seven dtype cases: `moe-fwd` (NT, bfloat16 and float16), `moe-dgrad` (NN,
 float16), `moe-wgrad` (TN, float16, the groups split the contraction), and three
 `qwen3-30b-ep8` routes (NT, bfloat16). Refs
-[#8](https://github.com/yyttt6/TileOPs/issues/8).
+[#8](https://github.com/TileOPs/issues/8).
 
 The rows are packed without padding: a group starts on any row and holds any
 number of them, including none. `AscendGroupedGemmKernel` selects a schedule by

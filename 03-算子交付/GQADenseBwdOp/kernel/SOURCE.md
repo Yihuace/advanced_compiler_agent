@@ -1,7 +1,7 @@
 # GQADenseBwdOp 源码
 
-- 当前实现：`advanced_compiler_agent` 分支 `feat/op-GQADenseBwdOp-duanyingjun`（2026-12-21）中的
-  `gqa_dense_bwd_impl.py`（c87_final），在 liqianrui 的 C75 实现（`d087f67fab78cf3278dde26f7d66d47cc6197a6a`）
+- 当前实现：`advanced_compiler_agent` 分支 `feat/op-GQADenseBwdOp-case-c`（2026-12-21）中的
+  `gqa_dense_bwd_impl.py`（c87_final），在 case-g 的 C75 实现（`d087f67fab78cf3278dde26f7d66d47cc6197a6a`）
   基础上只改内核主体；公共 Op、Kernel 注册包装与 GPU 公共契约未改。
 - 迁移基线：`7431a58ecb83f3101344b8627e7d99bb70cca160`。
 - 当前文件哈希见 `source_hashes.json`（wrapper 与 ops 文件与 12-10 基线相同，仅 impl 更新）。

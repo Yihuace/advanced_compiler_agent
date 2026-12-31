@@ -1,5 +1,4 @@
 op: FP8LightningIndexerFwdOp
-owner: liqianrui
 category: other
 source_commit: 7431a58ecb83f3101344b8627e7d99bb70cca160
 source_gpu_path: TileOPs/src/tileops/_kernels/attention/fp8_lightning_indexer.py

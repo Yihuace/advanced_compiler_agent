@@ -53,7 +53,6 @@ def build_table(rows):
     lines = []
     for name, m in rows:
         op = m.get("op", name)
-        owner = m.get("owner", "-")
         corr = m.get("correctness", {}) or {}
         prec = m.get("precision", {}) or {}
         perf = m.get("perf", {}) or {}
@@ -67,9 +66,11 @@ def build_table(rows):
         mbu = perf.get("mbu")
         mbu_txt = f"{mbu*100:.0f}%" if isinstance(mbu, (int, float)) else "-"
         reason = m.get("reason") or "-"
-        report_link = os.path.join("..", "03-算子交付", name, m.get("report", "验收报告.md"))
+        report_link = os.path.join(
+            "..", "03-算子交付", name, m.get("report", "验收报告.md")
+        ).replace(os.sep, "/")
         lines.append(
-            f"| {op} | {owner} | {corr_txt} | {prec_txt} | "
+            f"| {op} | {corr_txt} | {prec_txt} | "
             f"{mfu_txt} / {tgt_txt} | {VERDICT_LABEL.get(verdict, verdict)} | "
             f"{mbu_txt} | - | {reason} | [报告]({report_link}) |"
         )
@@ -92,7 +93,9 @@ def build_noncompliant(rows):
             continue
         op = m.get("op", name)
         reason = m.get("reason") or "（待补充）"
-        report_link = os.path.join("..", "03-算子交付", name, m.get("report", "验收报告.md"))
+        report_link = os.path.join(
+            "..", "03-算子交付", name, m.get("report", "验收报告.md")
+        ).replace(os.sep, "/")
         lines.append(f"### {op}（{VERDICT_LABEL.get(m.get('verdict'), m.get('verdict'))}）\n"
                      f"- 原因摘要：{reason}\n"
                      f"- 五段评估分析见 [验收报告]({report_link})\n")
@@ -104,8 +107,8 @@ def patch_section(path, marker_start, marker_end, content):
         text = f.read()
     pattern = re.compile(
         rf"({re.escape(marker_start)}\n).*?(\n{re.escape(marker_end)})", re.S)
-    new = "\\1" + "\n".join(content) + "\\2"
-    patched, cnt = pattern.subn(new, text)
+    new = marker_start + "\n" + "\n".join(content) + "\n" + marker_end
+    patched, cnt = pattern.subn(lambda _match: new, text)
     if cnt == 0:
         print(f"[WARN] {path} 中未找到 {marker_start} 标记，未替换")
         return

@@ -1,7 +1,7 @@
 # kernel 来源
 
 - 取自 TileOPs ascend950 内核候选 commit：`6b56949f`（正式基线 `232e4048`）。
-- 2026-12-22 复跑团队优化经验后的本地优化（L2 缓存提示 `NOTALLOC_KEEP` / `WBH_FV` + `prefill8192 tile_r=2`，记录见 `../perf/opt_log.md` 第 11 节；原始文件备份在 `history_version/`）。
+- 2026-12-22 复跑项目优化经验后的本地优化（L2 缓存提示 `NOTALLOC_KEEP` / `WBH_FV` + `prefill8192 tile_r=2`，记录见 `../perf/opt_log.md` 第 11 节；原始文件备份在 `history_version/`）。
 - 本目录收录文件（优化后 SHA256）：
   - `transform/hadamard.py` (SHA256 `cd54d21415a495448c456475ce320901976ff3be674c1a2f2b3b7947bd1ffb57`)
   - `transform/hadamard_fp16.py` (SHA256 `bfde4d99e7e52160049d71aeec478b96ac0fac4304e28d8573f1637a65eaf6a2`)

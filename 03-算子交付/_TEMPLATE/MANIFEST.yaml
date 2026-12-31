@@ -2,7 +2,6 @@
 
 # 必填字段说明：
 #   op          算子名（与 TileOPs 库中一致，如 PagedKVCacheWriteFwdOp）
-#   owner       负责人（服务器 team/ 目录拼音 ID，如 lvpanhao）
 #   category    算子类别：sparse_cv（稀疏CV）/ cv（CV）/ other（其余）——决定达标线
 #   source_commit   迁移源的 GPU 参考实现 commit（TileOPs 库）
 #   kernel_commit   950PR kernel 的 commit（TileOPs-ascend950）
@@ -14,7 +13,6 @@
 #   report          验收报告相对本目录的路径
 
 op: PagedKVCacheWriteFwdOp          # ← 改成你的算子名
-owner: lvpanhao                     # ← 改成你的拼音 ID
 category: other                     # sparse_cv / cv / other
 source_commit: "<TileOPs 库 commit>"   # GPU 参考实现 commit
 kernel_commit: "<TileOPs-ascend950 commit>"  # 950PR kernel commit
@@ -27,7 +25,7 @@ correctness:
 precision:
   pass: true
   metric: rel_err        # cos_sim / rel_err
-  threshold: 1e-2        # 待组长确认后填
+  threshold: 1e-2        # 待审核流程确认后填
   worst: 4.2e-3          # 3 次运行取最差
 
 perf:

@@ -7,7 +7,7 @@ The mirror root was used because the GPU repo keeps its sources under
 ``src/tileops/`` (the extractor looks for ``{repo_root}/tileops/manifest``);
 the real source of truth for this function is
 ``{gpu_repo_root}/src/tileops/_kernels/attention/paged_cache_write.py``
-(gpu_repo_root = /home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs),
+(gpu_repo_root = /workspace/xiangmu/TileOPs),
 copied verbatim.
 
 The GPU factory carries ``@target_cache(maxsize=32)``; the extractor captures

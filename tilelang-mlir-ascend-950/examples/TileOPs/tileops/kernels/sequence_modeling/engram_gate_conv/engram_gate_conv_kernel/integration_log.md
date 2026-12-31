@@ -95,7 +95,7 @@
   （`functor.msprof_kernel_name` -> `functor.kernel.msprof_kernel_name` -> env -> 从 `JitKernel_NPU` 图派生）
   本轮全部落空返回 `None`，且 `--kernel-name` 只能给**单个**名字，多 kernel op 无法一次过滤到两个 launch
   （即使给 step kernel 声明名字，也会漏掉 project kernel 的时长）。不属于本算子，benchmark 只记录不修复 ->
-  原样记录，交 conductor / Decode 集成方与 harness 维护者处理。
+  原样记录，交 conductor / Decode 集成方与 harness 审核流程处理。
 - 本算子 latency 7.348-11.117 us，三个 shape 均为单 `main_kernel` 采集（`captured_op_count=1`、`sample_count=1`；
   `msopprof ... --kernel-name=main --aic-metrics=Roofline`）。`roofline_utilization_percent` 为 `null`
   （`report.md`/`benchmark.md` 的 `Ratio` 列 = `N/A`）：这三个 case 走的是
@@ -183,7 +183,7 @@ Stage 5 判定 `INTEGRATE_COMPLETED`（附 `partial` 披露）。本轮无 kerne
    解析链在「一次 forward 启动多个 kernel」的 op 上全部落空，且 `--kernel-name` 只支持单名（给 step kernel
    声明名字也会漏 project kernel 的时长）。后果：整轮 `status=partial`、`benchmark_passed=false`
    （`invalid_profile_count=4`）。benchmark 只记录不修复，且该 op 不属本 Stage 5 范围 -> 交 conductor /
-   Decode 集成方与 harness 维护者。证据: `run.json.warnings` 4 条 + `performance.cases[*].invalid_reason` +
+   Decode 集成方与 harness 审核流程。证据: `run.json.warnings` 4 条 + `performance.cases[*].invalid_reason` +
    `tileops/benchmark/msprof.py` L380-400 的解析链文档与 L471-480 的实现。
 6. **（reporting 口径）** `report.md` 的 `Operator Analysis` 行把「未声明 `properties.op` 的用例」归给唯一被请求的
    算子（`analyzer._case_operator` 的 `default`），于是共享测试文件下 `EngramGateConvFwdOp` 显示 `28/28`

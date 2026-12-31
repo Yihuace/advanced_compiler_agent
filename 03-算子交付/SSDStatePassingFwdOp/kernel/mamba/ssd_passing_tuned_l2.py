@@ -1,4 +1,4 @@
-"""Copy-on-write of guoyihua's `scans._passing` (commit 4230fb7) with tunable tile/depth (Ascend 950).
+"""Copy-on-write of case-h's `scans._passing` (commit 4230fb7) with tunable tile/depth (Ascend 950).
 
 2026-12-22: new file only; `scans.py` / `chunks.py` are untouched. The only edits
 against the delivered `_passing` are:

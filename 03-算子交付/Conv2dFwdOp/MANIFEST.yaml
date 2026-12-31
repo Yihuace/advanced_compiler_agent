@@ -1,5 +1,4 @@
 op: Conv2dFwdOp
-owner: liqianrui
 category: cv
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: f947d5c7e0e6b602112ee18a04935b620d1ac27f

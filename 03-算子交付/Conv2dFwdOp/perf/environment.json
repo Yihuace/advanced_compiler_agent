@@ -4,7 +4,7 @@
     "start_ticks": 19887216,
     "uid": 0,
     "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
-    "owner": "liqianrui/conv2d-perf",
+    "owner": "workspace/conv2d-perf",
     "device": 0,
     "command": "python",
     "phase": "running",

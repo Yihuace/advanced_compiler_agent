@@ -1,6 +1,6 @@
 # NSACompressedVarlenFwdOp
 
-负责人：liqianrui。分类：other，MFU 目标 >90%。验收结论见 [验收报告](验收报告.md)，目录完整性通过不等于算子验收达标。
+分类：other，MFU 目标 >90%。验收结论见 [验收报告](验收报告.md)，目录完整性通过不等于算子验收达标。
 
 ## 实现和接口
 
@@ -13,12 +13,12 @@
 以下命令在 950PR 站点执行。设备预约器在运行前等待所选设备的共享预约锁（测试和精度默认 0，性能默认 3）；站点策略为 platform-default 时钟、允许已有驻留进程，环境快照保留于性能结果。
 
 ```bash
-source /home/db/tileops-env/activate.sh
-cd /home/db/advanced_compiler_agent-nsa-compressed-varlen-liqianrui
-python /home/db/tileops-env/bin/npu_guard.py run --owner liqianrui/nsa-tests --wait 600 --timeout 900 -- python -m pytest 03-算子交付/NSACompressedVarlenFwdOp/tests -q
+source /opt/tileops-env/activate.sh
+cd /workspace/results/advanced_compiler_agent-nsa-compressed-varlen-case-g
+python /opt/tileops-env/bin/npu_guard.py run --owner workspace/nsa-tests --wait 600 --timeout 900 -- python -m pytest 03-算子交付/NSACompressedVarlenFwdOp/tests -q
 bash 03-算子交付/NSACompressedVarlenFwdOp/precision/run.sh /tmp/nsa-precision.json
-bash 03-算子交付/NSACompressedVarlenFwdOp/perf/run.sh /home/db/tileops-env/results/nsa-new-run
-python 03-算子交付/NSACompressedVarlenFwdOp/perf/summarize.py /home/db/tileops-env/results/nsa-new-run
+bash 03-算子交付/NSACompressedVarlenFwdOp/perf/run.sh /opt/tileops-env/results/nsa-new-run
+python 03-算子交付/NSACompressedVarlenFwdOp/perf/summarize.py /opt/tileops-env/results/nsa-new-run
 python 04-一键验收/check_manifest.py NSACompressedVarlenFwdOp
 python 04-一键验收/generate_report.py
 ```

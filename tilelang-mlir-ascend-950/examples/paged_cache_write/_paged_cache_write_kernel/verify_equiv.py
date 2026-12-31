@@ -13,8 +13,8 @@ they fail: a random draw of 4.19M elements (the qwen3-235b-fp8 store count) is n
 enough to expose a 1-in-65536 code.
 
 Run:
-    /home/l00970450/zuo/.environment/venv/bin/python verify_equiv.py            # table
-    /home/l00970450/zuo/.environment/venv/bin/python verify_equiv.py --json     # jsonl
+    /opt/ascend/.environment/venv/bin/python verify_equiv.py            # table
+    /opt/ascend/.environment/venv/bin/python verify_equiv.py --json     # jsonl
 
 Item ids: O1/O2/O3 = adopted (DESIGN.md §1.6.1), G1 = golden check (§8.1),
 X1/X2/X3 = rejected candidates (evidence kept in DESIGN.md §11).

@@ -1,6 +1,6 @@
 {
   "op": "SSDChunkCumsumFwdOp",
-  "run_dir": "/home/db/cumsum-newrepo-20261210/event-03",
+  "run_dir": "/workspace/results/cumsum-newrepo-20261210/event-03",
   "statistic": "median of all 15 NPU Event elapsed-time samples",
   "compute_peak_flops": 23000000000000.0,
   "bandwidth_reference_bytes_s": 1600000000000.0,

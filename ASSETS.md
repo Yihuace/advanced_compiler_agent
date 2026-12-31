@@ -25,9 +25,9 @@
 rsync -avP --partial --info=progress2 user@old-host:/workspace/shared_assets /workspace/
 
 # 2) 走对象存储（华为云 OBS / S3 等），先推后拉
-obsutil cp -r -f /workspace/shared_assets obs://<bucket>/lvpanhao/shared_assets/
+obsutil cp -r -f /workspace/shared_assets obs://<bucket>/case-f/shared_assets/
 # 新机器：
-obsutil cp -r -f obs://<bucket>/lvpanhao/shared_assets /workspace/
+obsutil cp -r -f obs://<bucket>/case-f/shared_assets /workspace/
 
 # 3) 只补需要的子集（大多数场景够用）
 rsync -avP user@old-host:/workspace/shared_assets/models/Qwen /workspace/shared_assets/models/

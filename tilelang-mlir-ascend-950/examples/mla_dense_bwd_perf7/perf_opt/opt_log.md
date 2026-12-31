@@ -1,4 +1,4 @@
-# MLADenseBwdOp — Stage 4 task perf7：rank-2 跨步区域 dQ 原子（团队经验杠杆验证）
+# MLADenseBwdOp — Stage 4 task perf7：rank-2 跨步区域 dQ 原子（项目经验杠杆验证）
 
 - 算子：`MLADenseBwdOp`（BSHD MLA prefill backward）。一次调用 = `Range`×2 + `ZerosLike` +
   `_delta_main` + `_bwd_main` + `_dq_land_main`（6 个 launch）。
@@ -29,7 +29,7 @@
 
 **一句话**：dense 的 4-D 固定下标 dQ 原子目标**已经** lower 成「rank-2 跨步区域」的快速形态；rank-2 重写
 是代码生成层面的空操作。实测 5 个 workload 全部落回噪声；且 dense 的 dq 原子段只有 0.1–3.3%（8k 2.4 ms），
-本来就不是瓶颈，团队经验（dq 原子 2.9×）不适用于 dense。
+本来就不是瓶颈，项目经验（dq 原子 2.9×）不适用于 dense。
 
 
 ### 测量说明
@@ -99,7 +99,7 @@ host 侧 zero-copy reshape adapter。
 | ds-v2-lite-3k | 2 895.1 | 2 891.4 | **3.7** | 0.13% |
 
 ⇒ dense 的 dq 原子段极小（一个 block 独占一个 key tile，dQ 只在 query 轴累加，跨核竞争少），
-团队经验的「dq 原子 2.9×」在 dense 上无适用空间。
+项目经验的「dq 原子 2.9×」在 dense 上无适用空间。
 
 ## 5. 精度门
 
@@ -155,7 +155,7 @@ host 侧 zero-copy reshape adapter。
 
 **流程问题**
 
-1. **杠杆适用性需先分型**：团队经验的 dq 原子瓶颈是 varlen（多 launch / 跨核累加，原子段 21–39%）；
+1. **杠杆适用性需先分型**：项目经验的 dq 原子瓶颈是 varlen（多 launch / 跨核累加，原子段 21–39%）；
    dense 的同一个原子段只有 0.1–3.3%。移植杠杆前应先测「原子段占 main 比例」再决定是否投入。
 2. **先做代码生成对拍**：生产 4-D 目标已 lower 成区域原子；直接重写会浪费一轮 L0/L1/测量。见
    `logs/codegen/codegen_identity.md`。

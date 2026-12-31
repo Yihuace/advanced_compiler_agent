@@ -4,7 +4,7 @@
     "start_ticks": 19975918,
     "uid": 0,
     "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
-    "owner": "liqianrui/fp8-newrepo",
+    "owner": "workspace/fp8-newrepo",
     "device": 3,
     "command": "python",
     "phase": "running",

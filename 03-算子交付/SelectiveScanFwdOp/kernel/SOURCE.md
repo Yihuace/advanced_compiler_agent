@@ -1,6 +1,6 @@
 # kernel 来源
 
-- 取自 **TileOPs-ascend950**（yyttt6/TileOPs ascend950）的 950PR kernel 实现。
+- 取自 **TileOPs-ascend950**（TileOPs ascend950）的 950PR kernel 实现。
 - kernel commit：`<待填>`
 - 本目录收录的文件：
 

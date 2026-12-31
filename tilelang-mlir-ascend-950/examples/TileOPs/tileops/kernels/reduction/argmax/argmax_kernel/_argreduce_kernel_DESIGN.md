@@ -1,7 +1,7 @@
 # _argreduce_kernel（ArgmaxFwdOp）算子设计文档
 
 > 迁移任务（harness）：GPU TileOPs `ArgmaxFwdOp` → TileLang-NPUIR。
-> 源算子：`/home/tilelang/l00970450/TileOPs/tileops/kernels/reduction/argreduce.py`（`ArgreduceKernel` + `_argreduce_kernel` 工厂）。
+> 源算子：`/home/tilelang/worker/TileOPs/tileops/kernels/reduction/argreduce.py`（`ArgreduceKernel` + `_argreduce_kernel` 工厂）。
 > 本设计基于：源码全文解读（Phase M0）、算法族调研（Phase R）、硬件耦合性判定与 NPU 重设计（Phase M1）、算法级优化设计（Phase 2）、**设计期探针实测**（D-3，`history_version/design_probe_argmax.py` + `design_probe_argmax_dbg.py`）与**等价性机器验证**（D-1，`verify_equiv.py`）。
 > 工具链戳：tilelang 0.1.2（dev root build 2026-09-24）+ CANN 8.5.0 + Ascend910B2C + torch 2.x（npu）。
 > **v1 修订（2026-09-24，revision_index=1）**：按 Stage 2 REVIEW.md（不通过：3 阻塞 + 7 建议）定点修订，修订清单与防复发说明见下方「修订说明」；**算法选型（C1/C2 双路径）、E1–E4 数学等价优化、R1–R4 重设计、golden 独立性、Developer 模式等设计结论全部保留**（均为低成本定点修正，不推翻迁移决策）。上一版备份：`history_version/design_v0.md`。
@@ -149,7 +149,7 @@ GPU 源码核心（`_argreduce_kernel`，两步法）：
 
 ### 0.7 标杆实现
 
-- **源算子**：`/home/tilelang/l00970450/TileOPs/tileops/kernels/reduction/argreduce.py`（本设计 §0.1–0.4 解读对象）；Op 层 reshape/pad 策略：`/home/tilelang/l00970450/TileOPs/tileops/ops/reduction/argreduce.py` + `reduce.py`。
+- **源算子**：`/home/tilelang/worker/TileOPs/tileops/kernels/reduction/argreduce.py`（本设计 §0.1–0.4 解读对象）；Op 层 reshape/pad 策略：`/home/tilelang/worker/TileOPs/tileops/ops/reduction/argreduce.py` + `reduce.py`。
 - **NPU 侧 harness 工件**：提取版 GPU 参考 `examples/TileOPs/tileops/kernels/reduction/argmax/_argmax_fwd_kernels.py`；已移植 wrapper（Part B）`examples/TileOPs/tileops/kernels/reduction/argmax/argmax.py`（`npub::argreduce_fwd` custom_op + `ArgreduceKernel`，K5–K9 已适配，`threads` 已去除）；Op 层 `examples/TileOPs/tileops/ops/reduction/argmax.py`；规格 `examples/TileOPs/tileops/manifest/reduction.yaml` ArgmaxFwdOp 键。
 - **golden 基准**：`torch.argmax`（§8.1；harness 测试 `examples/TileOPs/tests/ops/test_argmax.py` 以 `x.argmax(dim=...)` 为 ref、`torch.equal` 精确比对）。
 - **同族已验证参考**：`examples/TileOPs/tileops/kernels/reduction/logsumexp/_logsumexp_kernel_single/` 与 `examples/TileOPs/tileops/kernels/reduction/logsumexp/_logsumexp_kernel_tiled/`（row-reduction 迁移基准形态，VP-2026-0044）。

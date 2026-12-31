@@ -1,9 +1,9 @@
 # Kernel 来源
 
 - 算子：`GLARecurrentFwdOp`
-- 来源仓：`yyttt6/TileOPs`，分支 `ascend950`
+- 来源仓：`TileOPs`，分支 `ascend950`
 - 基线 commit：`10f335b`（GPU 参考实现随仓）
-- 生效 kernel commit：`4230fb7`（交付快照）；**2026-12-23 优化增量（fanfangfei）**：在 `4230fb7` 快照上**新增**下列 6 个文件，未改原 3 个文件
+- 生效 kernel commit：`4230fb7`（交付快照）；**2026-12-23 优化增量（case-b）**：在 `4230fb7` 快照上**新增**下列 6 个文件，未改原 3 个文件
 
 ## 快照文件
 

@@ -6,7 +6,7 @@ operands and FP32 accumulation. Seventeen BF16 cases store `b` as `(N, K)`;
 `square-1k` stores it as `(K, N)`. The two float16 cases
 (`square-1k-float16`, `ds-v3-prefill-mlp-up-float16`) build their BF16 sibling's
 schedule with the operand dtype switched; the device runs both 16-bit dtypes at
-the same matrix-unit rate. Refs [#8](https://github.com/yyttt6/TileOPs/issues/8).
+the same matrix-unit rate. Refs [#8](https://github.com/TileOPs/issues/8).
 
 `AscendGemmKernel` selects a schedule by `(M, N, K)`, dtype and layout and
 refuses every other call: a dtype other than float16 or bfloat16, `trans_a`, or

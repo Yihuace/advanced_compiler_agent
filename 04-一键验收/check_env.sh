@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 环境自检：验收方/团队跑 run_all.sh 之前先跑本脚本。
+# 环境自检：验收方/项目跑 run_all.sh 之前先跑本脚本。
 # 每一项输出 OK / FAIL / SKIP；FAIL 会给出原因。
 set -u
 

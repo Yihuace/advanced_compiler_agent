@@ -1,6 +1,6 @@
 # Ascend950PR 算子迁移 —— 项目状态与任务说明
 
-更新：2026-11-23　｜　工作目录：`/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu`
+更新：2026-11-23　｜　工作目录：`/workspace/xiangmu`
 
 ## 1. 我们在做什么
 
@@ -23,7 +23,7 @@
 ## 3. 框架怎么启动
 
 ```bash
-cd /home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/tilelang-mlir-ascend-950
+cd /workspace/xiangmu/tilelang-mlir-ascend-950
 export TILEOPS_950PR_CARDS=2                      # 本机唯一空闲卡
 source .agents/platforms/toolchains/ascend/env-950pr.sh
 check_950pr                                       # 四项自检
@@ -35,7 +35,7 @@ opencode                                          # 选 tilelang-op-conductor
 ```
 迁移 <算子名> 到 Ascend950PR。
 
-$GPU_REPO=/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs
+$GPU_REPO=/workspace/xiangmu/TileOPs
 平台：ascend-950pr-9579
 工具链：ascend
 
@@ -51,7 +51,7 @@ $GPU_REPO=/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs
 | 项 | 值 |
 |---|---|
 | NPU | 7 张 Ascend950PR；0/1 被他人占用、3/4 Alarm、5/6 被 ACL 封禁 → **只有 2 号可用** |
-| 编译器 | CANN **9.2.0**（`/home/l00970450/zuo/Ascend/cann-9.2.0`） |
+| 编译器 | CANN **9.2.0**（`/opt/ascend/Ascend/cann-9.2.0`） |
 | 运行时 | CANN **9.1.0**（`/usr/local/Ascend/cann-9.1.0`） |
 | GCC | 12.3.0 |
 | Python | 3.12.15（venv `xiangmu/.venvs/ascend950-py31215`） |
@@ -106,7 +106,7 @@ $GPU_REPO=/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/TileOPs
 1. **canonical 目标是 950DT（32 Cube / 64 Vector），我们是 950PR（28 / 56）**。即使 kernel 效率相同，MFU 天然低约 **12.5%**，不能用 DT 的达标线卡 PR 的数字。
 2. 片上容量两者**完全一致**（UB 248 KiB / L1 512 KiB / L0C 256 KiB / L0A-B 64 KiB / L2 128 MiB），所以 DT 上写的 kernel 不需要重写，只需**重新验证与重测性能**。
 3. 本机编译**不需要卡**；真机执行才需要。
-4. 团队规则：卡 4–6 禁用；同一时间只允许一人跑 benchmark；不动其他人的工作目录。
+4. 项目规则：卡 4–6 禁用；同一时间只允许一人跑 benchmark；不动其他人的工作目录。
 
 ## 8. 交付物清单
 
@@ -142,7 +142,7 @@ export ASCEND_RT_VISIBLE_DEVICES=0
 
 ## 10. 需要对方（另一台机器）知道的事
 
-- 这边的框架与产物路径是 `/home/l00970450/advanced-compiler/team/lvpanhao/xiangmu/`，`tilelang-mlir-ascend-950` 是唯一执行环境。
+- 这边的框架与产物路径是 `/workspace/xiangmu/`，`tilelang-mlir-ascend-950` 是唯一执行环境。
 - 环境是**按机器锁定**的（toolchain.lock.json 含 machine / CXX / 11 个文件指纹），换机器必须重建锁或另建站点 profile，不能直接复制。
 - 950PR 硬件档案可跨同类机器复用，但要求 `npu-smi -t board` 的 `NPU Name` 为 `9579`。
 - `aclrtGetSocName` 在本驱动上返回失败，型号请用 `npu-smi info -t board -i 0` 获取。

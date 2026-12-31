@@ -1,5 +1,4 @@
 op: MinPMaskFwdOp
-owner: liqianrui
 category: other
 source_commit: "34d165d82822d370f329b82c41bd3d33e7bf10cb"
 kernel_commit: "b502eca2fce6b63ddfe3a21d894c08ffc003c1d1"

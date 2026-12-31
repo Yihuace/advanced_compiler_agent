@@ -1,7 +1,7 @@
 {
   "status": "historical_reference_only",
   "source_commit": "55b2cf106533b95ba1d8bf8c82426415a918196d",
-  "source_path": "/home/db/tilelang-ascend-npu-ops-fp8-lightning-indexer-liqianrui/examples/TileOPs/tileops/kernels/attention_indexing/fp8_lightning_indexer/fp8_lightning_indexer_kernel/perf_opt/perf_records.jsonl",
+  "source_path": "/workspace/results/tilelang-ascend-npu-ops-fp8-lightning-indexer-case-g/examples/TileOPs/tileops/kernels/attention_indexing/fp8_lightning_indexer/fp8_lightning_indexer_kernel/perf_opt/perf_records.jsonl",
   "source_sha256": "de9ba445216eb6f3648b1436400c1440297c63435b1618e50f272c7d341ede0c",
   "cases": [
     {

@@ -6,7 +6,7 @@
   "exporter": "CANN 9.2 msprof",
   "rows": [
     {
-      "csv": "/home/db/min-p-mask-newrepo-20261210/paired/profiles/llama-8b-b256-bfloat16/optimized-round-0/sample-0/l00970450_2286913_20261210174427970_ascend_pt/PROF_000126_20261210174427989_02286913LIOAGKED/mindstudio_profiler_output/op_summary_20261210174711.csv",
+      "csv": "/workspace/results/min-p-mask-newrepo-20261210/paired/profiles/llama-8b-b256-bfloat16/optimized-round-0/sample-0/worker_2286913_20261210174427970_ascend_pt/PROF_000126_20261210174427989_02286913LIOAGKED/mindstudio_profiler_output/op_summary_20261210174711.csv",
       "metrics": {
         "Op Name": "main_kernel",
         "Task Type": "AI_VECTOR_CORE",

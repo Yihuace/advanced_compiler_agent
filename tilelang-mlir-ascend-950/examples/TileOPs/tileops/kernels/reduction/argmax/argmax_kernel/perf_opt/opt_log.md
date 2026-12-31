@@ -2,7 +2,7 @@
 
 - project: argmax ; operator: `_argreduce_kernel`；kernel_id: `_argreduce_kernel::main`（工厂按 (M,N,dtype) 分派：resident 链式 / narrow deinterleave / tiled online / **C6 N-split（round 3 翻转后新增）**）
 - 任务：harness 迁移 Stage 4（mode=full），best_effort（无逐 workload 数值目标，以实测最优为结论）。本会话为**续跑**（session 1 完成至 round 2 合并时中断；round 0–2 数据来自 perf_records.jsonl 与 logs/，round 3 起为本会话实测）
-- 工具链戳：tilelang 0.1.2（dev root build /home/tilelang/l00970450/upload/tilelang-mlir-ascend/build，2026-09-24）+ CANN 8.5.0 + Ascend910B2C（24 AIC × 2 = **48 Vector 核**，实查）+ torch 2.x (npu)
+- 工具链戳：tilelang 0.1.2（dev root build /home/tilelang/worker/upload/tilelang-mlir-ascend/build，2026-09-24）+ CANN 8.5.0 + Ascend910B2C（24 AIC × 2 = **48 Vector 核**，实查）+ torch 2.x (npu)
 - 性能口径：**`msprof op` Task Duration(us)**（唯一 kernel 时延口径）；launch-count=20 / warm-up=5，取 20 次 captured launch 的均值。**C6 两段 kernel 的 workload 时延 = argreduce_partial + argreduce_merge 两个 Task Duration 之和**（同一 runner 进程、分别按 `--kernel-name` 捕获；prof_nsplit.sh）
 - benchmark workload 来源：`examples/TileOPs/benchmarks/ops/bench_argmax.py::test_argmax_bench`（`workloads_to_params("ArgmaxFwdOp", include_extra=True)` 展开 manifest 8 案例：smoke×3 + tune×5）。ArgmaxFwdOp 类仍接 Stage-0 GPU kernel（NPU 不可跑），按调度指示仅提取 workload 参数集，全部时延直接对 Stage 3 standalone kernel 采集。
 - 知识预注入消费：VP-2026-0044（row-reduction 基准形态——round 0 对照确认 baseline 偏离该形态实测水平，round 1–2 已对齐）；TRAP-DEVMODE-PERSIST-GEMM（含 gemm 不适用）；pattern-library 引用条目核对 status=verified（kb_stale_check 的 127 条 stale 为 attention 族，本轮未引用）。**本轮实测推翻了本任务 session 1 的一处归因**（详见 Iteration 4 证伪更正记录）。

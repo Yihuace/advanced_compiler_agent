@@ -1,6 +1,6 @@
 # MLADenseBwdOp 讲解报告
 
-> 整理日期：2026-12-16 ｜ 负责人：lvpanhao ｜ 目标平台：Ascend 950PR（`ascend-950pr-9579`，28 Cube / 56 Vector）
+> 整理日期：2026-12-16 ｜ 执行流程：case-f ｜ 目标平台：Ascend 950PR（`ascend-950pr-9579`，28 Cube / 56 Vector）
 > 当前生效实现：`examples/TileOPs/tileops/kernels/attention/mla_dense_bwd/mla_dense_bwd_kernel/perf_opt/`（`_bwd_kernel.py` sha256 `604a54de…`）
 > 当前生产报告：`examples/TileOPs/reports/tileops/20261201_035414_450141_MLADenseBwdOp/`（status=`passed`，correctness 10/10）
 > 用途：面向讲解/汇报的完整材料，包含「30 秒版 → 技术细节 → 调优历程 → 瓶颈与结论 → 讲解提纲 / 预设问答」。
@@ -387,7 +387,7 @@ half body(k, version v) = F(k) → GA(k) → EP(k) → GB(k-1, read 1-v)
 
 ---
 
-## 10. 团队验收状态与限制
+## 10. 项目验收状态与限制
 
 - 交付包：`/tmp/opencode/aca/03-算子交付/MLADenseBwdOp/`（MANIFEST.yaml / 验收报告.md / kernel / perf / precision / tests）。
 - 判定：`failed`（correctness 10/10、precision 最差 `rel_err 0.0312 < 0.05` 通过；性能 MFU 50.96% 主 case 未过 90%）。
@@ -436,7 +436,7 @@ half body(k, version v) = F(k) → GA(k) → EP(k) → GB(k-1, read 1-v)
 | **为什么 `dq` 不能逐位？** | 跨 key-block 用 `T.atomic_add` 累加到 fp32 `dq_acc`，加法顺序不确定；`dk/dv` 沿 query 块顺序固定所以逐位。 |
 | **为什么不把 `ZerosLike` 去掉？** | 同一 `(行块,head)` 有 1–86 个 CTA 原子累加，“首个写回非原子”会被晚到普通 store 覆盖（8k 85% cell 越界），且破坏 store-atomic 契约。 |
 | **精度怎么保证没有退化？** | 生产 10/10，L0 33/33 / L1 8/8 / L2 4/4 / boundary 10/10；`dk/dv` 每轮与基线逐位；尾几何（S=97/193、H=127 等）做过非有限扫描；修复 NaN 后仍逐位。 |
-| **是否用了团队经验？** | 用了：A5 延迟梯度 GEMM 参考同族 varlen；perf6 持久化参考 SharedExpert 轮转；`PK_B32` 窄化打包参考 `_dq_land` 已采纳实现；同时避开了手册里已证伪的常驻/tiling 路线。 |
+| **是否用了项目经验？** | 用了：A5 延迟梯度 GEMM 参考同族 varlen；perf6 持久化参考 SharedExpert 轮转；`PK_B32` 窄化打包参考 `_dq_land` 已采纳实现；同时避开了手册里已证伪的常驻/tiling 路线。 |
 | **下一步是什么？** | 若继续冲 MFU：必须做设计修订重排 L0B/GEMM 形态（打破 B copy→mad 串行），或推动工具链支持 L0 版本化/调度；参数级、persistent 全开、Nk=128、rank-2 原子均已关闭。若补验收：3 次中位 + GPU 持平对照 + 落点注册。 |
 
 ---

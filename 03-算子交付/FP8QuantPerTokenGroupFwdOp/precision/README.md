@@ -4,9 +4,9 @@
 的 CPU golden 反量化结果逐元素比对；3 次运行取最差，阈值 `0.05`（未改动）。
 
 - 入口：`run.sh`（默认 `CARD=1`；卡 0 实测 92–97°C，超 ≤80°C 门禁）
-- 主脚本：`team/lixing/work/landing/fp8_same_dtype_precision.py`
-- 根因探针：`team/lixing/work/landing/probe_fp8_rvec_run.py`
-- 报告：`team/lixing/work/landing/fp8_precision_report.md`
+- 主脚本：`workspace/work/landing/fp8_same_dtype_precision.py`
+- 根因探针：`workspace/work/landing/probe_fp8_rvec_run.py`
+- 报告：`workspace/work/landing/fp8_precision_report.md`
 - 结果：`result.json`
 
 ## 当前结论（2026-12-11，用例 kv-index-context-chunk-float16，393216 元素）
@@ -30,5 +30,5 @@
 ## 待补
 
 - GPU（CUDA 参考机）vs NPU 的同输入同 dtype 比对（本环境无 GPU）。
-- MANIFEST 的 `precision.pass / worst / note` 需与 owner 确认判据后同步（当前仍写
+- MANIFEST 的 `precision.pass / worst / note` 需按验收流程确认判据后同步（当前仍写
   `pass: true, worst: 0.0357`，与旧/新 result.json 均不一致）。

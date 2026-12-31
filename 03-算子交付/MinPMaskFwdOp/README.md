@@ -1,15 +1,15 @@
 # MinPMaskFwdOp 交付复现
 
-本目录属于独立 worktree /home/db/advanced_compiler_agent-min-p-mask-liqianrui，加载该 worktree 的 TileOPs-ascend950/src，不使用旧仓已安装的算子代码。
+本目录属于独立 worktree /workspace/results/advanced_compiler_agent-min-p-mask-case-g，加载该 worktree 的 TileOPs-ascend950/src，不使用旧仓已安装的算子代码。
 
 ## NPU 正确性
 
 ```bash
-source /home/db/tileops-env/activate.sh
+source /opt/tileops-env/activate.sh
 export TILEOPS_PHYSICAL_DEVICE=3
-python /home/db/min-p-mask-kda-20261207/harness/npu_guard.py run \
-  --owner liqianrui/min-p-check --wait 1200 --timeout 1200 -- \
-  python -m pytest /home/db/advanced_compiler_agent-min-p-mask-liqianrui/03-算子交付/MinPMaskFwdOp/tests -q
+python /workspace/results/min-p-mask-kda-20261207/harness/npu_guard.py run \
+  --owner workspace/min-p-check --wait 1200 --timeout 1200 -- \
+  python -m pytest /workspace/results/advanced_compiler_agent-min-p-mask-case-g/03-算子交付/MinPMaskFwdOp/tests -q
 ```
 
 使用前检查设备健康与占用。此处 guard 是站点既有支持 0～3 卡的配置，保留 /run/lock/ascend-npu/device-N.lock 协作锁、进程身份核对与健康检测；当前站点配置允许共享使用，不能视为主机独占。
@@ -18,9 +18,9 @@ python /home/db/min-p-mask-kda-20261207/harness/npu_guard.py run \
 
 ```bash
 TILEOPS_PHYSICAL_DEVICE=3 \
-MINP_NPU_GUARD=/home/db/min-p-mask-kda-20261207/harness/npu_guard.py \
-bash /home/db/advanced_compiler_agent-min-p-mask-liqianrui/03-算子交付/MinPMaskFwdOp/perf/run.sh \
-  /home/db/min-p-mask-newrepo-NEW/paired
+MINP_NPU_GUARD=/workspace/results/min-p-mask-kda-20261207/harness/npu_guard.py \
+bash /workspace/results/advanced_compiler_agent-min-p-mask-case-g/03-算子交付/MinPMaskFwdOp/perf/run.sh \
+  /workspace/results/min-p-mask-newrepo-NEW/paired
 ```
 
 输出目录必须不存在。每版三轮，每轮预热三次、采样五次；每次调用前驱逐 1 GiB 缓存。公共 profiler/parser 不修改。站点默认时钟，formal_locked_protocol=false。更换站点时通过 MINP_NPU_GUARD 指定经过核对的站点 guard，不能绕过用卡检查。
@@ -34,7 +34,7 @@ bash /home/db/advanced_compiler_agent-min-p-mask-liqianrui/03-算子交付/MinPM
 ## 提交检查
 
 ```bash
-cd /home/db/advanced_compiler_agent-min-p-mask-liqianrui
+cd /workspace/results/advanced_compiler_agent-min-p-mask-case-g
 python 04-一键验收/check_manifest.py MinPMaskFwdOp
 python 04-一键验收/generate_report.py
 git diff --check

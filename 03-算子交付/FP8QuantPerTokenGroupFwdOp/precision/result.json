@@ -147,7 +147,7 @@
  },
  "note": "按甲方 assert_quantized 判定通过：最大码差 1、无元素差超过 1 码、scale 一致；cos_sim 取 3 次最差也远超 0.99。前次 rel_err 0.036-0.071 是逐元素相对误差在极小值上的放大，甲方标准不使用该指标。",
  "gpu_vs_npu": "待有 GPU 的机器补（本环境无 GPU）",
- "script": "team/lixing/work/landing/fp8_same_dtype_precision.py",
+ "script": "workspace/work/landing/fp8_same_dtype_precision.py",
  "root_cause": {
   "summary": "同 dtype 对齐后仍有 ~1.6e-5 比例的码值差一个 code：根因是 kernel 的 fp32 向量除法 vdiv(448, amax) 不是正确舍入的，逐行比 IEEE 的 fl32(448/amax) 偏 ±1 ulp；把 CPU golden 的因子换成 kernel 实测因子后，全部 fp8 码值逐 bit 一致（差异 0）",
   "not_the_cause": {

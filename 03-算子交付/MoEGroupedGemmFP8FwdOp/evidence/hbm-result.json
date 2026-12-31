@@ -29,7 +29,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
         "selected": true
       },
       {
@@ -58,7 +58,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
         "selected": true
       },
       {
@@ -87,7 +87,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
         "selected": true
       },
       {
@@ -116,7 +116,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
         "selected": false
       },
       {
@@ -145,7 +145,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--baseline",
         "selected": false
       }
     ],
@@ -183,7 +183,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
         "selected": true
       },
       {
@@ -212,7 +212,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
         "selected": true
       },
       {
@@ -241,7 +241,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
         "selected": true
       },
       {
@@ -270,7 +270,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
         "selected": false
       },
       {
@@ -301,7 +301,7 @@
         "reasons": [
           "insufficient_valid_counter_coverage"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-up-masked--C12",
         "selected": false
       }
     ],
@@ -339,7 +339,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
         "selected": true
       },
       {
@@ -368,7 +368,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
         "selected": true
       },
       {
@@ -397,7 +397,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
         "selected": true
       },
       {
@@ -426,7 +426,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
         "selected": false
       },
       {
@@ -455,7 +455,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--baseline",
         "selected": false
       }
     ],
@@ -496,7 +496,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
         "selected": false
       },
       {
@@ -528,7 +528,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
         "selected": false
       },
       {
@@ -560,7 +560,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
         "selected": false
       },
       {
@@ -592,7 +592,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
         "selected": false
       },
       {
@@ -624,7 +624,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-e8-down-masked--C12",
         "selected": false
       },
       {
@@ -653,7 +653,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
         "selected": true
       },
       {
@@ -682,7 +682,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
         "selected": true
       },
       {
@@ -711,7 +711,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
         "selected": true
       },
       {
@@ -740,7 +740,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
         "selected": false
       },
       {
@@ -771,7 +771,7 @@
         "reasons": [
           "insufficient_valid_counter_coverage"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-e8-down-masked--C12/ds-v3-e8-down-masked--C12",
         "selected": false
       }
     ],
@@ -812,7 +812,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -844,7 +844,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -876,7 +876,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -908,7 +908,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -939,7 +939,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -970,7 +970,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -999,7 +999,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -1028,7 +1028,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -1057,7 +1057,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -1086,7 +1086,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-ds-v3-dec-b64-up--baseline/ds-v3-dec-b64-up--baseline",
         "selected": false
       }
     ],
@@ -1124,7 +1124,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -1153,7 +1153,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -1182,7 +1182,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -1211,7 +1211,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
         "selected": false
       },
       {
@@ -1240,7 +1240,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-up--C12",
         "selected": false
       }
     ],
@@ -1278,7 +1278,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -1307,7 +1307,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -1336,7 +1336,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -1365,7 +1365,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
         "selected": false
       },
       {
@@ -1394,7 +1394,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--baseline",
         "selected": false
       }
     ],
@@ -1432,7 +1432,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -1461,7 +1461,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -1490,7 +1490,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -1519,7 +1519,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
         "selected": false
       },
       {
@@ -1548,7 +1548,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b64-down--C12",
         "selected": false
       }
     ],
@@ -1586,7 +1586,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -1615,7 +1615,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -1644,7 +1644,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -1673,7 +1673,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
         "selected": false
       },
       {
@@ -1702,7 +1702,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--baseline",
         "selected": false
       }
     ],
@@ -1740,7 +1740,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -1769,7 +1769,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -1798,7 +1798,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -1827,7 +1827,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
         "selected": false
       },
       {
@@ -1856,7 +1856,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-up--C12",
         "selected": false
       }
     ],
@@ -1896,7 +1896,7 @@
         "reasons": [
           "insufficient_valid_counter_coverage"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -1925,7 +1925,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -1954,7 +1954,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -1983,7 +1983,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -2012,7 +2012,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--baseline",
         "selected": false
       }
     ],
@@ -2050,7 +2050,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -2079,7 +2079,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -2108,7 +2108,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -2137,7 +2137,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -2166,7 +2166,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/ds-v3-dec-b256-down--C12",
         "selected": false
       }
     ],
@@ -2204,7 +2204,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -2233,7 +2233,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -2262,7 +2262,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -2291,7 +2291,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -2320,7 +2320,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--baseline",
         "selected": false
       }
     ],
@@ -2358,7 +2358,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -2387,7 +2387,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -2416,7 +2416,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -2445,7 +2445,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
         "selected": false
       },
       {
@@ -2474,7 +2474,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-up--C12",
         "selected": false
       }
     ],
@@ -2512,7 +2512,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -2541,7 +2541,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -2570,7 +2570,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -2599,7 +2599,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
         "selected": false
       },
       {
@@ -2628,7 +2628,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--baseline",
         "selected": false
       }
     ],
@@ -2666,7 +2666,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -2695,7 +2695,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -2724,7 +2724,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -2753,7 +2753,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
         "selected": false
       },
       {
@@ -2782,7 +2782,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b64-down--C12",
         "selected": false
       }
     ],
@@ -2820,7 +2820,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -2849,7 +2849,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -2878,7 +2878,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -2907,7 +2907,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
         "selected": false
       },
       {
@@ -2936,7 +2936,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--baseline",
         "selected": false
       }
     ],
@@ -2974,7 +2974,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -3003,7 +3003,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -3032,7 +3032,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -3061,7 +3061,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
         "selected": false
       },
       {
@@ -3090,7 +3090,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-up--C12",
         "selected": false
       }
     ],
@@ -3128,7 +3128,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -3157,7 +3157,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -3186,7 +3186,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -3215,7 +3215,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -3246,7 +3246,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--baseline",
         "selected": false
       }
     ],
@@ -3284,7 +3284,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -3313,7 +3313,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -3342,7 +3342,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -3371,7 +3371,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -3400,7 +3400,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/qwen3-235b-dec-b256-down--C12",
         "selected": false
       }
     ],
@@ -3441,7 +3441,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -3473,7 +3473,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -3504,7 +3504,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -3533,7 +3533,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -3562,7 +3562,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -3591,7 +3591,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
         "selected": true
       },
       {
@@ -3620,7 +3620,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -3649,7 +3649,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -3680,7 +3680,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
         "selected": false
       },
       {
@@ -3712,7 +3712,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b64-up--baseline/kimi-k2-dec-b64-up--baseline",
         "selected": false
       }
     ],
@@ -3750,7 +3750,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -3779,7 +3779,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -3808,7 +3808,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
         "selected": true
       },
       {
@@ -3837,7 +3837,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
         "selected": false
       },
       {
@@ -3866,7 +3866,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-up--C12",
         "selected": false
       }
     ],
@@ -3904,7 +3904,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -3933,7 +3933,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -3962,7 +3962,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
         "selected": true
       },
       {
@@ -3991,7 +3991,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
         "selected": false
       },
       {
@@ -4020,7 +4020,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--baseline",
         "selected": false
       }
     ],
@@ -4058,7 +4058,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -4087,7 +4087,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
         "selected": true
       },
       {
@@ -4118,7 +4118,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
         "selected": false
       },
       {
@@ -4149,7 +4149,7 @@
         "reasons": [
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
         "selected": false
       },
       {
@@ -4178,7 +4178,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b64-down--C12",
         "selected": true
       }
     ],
@@ -4216,7 +4216,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -4245,7 +4245,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -4274,7 +4274,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
         "selected": true
       },
       {
@@ -4303,7 +4303,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
         "selected": false
       },
       {
@@ -4332,7 +4332,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--baseline",
         "selected": false
       }
     ],
@@ -4370,7 +4370,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -4399,7 +4399,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -4428,7 +4428,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
         "selected": true
       },
       {
@@ -4457,7 +4457,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
         "selected": false
       },
       {
@@ -4486,7 +4486,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-up--C12",
         "selected": false
       }
     ],
@@ -4527,7 +4527,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -4559,7 +4559,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -4591,7 +4591,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -4623,7 +4623,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -4655,7 +4655,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -4684,7 +4684,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -4713,7 +4713,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -4742,7 +4742,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
         "selected": true
       },
       {
@@ -4771,7 +4771,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
         "selected": false
       },
       {
@@ -4800,7 +4800,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--baseline/kimi-k2-dec-b256-down--baseline",
         "selected": false
       }
     ],
@@ -4842,7 +4842,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -4875,7 +4875,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -4907,7 +4907,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -4939,7 +4939,7 @@
           "adjacent_background_not_qualified",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -4971,7 +4971,7 @@
           "insufficient_valid_counter_coverage",
           "adjacent_background_not_qualified"
         ],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-paired-01/kimi-k2-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -5000,7 +5000,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -5029,7 +5029,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -5058,7 +5058,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
         "selected": true
       },
       {
@@ -5087,7 +5087,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
         "selected": false
       },
       {
@@ -5116,7 +5116,7 @@
         },
         "eligible": true,
         "reasons": [],
-        "capture_directory": "/home/db/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
+        "capture_directory": "/workspace/results/moe-grouped-gemm-fp8-team-20261209/newrepo-20261210/hbm-retry-kimi-k2-dec-b256-down--C12/kimi-k2-dec-b256-down--C12",
         "selected": false
       }
     ],

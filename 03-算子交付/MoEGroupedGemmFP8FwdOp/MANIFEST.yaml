@@ -1,5 +1,4 @@
 op: MoEGroupedGemmFP8FwdOp
-owner: liqianrui
 category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: a1dc874480507f2247e3db2012c5feb5a646ac8b

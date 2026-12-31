@@ -55,7 +55,7 @@ r7 form:
         tn-wide vector passes per row on the serialized chain. Isolated
         partial A/B: fused-ite 17.126us vs chain+hoist 5.952us (2.88x;
         per-lane scalar pipe 12-13us -> 1.3-1.9us). Evidence:
-        /home/tilelang/l00970450/upload/data/1013 (IR diff + msprof).
+        /home/tilelang/worker/upload/data/1013 (IR diff + msprof).
     R7-e (2026-10-14, data/1014 report integration): the final_sweep
         tunables are wired into the framework entries -- ``_nsplit_config``
         gains a ``tn`` override and a CALIBRATED default rule (largest tn
@@ -67,7 +67,7 @@ r7 form:
         ``tile_n`` to the nsplit tn; ``--tn``/``--blocks`` CLI flags let
         ``--level nsplit`` precision-gate any config. The calibrated
         default IS the shipped configuration (no env switches). Full
-        r7-d/r7-e results: /home/tilelang/l00970450/upload/data/1014/report.md.
+        r7-d/r7-e results: /home/tilelang/worker/upload/data/1014/report.md.
 
 
 Migrated from the GPU TileOPs ``_argreduce_kernel`` (ArgmaxFwdOp) to
@@ -1671,7 +1671,7 @@ def _build_nsplit_fused(
                     # lowers the fused-ite to varange+vcast+vbrc(sentinel)
                     # INSIDE the row loop, 3 extra tn-wide vector passes per
                     # row on the serialized chain. Isolated-partial A/B
-                    # (2026-10-13, /home/tilelang/l00970450/upload/data/1013):
+                    # (2026-10-13, /home/tilelang/worker/upload/data/1013):
                     # fused-ite 17.126us vs chain+hoist 5.952us (2.88x);
                     # per-lane scalar pipe 12-13us -> 1.3-1.9us. The
                     # r6 1-D arange + reshape form is used for the idx
@@ -1860,7 +1860,7 @@ def run_nsplit_L0(tn=None, num_blocks=None):
 def build_case(M, N, op_kind, dtype, block_m=None, tile_n=None, num_blocks=None):
     """Build a launch closure for one workload (Stage 4 bench entry).
 
-    R7-e nsplit tunables (all data in /home/tilelang/l00970450/upload/data/1014):
+    R7-e nsplit tunables (all data in /home/tilelang/worker/upload/data/1014):
 
     - ``tile_n`` doubles as the nsplit chunk-width override (``tn``) for
       nsplit-eligible shapes (the tiled-path meaning is unchanged);

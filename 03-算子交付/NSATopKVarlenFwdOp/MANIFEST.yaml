@@ -1,6 +1,5 @@
 # 算子交付清单（MANIFEST）
 op: NSATopKVarlenFwdOp
-owner: duanyingjun
 category: other
 source_commit: "TileOPs 库内 Ascend 参考实现（移植基线）"
 kernel_commit: "TileOPs-ascend950-v010 仓库 HEAD（delivery branch feat/op-NSATopKVarlenFwdOp）"

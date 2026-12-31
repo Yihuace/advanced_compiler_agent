@@ -11,7 +11,7 @@
   "reference": "New repository MLADecodeWorkload FP32 reference and existing Exact policy",
   "gpu_npu_comparison": "not run per user instruction",
   "kernel_commit": "b96604c94d9bbd6d430b1b97132d44fe65944009",
-  "run": "/home/db/mla_decode_newrepo_20261210/runs/correctness-followup-04",
+  "run": "/workspace/results/mla_decode_newrepo_20261210/runs/correctness-followup-04",
   "physical_device": 3,
   "allow_shared_at_start": false,
   "external_activity_during_run": true,

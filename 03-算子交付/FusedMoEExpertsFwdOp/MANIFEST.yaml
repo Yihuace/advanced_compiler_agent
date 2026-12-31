@@ -1,5 +1,4 @@
 op: FusedMoEExpertsFwdOp
-owner: wuzhipeng
 category: other
 source_commit: 207fba9
 kernel_commit: 3ba54eba

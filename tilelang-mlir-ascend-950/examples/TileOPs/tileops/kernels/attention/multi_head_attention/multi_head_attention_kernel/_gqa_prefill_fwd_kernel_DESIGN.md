@@ -12,7 +12,7 @@
 
 ### 0.1 源算子语义（做什么）
 
-**源算子路径（source of truth，三问解读对象）**：`/home/tilelang/l00970450/TileOPs/tileops/kernels/attention/gqa_fwd.py` L788–L1033（`_gqa_prefill_fwd_kernel` 工厂 + `_gqa_prefill_fwd_wrapped_kernel` + `GQAPrefillFwdKernel` 类）；辅助 macro 工厂：`/home/tilelang/l00970450/TileOPs/tileops/kernels/online_softmax.py`（`make_online_softmax_with_mask_guard` / `make_apply_softcap` / `make_rescale` / `LOG2E`）。本仓提取件（逐字节）：`examples/TileOPs/tileops/kernels/attention/multi_head_attention/_multi_head_attention_fwd_kernels.py`。
+**源算子路径（source of truth，三问解读对象）**：`/home/tilelang/worker/TileOPs/tileops/kernels/attention/gqa_fwd.py` L788–L1033（`_gqa_prefill_fwd_kernel` 工厂 + `_gqa_prefill_fwd_wrapped_kernel` + `GQAPrefillFwdKernel` 类）；辅助 macro 工厂：`/home/tilelang/worker/TileOPs/tileops/kernels/online_softmax.py`（`make_online_softmax_with_mask_guard` / `make_apply_softcap` / `make_rescale` / `LOG2E`）。本仓提取件（逐字节）：`examples/TileOPs/tileops/kernels/attention/multi_head_attention/_multi_head_attention_fwd_kernels.py`。
 **NPU wrapper 调用契约（Stage 3 产物必须匹配，不可协商）**：`examples/TileOPs/tileops/kernels/attention/multi_head_attention/multi_head_attention.py`——`_gqa_prefill_fwd_kernel(batch, heads, heads_kv, seq_len_q, seq_len_kv, dim, is_causal, sm_scale, softcap, dtype)(block_m, block_n, num_stages)(q, k, v)`（**无 `threads`**，K3/K9），返回 `(output, lse)`；`default_config = {"block_m": 64, "block_n": 64(dim≤128 else 32), "num_stages": 1}`；custom_op `npub::gqa_prefill_fwd_wrapped_kernel` 以位置参数调用工厂并以 `(block_m, block_n, num_stages)(q, k, v)` 形态取结果（该文件 L96–L102 亲自核对）。
 **源输出 shape（从源码 + wrapper 契约核实）**：`output (batch, seq_len_q, heads, dim)`（同 q，BSHD，非转置布局）；`lse (batch, heads, seq_len_q)` fp32。依据：源码 L832–L833（`output: T.Tensor(o_shape, dtype)`、`lse: T.Tensor([batch, heads, seq_len_q], accum_dtype)`，accum_dtype="float"）与 wrapper `register_fake`（`fake_o = torch.empty_like(inputs[0])`、`fake_lse = fake_o.new_empty([batch, heads, seq_len_q])`）。
 **迁移范围**：仅 `_gqa_prefill_fwd_kernel`（GQA/MHA prefill 前向 dense 路径）；GPU 侧 warp-specialized persistent 变体与 H200 square fast path 是 GPU arch 特化，NPU 侧 collapse 为本 kernel（wrapper Part B 已按 K5 收敛到 `GQAPrefillFwdKernel`，manifest `examples/TileOPs/tileops/manifest/attention.yaml` L59–L65 同口径）。
@@ -300,7 +300,7 @@ epilogue: T.vdiv(acc_o, ub_ell, acc_o); T.vcast(acc_o, ub_f16_D, "rint")
 
 ### 0.7 标杆实现
 
-- **源算子路径（golden 语义来源）**：`/home/tilelang/l00970450/TileOPs/tileops/kernels/attention/gqa_fwd.py`（L788–L1033）+ `online_softmax.py`；本仓提取件 `examples/TileOPs/tileops/kernels/attention/multi_head_attention/_multi_head_attention_fwd_kernels.py`。
+- **源算子路径（golden 语义来源）**：`/home/tilelang/worker/TileOPs/tileops/kernels/attention/gqa_fwd.py`（L788–L1033）+ `online_softmax.py`；本仓提取件 `examples/TileOPs/tileops/kernels/attention/multi_head_attention/_multi_head_attention_fwd_kernels.py`。
 - **源仓参考实现 / 测试基准**：`examples/TileOPs/tests/ops/test_multi_head_attention.py` 的 `MhaFwdTest.ref_program`（SDPA is_causal + BSHD↔BHSD 转置，`atol=5e-3, rtol=1e-5`，不检查 lse）——§8.1 golden 优先移植此实现并补 lse（D7 校准）。
 - **NPU 侧同类标杆**：
   - `examples/flash_attention/flash_attn_npuir.py`——**两相位 S/P 物化结构原型（本轮选定结构的直接来源）**：双 Scope 两相位大循环、per-n-block flag、单 L0C 顺序复用、尾钳位 size-form、scales 延迟回放、自适应行半分；同机实测 12.91/18.20/32.41/99.09µs @ S=512/1024/2048/4096；

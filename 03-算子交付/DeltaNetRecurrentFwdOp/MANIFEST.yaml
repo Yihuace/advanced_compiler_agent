@@ -1,5 +1,4 @@
 op: DeltaNetRecurrentFwdOp
-owner: wangyikang
 category: other
 source_commit: 369b990
 kernel_commit: 34d5bea9

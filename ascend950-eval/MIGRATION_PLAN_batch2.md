@@ -4,7 +4,7 @@
 
 | 项 | 值 |
 |---|---|
-| 工作仓库 | `xiangmu/TileOPs-ascend950`（`yyttt6/TileOPs` 分支 `ascend950`，HEAD `2362d1e9`，2026-11-09） |
+| 工作仓库 | `xiangmu/TileOPs-ascend950`（`TileOPs` 分支 `ascend950`，HEAD `2362d1e9`，2026-11-09） |
 | GPU 参考仓库 | `xiangmu/TileOPs`（`tile-ai/TileOPs` 分支 `main`，HEAD `2485b53`，2026-11-20） |
 | 环境口径 | CANN 9.2.0 编译 / 9.1.0 runtime、tilelang 0.1.15（含 `tilelang.ascend`）、torch 2.13.0+cpu / torch_npu 2.13.0rc1、Python 3.12、隔离 venv `xiangmu/.venvs/ascend950` |
 | 历史文档 | 上一批（DSA / MHC / GQA / FusedTopK / FFT / NSA / MoE PrePermute / GLA / GDN / SSD ChunkScan / SamplingFromProbs）的计划与评估已按你的要求删除，两批算子无重叠，但共用同一套环境、卡和验收口径 |
@@ -45,7 +45,7 @@
 
 ### 1.1 与上游 main 的差异（迁移前必须知道）
 
-1. **两条 git 历史无关**：`TileOPs` 属 `tile-ai/TileOPs`，`TileOPs-ascend950` 是 `yyttt6/TileOPs` 的 fork，`git merge-base` 为空 → 不能 cherry-pick，只能按文件手工移植。
+1. **两条 git 历史无关**：`TileOPs` 属 `tile-ai/TileOPs`，`TileOPs-ascend950` 是 `TileOPs` 的 fork，`git merge-base` 为空 → 不能 cherry-pick，只能按文件手工移植。
 2. **目录布局不同**：main 是 `_ops/` + `_kernels/`，分支是 `ops/` + `kernels/`。
 3. **算子命名有分叉**：main `MLADenseDecodeFwdOp` ↔ 分支 `MLADecodeWithKVCacheFwdOp`；main `HyperConnectionPreFwdOp` ↔ 分支 `MHCPreFwdOp`。移植 MLA 反向时要连带核对 `call_spec` 的 Call/Interface 名。
 4. **分支 MLA 只有前向**：`kernels/attention/mla/` 仅 `decode.py`、`paged.py`、`prefill_varlen.py`、`prefill_varlen_ws.py`；`attention.yaml` 只有 `MLADecodeWithKVCacheFwdOp` / `MLAPagedFwdOp` / `MLAVarlenFwdOp` / `MLAKVCacheWriteFwdOp`。全分支检索不到 `MLADenseBwd`/`MLAVarlenBwd`/`mla_bwd` 任何符号。
