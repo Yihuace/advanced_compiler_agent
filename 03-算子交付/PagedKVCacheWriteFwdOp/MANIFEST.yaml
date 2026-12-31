@@ -23,6 +23,6 @@ perf:
   target: 0.90
   met: false
 
-verdict: exempt
-reason: "逐用例等权 MFU 0.29%、MBU 38.85%，均未超过 90%；prefill 单例 MBU 130% 仅作诊断，按豁免路径保留。"
+verdict: failed
+reason: "逐用例等权 MFU 0.29%、MBU 38.85%，均未超过 90%；prefill 单例 MBU 130% 仅作诊断，按新规则判为未达标保留。"
 report: 验收报告.md

@@ -23,6 +23,6 @@ perf:
   target: 0.9
   met: false
 
-verdict: exempt
-reason: "发射地板（空 kernel ≈7 µs）与 roofline 上限（0.27–0.95%）共同决定 90% 不可达；设备时延已贴近地板，按豁免路径提交。"
+verdict: failed
+reason: "发射地板（空 kernel ≈7 µs）与 roofline 上限（0.27–0.95%）共同决定 90% 不可达；设备时延已贴近地板，按新规则判为未达标提交。"
 report: 验收报告.md

@@ -21,6 +21,6 @@ perf:
   target: 0.80
   met: false
 
-verdict: exempt
+verdict: failed
 reason: "② 算法/时延：s96 8.07 µs，MBU 17.2%；无 T.Parallel 可加宽，fp32 lane 上限 64，RC=6 是 one-wave + UB 上限；perf4 的剩余指令密度候选全部 inapplicable/already optimal（blocked）。 见验收报告 §3。"
 report: 验收报告.md

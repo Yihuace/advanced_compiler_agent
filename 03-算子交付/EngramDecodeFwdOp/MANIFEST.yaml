@@ -21,6 +21,6 @@ perf:
   target: 0.90
   met: false
 
-verdict: exempt
+verdict: failed
 reason: "② 时延：T_op 5.7–8.9 µs，1–2 次 launch；同码重测即可漂移 ±7%，单臂 3 次中位仍会给出 2–4% 假差异；1 轮无收益。 见验收报告 §3。"
 report: 验收报告.md

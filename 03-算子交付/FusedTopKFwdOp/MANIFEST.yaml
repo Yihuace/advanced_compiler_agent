@@ -23,6 +23,6 @@ perf:
   target: 0.9
   met: false
 
-verdict: exempt
-reason: "发射地板 ~20–27 µs + roofline 上限 3.8%，90% 不可达；实现已到局部最优，按豁免路径提交。"
+verdict: failed
+reason: "发射地板 ~20–27 µs + roofline 上限 3.8%，90% 不可达；实现已到局部最优，按新规则判为未达标提交。"
 report: 验收报告.md

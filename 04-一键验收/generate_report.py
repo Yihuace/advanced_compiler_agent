@@ -25,7 +25,6 @@ except ImportError:
 CATEGORY_TARGET = {"sparse_cv": 0.50, "cv": 0.80, "other": 0.90}
 VERDICT_LABEL = {
     "direct": "✅ 直接达标",
-    "exempt": "⚠️ 豁免达标（报告+持平）",
     "failed": "❌ 未达标",
 }
 
@@ -80,10 +79,8 @@ def build_table(rows):
 def build_summary(rows):
     n = len(rows)
     direct = sum(1 for _, m in rows if m.get("verdict") == "direct")
-    exempt = sum(1 for _, m in rows if m.get("verdict") == "exempt")
     failed = sum(1 for _, m in rows if m.get("verdict") == "failed")
-    return (f"合计 **{n}** 个算子：直接达标 {direct}，豁免达标 {exempt}，"
-            f"未达标 {failed}。")
+    return (f"合计 **{n}** 个算子：直接达标 {direct}，未达标 {failed}。")
 
 
 def build_noncompliant(rows):

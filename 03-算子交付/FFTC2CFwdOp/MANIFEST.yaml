@@ -23,6 +23,6 @@ perf:
   target: 0.9
   met: false
 
-verdict: exempt
-reason: "roofline 上限 0.99–2.65% < 90%；迁移实现与库内一致，按豁免路径提交。"
+verdict: failed
+reason: "roofline 上限 0.99–2.65% < 90%；迁移实现与库内一致，按新规则判为未达标提交。"
 report: 验收报告.md

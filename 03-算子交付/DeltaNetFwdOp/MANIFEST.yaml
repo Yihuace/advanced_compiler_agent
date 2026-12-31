@@ -31,6 +31,6 @@ perf:
   target: 0.90
   met: False
 
-verdict: exempt
-reason: "MFU 低于 90%：结构上限已见 DESIGN_LIMIT，走豁免（评估分析见验收报告 §3）"
+verdict: failed
+reason: "MFU 低于 90%：结构上限已见 DESIGN_LIMIT，走未达标（评估分析见验收报告 §3）"
 report: 验收报告.md

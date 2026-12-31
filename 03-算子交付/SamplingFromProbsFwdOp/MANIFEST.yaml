@@ -21,6 +21,6 @@ perf:
   target: 0.9
   met: false
 
-verdict: exempt
-reason: "MFU 由 AI 0.25 决定（上限 0.13%）；MBU 65.5%/83.9%（events/cont）。12-14：parts 双累加链+64 KB DMA+3 级流水、select lazy、host 快速派发；同进程 A/B 相对 12-11 版 cont 几何平均 1.28×，累计相对库内移植版约 1.83×，7/7 输出逐 bit 相同，按豁免路径提交。"
+verdict: failed
+reason: "MFU 由 AI 0.25 决定（上限 0.13%）；MBU 65.5%/83.9%（events/cont）。12-14：parts 双累加链+64 KB DMA+3 级流水、select lazy、host 快速派发；同进程 A/B 相对 12-11 版 cont 几何平均 1.28×，累计相对库内移植版约 1.83×，7/7 输出逐 bit 相同，按新规则判为未达标提交。"
 report: 验收报告.md

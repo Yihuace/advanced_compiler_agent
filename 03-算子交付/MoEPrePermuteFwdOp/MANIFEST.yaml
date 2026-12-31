@@ -23,6 +23,6 @@ perf:
   target: 0.9
   met: false
 
-verdict: exempt
-reason: "MFU 无定义（flops=0），判据为 MBU/时延；设备 MBU 88–92%，对外时延受发射地板限制，按豁免路径提交。"
+verdict: failed
+reason: "MFU 无定义（flops=0），判据为 MBU/时延；设备 MBU 88–92%，对外时延受发射地板限制，按新规则判为未达标提交。"
 report: 验收报告.md

@@ -18,7 +18,7 @@ except ImportError:
     sys.exit(1)
 
 CATEGORIES = {"sparse_cv", "cv", "other"}
-VERDICTS = {"direct", "exempt", "failed"}
+VERDICTS = {"direct", "failed"}
 CATEGORY_TARGET = {"sparse_cv": 0.50, "cv": 0.80, "other": 0.90}
 
 REQUIRED_TOP = ["op", "category", "source_commit", "kernel_commit",
@@ -50,7 +50,7 @@ def main():
     if m.get("category") not in CATEGORIES:
         errors.append(f"category 非法: {m.get('category')}（应为 sparse_cv/cv/other）")
     if m.get("verdict") not in VERDICTS:
-        errors.append(f"verdict 非法: {m.get('verdict')}（应为 direct/exempt/failed）")
+        errors.append(f"verdict 非法: {m.get('verdict')}（应为 direct/failed）")
 
     corr = m.get("correctness", {}) or {}
     prec = m.get("precision", {}) or {}

@@ -21,6 +21,6 @@ perf:
   target: 0.8
   met: false
 
-verdict: exempt
-reason: "roofline 上限 32.6% < 80% 达标线；相对库内实现 A/B 8.02×（≥1.0×），按豁免路径提交。"
+verdict: failed
+reason: "roofline 上限 32.6% < 80% 达标线；相对库内实现 A/B 8.02×（≥1.0×），按新规则判为未达标提交。"
 report: 验收报告.md

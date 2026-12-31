@@ -8,7 +8,7 @@
 #   correctness     正确性：pass=true/false；cases=用例数；detail=一句话
 #   precision       精度：pass=true/false；metric=cos_sim|rel_err；threshold=阈值；worst=最差值
 #   perf            等权 MFU、等权 MBU；任一严格超过 target 即性能过线
-#   verdict         判定路径：direct（直接达标）/ exempt（豁免达标）/ failed（未达标）
+#   verdict         判定：direct（直接达标）/ failed（未达标）
 #   reason          未过线时的原因一句话摘要（verdict=direct 时写 "-"）
 #   report          验收报告相对本目录的路径
 
@@ -36,6 +36,6 @@ perf:
   target: 0.90           # 按 category 对应达标线
   met: true              # mfu_equal_weight 或 mbu_equal_weight 任一严格 > target
 
-verdict: direct           # direct / exempt / failed
+verdict: direct           # direct / failed
 reason: "-"               # verdict != direct 时必填一句话摘要
 report: 验收报告.md

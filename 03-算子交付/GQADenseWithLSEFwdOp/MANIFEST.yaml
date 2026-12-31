@@ -21,6 +21,6 @@ perf:
   target: 0.80
   met: false
 
-verdict: exempt
-reason: "roofline 允许 90% 但本 SIMD 表达下 long 已接近当前 AIC 下限：12-17 显式 L0A/L0B 操作数（MTE1/MAC 重叠）+ vci/vcmps 轻量 causal mask（vis_base 提升）+ Q 拷贝任务级 + unmasked softmax 不回写 + 首 PV 直写 acc + group>=4 pb4 把 long/70b/mha 推到 60.1–62.1%、short 26.9–29.1%、6 例平均 49.95%（11-30 基线 39.5%，12-16 41.4%）；剩余主要是 softmax 暴露与跨核同步气泡；90% 不可达（28 核样片实测 matmul 上限 ~85.5%）；库内 tuned packed 数据流 11-24 实测错误、无可比基线，按豁免路径提交并如实标注 GPU 对比待补。"
+verdict: failed
+reason: "roofline 允许 90% 但本 SIMD 表达下 long 已接近当前 AIC 下限：12-17 显式 L0A/L0B 操作数（MTE1/MAC 重叠）+ vci/vcmps 轻量 causal mask（vis_base 提升）+ Q 拷贝任务级 + unmasked softmax 不回写 + 首 PV 直写 acc + group>=4 pb4 把 long/70b/mha 推到 60.1–62.1%、short 26.9–29.1%、6 例平均 49.95%（11-30 基线 39.5%，12-16 41.4%）；剩余主要是 softmax 暴露与跨核同步气泡；90% 不可达（28 核样片实测 matmul 上限 ~85.5%）；库内 tuned packed 数据流 11-24 实测错误、无可比基线，按新规则判为未达标提交并如实标注 GPU 对比待补。"
 report: 验收报告.md

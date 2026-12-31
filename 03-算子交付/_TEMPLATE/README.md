@@ -7,7 +7,7 @@
 | 文件/目录 | 怎么填 |
 |---|---|
 | `MANIFEST.yaml` | 照注释填；等权 MFU 或 MBU 任一过线：`other>90%` / `cv>80%` / `sparse_cv>50%` |
-| `验收报告.md` | 三维度结论 + 证据链接；两个等权指标均未过线时写五段评估分析 |
+| `验收报告.md` | 三维度结论 + 证据链接；两个等权指标均未过线时判 failed 并写原因分析 |
 | `kernel/` | 950PR kernel 源码 snapshot + `kernel/SOURCE.md`（写明取自 TileOPs-ascend950 的哪个 commit） |
 | `tests/` | 正确性 pytest 用例（从 TileOPs-ascend950/tests/ops 拷贝本次验收版本） |
 | `precision/` | 精度比对脚本 + 结果 JSON（GPU vs NPU，同输入同 dtype） |
