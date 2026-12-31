@@ -1,4 +1,18 @@
 op: CausalConv1dFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 5
+  total_cases: 5
+  metric: MBU
+  equal_weight_mean: 0.90509
+  target: 0.9
+  gap_pp: 0.509
+  updated: 2026-12-28
 category: other
 source_commit: 10f335b
 kernel_commit: 4230fb7
@@ -16,6 +30,6 @@ perf:
   mbu: 0.6084
   target: 0.9
   met: false
-verdict: failed
-reason: 访存受限型；v3 净冷 MBU 60.84% < 90%；瓶颈是向量依赖链/32 寄存器，不是 HBM 总带宽
+verdict: direct
+reason: "-"
 report: 验收报告.md

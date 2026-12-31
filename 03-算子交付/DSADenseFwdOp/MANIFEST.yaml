@@ -1,5 +1,19 @@
 # 算子交付清单（MANIFEST）
 op: DSADenseFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S1 迁移 · 待复验"
+  state: pending
+  measured_cases: 0
+  total_cases: 17
+  metric: MFU
+  equal_weight_mean: null
+  target: 0.5
+  gap_pp: null
+  updated: 2026-12-29
 category: sparse_cv
 source_commit: "TileOPs 库内 Ascend 参考实现（移植基线）"
 kernel_commit: "TileOPs-ascend950-v010 工作树（delivery branch feat/op-DSADenseFwdOp）"
@@ -18,9 +32,11 @@ precision:
 perf:
   mfu: 0.5096
   mbu: 0.1033
+  mfu_equal_weight: 0.5096
+  mbu_equal_weight: 0.1033
   target: 0.50
   met: true
 
-verdict: direct
-reason: "12-15 三轮：① build_bias 修复 + sparse gathered kernel；② 跨 KV block 两段式软流水 + 单次倒数 normalize（平均 MFU 33.19%→40.46%）；③ 128-head shared-tile kernel（H=128 用例，KV gather 减半 + 融合 finalize/预计算倒数）、maskless softmax、padding 满块跳过（kv2k/kv4k 跳过 ~19–22% 空块）、d576-h128 ping-pong N=64 PV。17 例平均 MFU 50.96%（cont）/ 49.34%（events），范围 40.77–58.90%，11/17 用例≥50%；5 个 d576-h128 用例 51.0–58.9%，kv2k 55.4%，d512-h128 50.7–55.9%，kv4k 49.4–49.6%（接近）；10 个原标量兜底大 case 7.8–73 s → 2.1–15.3 ms（约 4800–6300×）。cont 口径达到 sparse_cv 50% 目标（events 单次口径 49.34% 略低）。"
+verdict: pending
+reason: "Teeeio 最新 AscendNPU-IR 数据：S1 迁移 · 待复验，共 17 例，尚无当前路线实测均值。"
 report: 验收报告.md

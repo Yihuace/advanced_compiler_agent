@@ -1,5 +1,19 @@
 # 算子交付清单（PROVISIONAL —— 未提交，占位字段以 PROVISIONAL 标注）
 op: MLAVarlenFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S1 迁移 · 待复验"
+  state: pending
+  measured_cases: 0
+  total_cases: 4
+  metric: MBU
+  equal_weight_mean: null
+  target: 0.9
+  gap_pp: null
+  updated: 2026-12-28
 category: other                 # 非卷积类：Attention / GEMM / Elementwise 均属"其余"，达标线 >90%
 source_commit: "b319e4b20fa124bd8c4123c64fa12df41d820652"  # 迁移源 GPU 参考实现（fork HEAD）
 kernel_commit: "d5ec59a"
@@ -31,6 +45,6 @@ perf:
   target: 0.90
   met: False
 
-verdict: exempt
-reason: "MFU 低于 90%：结构上限已见 DESIGN_LIMIT，走豁免（评估分析见验收报告 §3）"
+verdict: pending
+reason: "Teeeio 最新 AscendNPU-IR 数据：S1 迁移 · 待复验，共 4 例，尚无当前路线实测均值。"
 report: 验收报告.md

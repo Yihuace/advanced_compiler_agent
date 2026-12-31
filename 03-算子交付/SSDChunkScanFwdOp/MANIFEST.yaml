@@ -1,5 +1,19 @@
 # 算子交付清单（MANIFEST）
 op: SSDChunkScanFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S1 迁移 · 待复验"
+  state: pending
+  measured_cases: 0
+  total_cases: 4
+  metric: MFU
+  equal_weight_mean: null
+  target: 0.8
+  gap_pp: null
+  updated: 2026-12-29
 category: cv
 source_commit: "TileOPs 库内 Ascend 参考实现（移植基线）"
 kernel_commit: "TileOPs-ascend950-v010 工作树（delivery branch feat/op-SSDChunkScanFwdOp）"
@@ -21,6 +35,6 @@ perf:
   target: 0.8
   met: false
 
-verdict: exempt
-reason: "roofline 上限 32.6% < 80% 达标线；相对库内实现 A/B 8.02×（≥1.0×），按豁免路径提交。"
+verdict: pending
+reason: "Teeeio 最新 AscendNPU-IR 数据：S1 迁移 · 待复验，共 4 例，尚无当前路线实测均值。"
 report: 验收报告.md

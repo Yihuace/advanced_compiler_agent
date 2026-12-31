@@ -1,4 +1,18 @@
 op: TopKSelectFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 3
+  total_cases: 3
+  metric: MBU
+  equal_weight_mean: 0.57156
+  target: 0.5
+  gap_pp: 7.156
+  updated: 2026-12-29
 category: sparse_cv
 source_commit: "7431a58"
 kernel_commit: "2362d1e"
@@ -17,8 +31,10 @@ precision:
 perf:
   mfu: 0.0006
   mbu: 0.6196
+  mfu_equal_weight: null
+  mbu_equal_weight: null
   target: 0.50
-  met: true
+  met: false
 
 verdict: direct
 reason: "-"

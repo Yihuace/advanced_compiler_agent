@@ -2,13 +2,13 @@
 
 # 必填字段说明：
 #   op          算子名（与 TileOPs 库中一致，如 PagedKVCacheWriteFwdOp）
-#   category    算子类别：sparse_cv（稀疏CV）/ cv（CV）/ other（其余）——决定达标线
+#   category    算子类别：other（纯Vector/非CV）/ sparse_cv（稀疏CV融合）/ cv（其他CV融合）
 #   source_commit   迁移源的 GPU 参考实现 commit（TileOPs 库）
 #   kernel_commit   950PR kernel 的 commit（TileOPs-ascend950）
 #   correctness     正确性：pass=true/false；cases=用例数；detail=一句话
 #   precision       精度：pass=true/false；metric=cos_sim|rel_err；threshold=阈值；worst=最差值
-#   perf            MFU 与 MBU 为 3 次中位数；target=达标线；met=true/false
-#   verdict         判定路径：direct（直接达标）/ exempt（豁免达标）/ failed（未达标）
+#   perf            等权 MFU、等权 MBU；任一严格超过 target 即性能过线
+#   verdict         判定：direct（直接达标）/ failed（未达标）
 #   reason          未过线时的原因一句话摘要（verdict=direct 时写 "-"）
 #   report          验收报告相对本目录的路径
 
@@ -29,11 +29,13 @@ precision:
   worst: 4.2e-3          # 3 次运行取最差
 
 perf:
-  mfu: 0.91              # 3 次中位数
-  mbu: 0.60              # 3 次中位数（参考列）
+  mfu: 0.05              # 历史汇总值，可保留用于诊断
+  mbu: 0.92              # 历史汇总值，可保留用于诊断
+  mfu_equal_weight: 0.04 # 所有正式用例 MFU 的等权算术平均
+  mbu_equal_weight: 0.92 # 所有正式用例 MBU 的等权算术平均
   target: 0.90           # 按 category 对应达标线
-  met: true
+  met: true              # mfu_equal_weight 或 mbu_equal_weight 任一严格 > target
 
-verdict: direct           # direct / exempt / failed
+verdict: direct           # direct / failed
 reason: "-"               # verdict != direct 时必填一句话摘要
 report: 验收报告.md

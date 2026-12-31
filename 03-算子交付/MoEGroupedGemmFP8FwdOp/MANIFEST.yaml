@@ -1,4 +1,18 @@
 op: MoEGroupedGemmFP8FwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S1 迁移 · 待复验"
+  state: pending
+  measured_cases: 0
+  total_cases: 14
+  metric: MBU
+  equal_weight_mean: null
+  target: 0.9
+  gap_pp: null
+  updated: 2026-12-29
 category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: a1dc874480507f2247e3db2012c5feb5a646ac8b
@@ -17,12 +31,14 @@ precision:
 perf:
   mfu: 0.007709392057218144
   mbu: 0.9481
+  mfu_equal_weight: null
+  mbu_equal_weight: 0.8318
   mbu_mean: 0.8318
   target: 0.9
   met: false
   representative_case: kimi-k2-dec-b64-down
   aggregation: lowest per-case MFU; local 2026-12-24 remeasure on physical card 6 (5 cold samples per case); official card 1 rerun pending
   mbu_basis: optimized kernel (NOTALLOC_KEEP + adaptive stages + E16 tile_m); 3 qualified HBM windows on physical card 6; 14-case mean 0.8318 (evidence/hbm-local-2026-12-24.json)
-verdict: failed
-reason: 正确性验证通过；实际 HBM MBU 14 例均值 83.18% 达到 80% 目标（本地卡6复测）；MFU 7.20% 未达 90%；GPU–NPU 精度对照按要求未执行
+verdict: pending
+reason: "Teeeio 最新 AscendNPU-IR 数据：S1 迁移 · 待复验，共 14 例，尚无当前路线实测均值。"
 report: 验收报告.md

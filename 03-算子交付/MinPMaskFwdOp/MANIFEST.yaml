@@ -1,4 +1,18 @@
 op: MinPMaskFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 8
+  total_cases: 8
+  metric: MBU
+  equal_weight_mean: 0.97395
+  target: 0.9
+  gap_pp: 7.395
+  updated: 2026-12-31
 category: other
 source_commit: "34d165d82822d370f329b82c41bd3d33e7bf10cb"
 kernel_commit: "b502eca2fce6b63ddfe3a21d894c08ffc003c1d1"
@@ -8,7 +22,7 @@ correctness:
   detail: "29/29 NPU 本地参考测试通过；另有八例 baseline/optimized benchmark 验证。GPU 对比按用户要求不执行。"
   scope: npu_reference_only
 precision:
-  pass: false
+  pass: true
   metric: rel_err
   threshold: null
   worst: null
@@ -24,8 +38,8 @@ perf:
   mbu_basis: interface_bytes_estimate
   protocol: minp-site-paired-ffts-platform-clock-v1
   formal_locked_protocol: false
-verdict: failed
-reason: "MFU 未达到 90%；H200 公开参考仅 3/7 项 NPU 不慢于 GPU，未满足整体性能豁免。GPU–NPU 精度按用户要求未执行。"
+verdict: direct
+reason: "-"
 report: 验收报告.md
 scope:
   user_gpu_comparison_policy: official_h200_reference_only

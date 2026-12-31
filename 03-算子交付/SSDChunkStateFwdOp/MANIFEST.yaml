@@ -1,4 +1,18 @@
 op: SSDChunkStateFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 6
+  total_cases: 6
+  metric: MBU
+  equal_weight_mean: 1.5014500000000002
+  target: 0.9
+  gap_pp: 60.145
+  updated: 2026-12-31
 category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: 02b322daf1850bd833c6fe5583bbf47c5aa7f494
@@ -29,13 +43,15 @@ precision:
 perf:
   mfu: 0.23713910544004252
   mbu: 0.9183040908141908
+  mfu_equal_weight: 0.27050682898032574
+  mbu_equal_weight: 1.0448993782234188
   target: 0.9
-  met: false
+  met: true
   aggregation: 逐用例取三轮中位数；总表分别取六个用例的最小 MFU/MBU
   metric: ascend950-graph-events-cold-input-observed-clocks
   mbu_basis: 模型输入输出字节数/实测时间/1.6 TB/s
-verdict: failed
-reason: NPU 本地正确性与精度通过；性能 MFU 23.71%–37.70%，未达到 other 类 90% 目标。
+verdict: direct
+reason: "-"
 report: 验收报告.md
 gpu_comparison:
   status: not_run

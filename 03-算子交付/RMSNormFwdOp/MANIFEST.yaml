@@ -1,4 +1,18 @@
 op: RMSNormFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 34
+  total_cases: 34
+  metric: MBU
+  equal_weight_mean: 1.05618
+  target: 0.9
+  gap_pp: 15.618
+  updated: 2026-12-28
 category: other
 source_commit: 369b990
 kernel_commit: 232e4048
@@ -16,12 +30,12 @@ perf:
   aggregation: arithmetic_mean
   mfu: 0.004468
   mbu: 1.061188
+  mfu_equal_weight: 0.004468
+  mbu_equal_weight: 1.061188
   target: 0.9
   met: true
   cases: 34
   cases_met: 27
 verdict: direct
-reason: MBU 逐 case 算术平均 106.12% ≥ 90%（34 例中 27 例达标、7 例未达标）；大工作集贴 1.49–1.51 TB/s 拷贝地板；未达标集中在小
-  decode、窄行 n=128 与 n=262144。MBU>100% 为声明字节/1.6 TB/s 名义口径，小工作集部分输出写留在 128 MiB L2，并非
-  HBM 实测超过名义带宽；当前 A5（Serial 10264J827212）全 34 例复测。
+reason: "-"
 report: 验收报告.md

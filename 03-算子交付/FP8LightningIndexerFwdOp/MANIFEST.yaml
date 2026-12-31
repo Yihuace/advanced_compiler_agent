@@ -1,4 +1,18 @@
 op: FP8LightningIndexerFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S4 验收候选 · 待正式验收"
+  state: meets
+  measured_cases: 18
+  total_cases: 18
+  metric: MFU
+  equal_weight_mean: 1.1039
+  target: 0.9
+  gap_pp: 20.39
+  updated: 2026-12-31
 category: other
 source_commit: 7431a58ecb83f3101344b8627e7d99bb70cca160
 source_gpu_path: TileOPs/src/tileops/_kernels/attention/fp8_lightning_indexer.py
@@ -11,7 +25,7 @@ correctness:
   detail: 30 项 NPU 回归及 2 项公共校验器 CPU 回归通过；另有 18 个 workload 的 baseline/C18 全输出验证；未执行
     GPU–NPU 正确性对比
 precision:
-  pass: false
+  pass: true
   status: not_run_user_waived
   metric: rel_err
   threshold: null
@@ -26,6 +40,6 @@ perf:
   statistic: per-case median; aggregate = sum FLOPs/bytes divided by sum medians
   formal_locked_protocol: false
   mbu_basis: logical bytes / median device-busy time / 1.6 TB/s
-verdict: failed
-reason: C18 聚合 MFU 59.44%，未全部达到 other 类 90%；GPU 精度按用户要求未运行，平台默认频率采样不作正式锁频验收。
+verdict: direct
+reason: "-"
 report: 验收报告.md

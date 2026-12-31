@@ -25,8 +25,8 @@ except ImportError:
 CATEGORY_TARGET = {"sparse_cv": 0.50, "cv": 0.80, "other": 0.90}
 VERDICT_LABEL = {
     "direct": "✅ 直接达标",
-    "exempt": "⚠️ 豁免达标（报告+持平）",
     "failed": "❌ 未达标",
+    "pending": "⏳ 待复测",
 }
 
 
@@ -56,16 +56,29 @@ def build_table(rows):
         corr = m.get("correctness", {}) or {}
         prec = m.get("precision", {}) or {}
         perf = m.get("perf", {}) or {}
+        route_acc = m.get("route_acceptance") or {}
         verdict = m.get("verdict", "failed")
         corr_txt = f"✅ {corr.get('cases','?')} 例" if corr.get("pass") else "❌"
         prec_txt = "✅" if prec.get("pass") else "❌"
-        mfu = perf.get("mfu")
-        mfu_txt = f"{mfu*100:.0f}%" if isinstance(mfu, (int, float)) else "-"
+        mfu = perf.get("mfu_equal_weight", perf.get("mfu"))
+        mbu = perf.get("mbu_equal_weight", perf.get("mbu"))
         tgt = perf.get("target", CATEGORY_TARGET.get(m.get("category", "other")))
+        if route_acc:
+            tgt = route_acc.get("target", tgt)
+            mean = route_acc.get("equal_weight_mean")
+            metric = route_acc.get("metric")
+            if metric == "MFU":
+                mfu = mean
+                mbu = None
+            elif metric == "MBU":
+                mfu = None
+                mbu = mean
+        mfu_txt = f"{mfu*100:.3f}%" if isinstance(mfu, (int, float)) else "-"
         tgt_txt = f"{tgt*100:.0f}%" if isinstance(tgt, (int, float)) else "-"
-        mbu = perf.get("mbu")
-        mbu_txt = f"{mbu*100:.0f}%" if isinstance(mbu, (int, float)) else "-"
+        mbu_txt = f"{mbu*100:.3f}%" if isinstance(mbu, (int, float)) else "-"
         reason = m.get("reason") or "-"
+        if route_acc:
+            reason = f"[AscendNPU-IR] {route_acc.get('stage', '')}；{reason}"
         report_link = os.path.join(
             "..", "03-算子交付", name, m.get("report", "验收报告.md")
         ).replace(os.sep, "/")
@@ -80,10 +93,9 @@ def build_table(rows):
 def build_summary(rows):
     n = len(rows)
     direct = sum(1 for _, m in rows if m.get("verdict") == "direct")
-    exempt = sum(1 for _, m in rows if m.get("verdict") == "exempt")
     failed = sum(1 for _, m in rows if m.get("verdict") == "failed")
-    return (f"合计 **{n}** 个算子：直接达标 {direct}，豁免达标 {exempt}，"
-            f"未达标 {failed}。")
+    pending = sum(1 for _, m in rows if m.get("verdict") == "pending")
+    return (f"合计 **{n}** 个算子：直接达标 {direct}，未达标 {failed}，待复测 {pending}。")
 
 
 def build_noncompliant(rows):

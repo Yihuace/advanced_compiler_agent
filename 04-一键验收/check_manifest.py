@@ -18,7 +18,8 @@ except ImportError:
     sys.exit(1)
 
 CATEGORIES = {"sparse_cv", "cv", "other"}
-VERDICTS = {"direct", "exempt", "failed"}
+VERDICTS = {"direct", "failed", "pending"}
+CATEGORY_TARGET = {"sparse_cv": 0.50, "cv": 0.80, "other": 0.90}
 
 REQUIRED_TOP = ["op", "category", "source_commit", "kernel_commit",
                 "correctness", "precision", "perf", "verdict", "reason", "report"]
@@ -49,11 +50,12 @@ def main():
     if m.get("category") not in CATEGORIES:
         errors.append(f"category 非法: {m.get('category')}（应为 sparse_cv/cv/other）")
     if m.get("verdict") not in VERDICTS:
-        errors.append(f"verdict 非法: {m.get('verdict')}（应为 direct/exempt/failed）")
+        errors.append(f"verdict 非法: {m.get('verdict')}（应为 direct/failed/pending）")
 
     corr = m.get("correctness", {}) or {}
     prec = m.get("precision", {}) or {}
     perf = m.get("perf", {}) or {}
+    target = CATEGORY_TARGET.get(m.get("category"))
 
     if not isinstance(corr.get("pass"), bool):
         errors.append("correctness.pass 必须是 true/false")
@@ -66,6 +68,65 @@ def main():
             errors.append(f"perf.{k} 缺失或非数字")
     if not isinstance(perf.get("met"), bool):
         errors.append("perf.met 必须是 true/false")
+
+    route_acc = m.get("route_acceptance")
+
+    # Teeeio 最新 AscendNPU-IR 路线数据优先于仓库内历史 perf 快照。
+    if isinstance(route_acc, dict):
+        state = route_acc.get("state")
+        state_to_verdict = {"meets": "direct", "below": "failed", "pending": "pending"}
+        if m.get("route") != "AscendNPU-IR":
+            errors.append("route_acceptance 仅可用于 route: AscendNPU-IR")
+        if state not in state_to_verdict:
+            errors.append("route_acceptance.state 必须为 meets/below/pending")
+        elif m.get("verdict") != state_to_verdict[state]:
+            errors.append("verdict 与 route_acceptance.state 不一致")
+        if state == "meets":
+            if corr.get("pass") is not True or prec.get("pass") is not True:
+                errors.append("AscendNPU-IR meets 要求正确性与精度均通过")
+            mean = route_acc.get("equal_weight_mean")
+            route_target = route_acc.get("target")
+            if not isinstance(mean, (int, float)) or not isinstance(route_target, (int, float)):
+                errors.append("AscendNPU-IR meets 缺少数值型 equal_weight_mean/target")
+            elif not mean > route_target:
+                errors.append("AscendNPU-IR meets 的等权均值未严格超过目标")
+        return_after_route = True
+    else:
+        return_after_route = False
+
+    # 仓库内历史验收口径：逐用例等权 MFU 或 MBU 任一严格超过类别阈值即为性能过线。
+    mfu_eq = perf.get("mfu_equal_weight")
+    mbu_eq = perf.get("mbu_equal_weight")
+    has_mfu_eq = isinstance(mfu_eq, (int, float))
+    has_mbu_eq = isinstance(mbu_eq, (int, float))
+    if not return_after_route and m.get("verdict") == "direct":
+        if not (has_mfu_eq and has_mbu_eq):
+            errors.append(
+                "direct 必须同时提供 perf.mfu_equal_weight 与 perf.mbu_equal_weight"
+            )
+        elif target is not None:
+            if not (mfu_eq > target or mbu_eq > target):
+                errors.append(
+                    "direct 的等权 MFU/MBU 均未严格超过类别阈值"
+                )
+            expected_met = mfu_eq > target or mbu_eq > target
+            if perf.get("met") != expected_met:
+                errors.append("perf.met 与等权 MFU/MBU 过线结果不一致")
+
+    if not return_after_route and m.get("verdict") != "direct" and target is not None:
+        equal_values = [v for v in (mfu_eq, mbu_eq) if isinstance(v, (int, float))]
+        if (
+            corr.get("pass") is True
+            and prec.get("pass") is True
+            and equal_values
+            and any(v > target for v in equal_values)
+        ):
+            errors.append("正确性/精度通过且等权 MFU/MBU 过线，verdict 应为 direct")
+        if (
+            len(equal_values) == 2
+            and perf.get("met") != any(v > target for v in equal_values)
+        ):
+            errors.append("perf.met 与等权 MFU/MBU 过线结果不一致")
 
     # 结论一致性
     if corr.get("pass") is False or prec.get("pass") is False:

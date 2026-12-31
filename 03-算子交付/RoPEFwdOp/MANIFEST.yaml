@@ -1,5 +1,19 @@
 # 算子交付清单（MANIFEST）
 op: RoPEFwdOp
+route: AscendNPU-IR
+route_acceptance:
+  source_repo: Teeeio/advanced_compiler_agent
+  source_commit: f87f808a7d928251d14cd0c62350db6c15e24a10
+  report_commit: d8c9c2f5b16e79144ef2dfc38ea54ea5b4b2c54f
+  stage: "S3 性能优化 · 待技术复核"
+  state: below
+  measured_cases: 7
+  total_cases: 7
+  metric: MBU
+  equal_weight_mean: 0.61074
+  target: 0.9
+  gap_pp: -28.926
+  updated: 2026-12-30
 category: other
 source_commit: "2485b53"
 kernel_commit: "786de16 + delivery branch feat/op-case-f-11ops"
@@ -18,9 +32,11 @@ precision:
 perf:
   mfu: 0.023989
   mbu: 0.919765
+  mfu_equal_weight: 0.012919335085856968
+  mbu_equal_weight: 0.6979064779896693
   target: 0.90
   met: false
 
-verdict: exempt
-reason: "② 算法/形态：4 个 case MBU 90.6–92.6% 已达标；phi 88.2% 差 0.13 µs 到 90%（gather 0.57 + rotate 曝光 0.33）；decode 14–18% 受 launch 地板；perf10 5 候选+4 方向未过噪声门槛（plateau）。 见验收报告 §3。"
+verdict: failed
+reason: "Teeeio 最新 AscendNPU-IR 数据：MBU 61.074% / 目标 90%，差值 -28.926 个百分点；S3 性能优化 · 待技术复核。"
 report: 验收报告.md
